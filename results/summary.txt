@@ -1,0 +1,7 @@
+condition metric fixed% all% recent% paired_delta_pp approx95%
+stable early 49.425 64.225 62.925 -1.300 [-2.10,-0.50]
+stable second 49.410 64.980 62.740 -2.240 [-2.64,-1.84]
+stable total 49.572 64.858 62.807 -2.050 [-2.32,-1.78]
+switch early 50.575 35.775 55.800 +20.025 [+17.30,+22.75]
+switch second 50.590 38.045 61.315 +23.270 [+21.96,+24.58]
+switch total 50.163 51.390 62.095 +10.705 [+9.96,+11.45]
