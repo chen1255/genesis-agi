@@ -15,14 +15,17 @@ jobs:
           python-version: "3.12"
       - name: Run unit tests
         run: python3 -m unittest discover -v
-      - name: Verify E001 and notebook reproducibility
+      - name: Verify E001, notebook, and SVG chart reproducibility
         run: |
           python3 -m genesis.experiment > results/summary.txt
           python3 make_notebook.py
-          git diff --exit-code -- results/runs.csv results/summary.txt Genesis_DAY001.ipynb
+          python3 make_charts.py
+          git diff --exit-code -- results/runs.csv results/summary.txt Genesis_DAY001.ipynb docs/assets
       - name: Verify E002 archived results (read-only)
         run: python3 -m genesis.e002 --check
       - name: Verify E003 archived results (read-only)
         run: python3 -m genesis.e003 --check
+      - name: Verify E004 archived results (read-only)
+        run: python3 -m genesis.e004 --check
       - name: Ensure working tree stayed clean
-        run: git diff --exit-code -- results
+        run: git diff --exit-code -- results docs/assets

@@ -1,0 +1,58 @@
+scenario model early40% full120% peak_B mean_resets mean_slow mean_ops
+related nocontext 48.750 49.888 9 0.00 0.00 2.0
+related scratch 68.338 74.583 25 0.00 0.00 49.0
+related shuffled 66.275 69.771 25 0.00 0.00 49.0
+related naive_transfer 69.625 70.921 25 0.00 0.00 49.0
+related gated_nosk 72.112 73.171 124 1.62 52.69 161.2
+related gated_memory 71.675 72.396 252 1.62 66.34 195.1
+related oracle 81.800 81.329 13 0.00 0.00 12.0
+related gated_vs_scratch_pp +3.3375 [+2.3052,+4.3698] W/T/L=129/20/51
+related gated_vs_shuffled_pp +5.4000 [+4.2937,+6.5063] W/T/L=143/12/45
+related gated_vs_naive_transfer_pp +2.0500 [+1.1298,+2.9702] W/T/L=103/31/66
+related gated_vs_gated_nosk_pp -0.4375 [-0.8829,+0.0079] W/T/L=44/87/69
+related gated_vs_oracle_pp -10.1250 [-11.2222,-9.0278] W/T/L=14/11/175
+unrelated nocontext 49.475 50.071 9 0.00 0.00 2.0
+unrelated scratch 68.013 74.217 25 0.00 0.00 49.0
+unrelated shuffled 65.525 69.062 25 0.00 0.00 49.0
+unrelated naive_transfer 65.300 69.008 25 0.00 0.00 49.0
+unrelated gated_nosk 63.625 66.742 124 1.90 12.38 159.2
+unrelated gated_memory 62.987 65.954 252 1.90 19.28 198.5
+unrelated oracle 81.600 81.617 13 0.00 0.00 12.0
+unrelated gated_vs_scratch_pp -5.0250 [-5.9775,-4.0725] W/T/L=37/21/142
+unrelated gated_vs_shuffled_pp -2.5375 [-3.4562,-1.6188] W/T/L=51/30/119
+unrelated gated_vs_naive_transfer_pp -2.3125 [-3.0411,-1.5839] W/T/L=49/30/121
+unrelated gated_vs_gated_nosk_pp -0.6375 [-1.0500,-0.2250] W/T/L=20/120/60
+unrelated gated_vs_oracle_pp -18.6125 [-19.7706,-17.4544] W/T/L=3/2/195
+inverted nocontext 50.225 50.517 9 0.00 0.00 2.0
+inverted scratch 68.775 74.825 25 0.00 0.00 49.0
+inverted shuffled 67.200 69.679 25 0.00 0.00 49.0
+inverted naive_transfer 63.200 68.333 25 0.00 0.00 49.0
+inverted gated_nosk 64.225 67.396 124 1.91 0.88 160.7
+inverted gated_memory 63.612 66.871 252 1.91 3.93 202.2
+inverted oracle 82.263 81.650 13 0.00 0.00 12.0
+inverted gated_vs_scratch_pp -5.1625 [-6.0630,-4.2620] W/T/L=29/32/139
+inverted gated_vs_shuffled_pp -3.5875 [-4.4416,-2.7334] W/T/L=46/29/125
+inverted gated_vs_naive_transfer_pp +0.4125 [-0.2518,+1.0768] W/T/L=81/42/77
+inverted gated_vs_gated_nosk_pp -0.6125 [-0.8593,-0.3657] W/T/L=5/151/44
+inverted gated_vs_oracle_pp -18.6500 [-19.7614,-17.5386] W/T/L=2/2/196
+revisit nocontext 50.612 50.654 9 0.00 0.00 2.0
+revisit scratch 68.250 74.600 25 0.00 0.00 49.0
+revisit shuffled 65.825 69.425 25 0.00 0.00 49.0
+revisit naive_transfer 64.312 68.933 25 0.00 0.00 49.0
+revisit gated_nosk 63.550 67.333 124 1.84 4.89 160.0
+revisit gated_memory 66.438 70.271 252 1.84 51.90 200.4
+revisit oracle 81.275 81.383 13 0.00 0.00 12.0
+revisit gated_vs_scratch_pp -1.8125 [-2.7906,-0.8344] W/T/L=68/31/101
+revisit gated_vs_shuffled_pp +0.6125 [-0.4419,+1.6669] W/T/L=85/29/86
+revisit gated_vs_naive_transfer_pp +2.1250 [+1.1439,+3.1061] W/T/L=107/24/69
+revisit gated_vs_gated_nosk_pp +2.8875 [+2.0232,+3.7518] W/T/L=109/38/53
+revisit gated_vs_oracle_pp -14.8375 [-15.9019,-13.7731] W/T/L=4/3/193
+macro nocontext 49.766 50.282 9 0.00 0.00 2.0
+macro scratch 68.344 74.556 25 0.00 0.00 49.0
+macro shuffled 66.206 69.484 25 0.00 0.00 49.0
+macro naive_transfer 65.609 69.299 25 0.00 0.00 49.0
+macro gated_nosk 65.878 68.660 124 1.82 17.71 160.3
+macro gated_memory 66.178 68.873 252 1.82 35.36 199.1
+macro oracle 81.734 81.495 13 0.00 0.00 12.0
+criteria C1_rel_vs_scratch=PASS(+2.3052) C2_rel_vs_shuffled=PASS(+4.2937) C3_inv_vs_naive=FAIL(-0.2518) C4_rev_vs_naive=PASS(+1.1439)
+verdict FAIL scratch_lr=0.08 naive=(0.12,0.94) gated=(0.1,0.94,2.8,3)
