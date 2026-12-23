@@ -5,6 +5,7 @@ from genesis import experiment as e1
 from genesis import protocol as p2
 from genesis import protocol3 as p3
 from genesis import protocol4 as p4
+from genesis import protocol5a as p5
 from genesis.e004 import (
     derive_rng,
     evaluate_seed,
@@ -42,6 +43,8 @@ class TestE004(unittest.TestCase):
             set(p4.SANDBOX),
             set(p4.DEV),
             set(p4.TEST),
+            set(p5.DEV),
+            set(p5.TEST),
         ]
         self.assertEqual(sum(len(s) for s in partitions), len(set().union(*partitions)))
 

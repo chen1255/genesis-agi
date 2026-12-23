@@ -27,5 +27,7 @@ jobs:
         run: python3 -m genesis.e003 --check
       - name: Verify E004 archived results (read-only)
         run: python3 -m genesis.e004 --check
+      - name: Verify E005a archived results (read-only)
+        run: python3 -m genesis.e005a --check
       - name: Ensure working tree stayed clean
         run: git diff --exit-code -- results docs/assets

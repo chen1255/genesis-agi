@@ -1,4 +1,4 @@
-"""Generate reproducible E003 Pareto and E004 Transfer Comparison SVG charts using Python stdlib only."""
+"""Generate reproducible E003 Pareto, E004 Transfer, and E005a Bandit SVG charts using Python stdlib only."""
 import html
 from pathlib import Path
 
@@ -263,13 +263,161 @@ def render_e004_transfer_svg(models, paired):
     return "\n".join(el) + "\n"
 
 
+def _parse_e005a_summary(path=Path("results/e005a/summary.txt")):
+    models = {}
+    paired = {}
+    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+        parts = line.split()
+        if not parts:
+            continue
+        if len(parts) == 11 and parts[0] in ("related", "unrelated", "inverted", "revisit", "macro"):
+            sc, model = parts[0], parts[1]
+            models.setdefault(sc, {})[model] = {
+                "reg15": float(parts[2]),
+                "reg40": float(parts[3]),
+                "reg120": float(parts[4]),
+                "rew40": float(parts[5]),
+                "rew120": float(parts[6]),
+                "peak_B": int(parts[7]),
+                "resets": float(parts[8]),
+                "slow": float(parts[9]),
+                "ops": float(parts[10]),
+            }
+        elif len(parts) == 5 and parts[1].startswith("gated_vs_"):
+            sc = parts[0]
+            ref = parts[1].removeprefix("gated_vs_").removesuffix("_reg40")
+            diff = float(parts[2])
+            lo_s, hi_s = parts[3].strip("[]").split(",")
+            wtl = parts[4].removeprefix("W/T/L=")
+            paired[sc, ref] = (diff, float(lo_s), float(hi_s), wtl)
+    return models, paired
+
+
+def render_e005a_bandit_svg(models, paired):
+    W, H = 940, 640
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="system-ui, -apple-system, sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W/2:.1f}" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">E005a Partial-Feedback Contextual Bandit Benchmark &amp; Pareto Audit (200 Held-Out Seeds)</text>',
+        f'<text x="{W/2:.1f}" y="46" text-anchor="middle" font-size="11.5" fill="#495057">4-Arm Regular Simplex (D=6) · Chosen-Arm Reward Only · 512B State Cap · Early-40 Expected Cumulative Regret (Lower Is Better)</text>',
+    ]
+
+    # Top panel: Grouped bar chart of Early-40 Expected Regret across 4 scenarios
+    ml, mr, mt, ph = 68, 34, 76, 224
+    pw = W - ml - mr
+    ymin, ymax = 0.0, 16.5
+
+    def sy(v):
+        return mt + (ymax - v) / (ymax - ymin) * ph
+
+    for yv in (0, 3, 6, 9, 12, 15):
+        gy = sy(yv)
+        el.append(f'<line x1="{ml}" y1="{gy:.1f}" x2="{ml+pw}" y2="{gy:.1f}" stroke="#e9ecef" stroke-width="1"/>')
+        el.append(f'<text x="{ml-8}" y="{gy+4:.1f}" text-anchor="end" font-size="10.5" fill="#495057">{yv}</text>')
+
+    el.append(f'<rect x="{ml}" y="{mt}" width="{pw}" height="{ph}" fill="none" stroke="#adb5bd" stroke-width="1.1"/>')
+    el.append(f'<text x="18" y="{mt+ph/2:.1f}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#212529" transform="rotate(-90 18 {mt+ph/2:.1f})">Early-40 Expected Regret (Lower = Better)</text>')
+
+    scenarios = ("related", "unrelated", "inverted", "revisit")
+    sc_titles = {
+        "related": "related (+1.0 mean)",
+        "unrelated": "unrelated (0.0 orth.)",
+        "inverted": "inverted (-1.0 mean)",
+        "revisit": "revisit (S1, 0.0 mean)",
+    }
+    order = (
+        ("random", "random", "#ced4da"),
+        ("nocontext", "nocontext", "#adb5bd"),
+        ("shuffled", "shuffled", "#868e96"),
+        ("scratch", "scratch", "#495057"),
+        ("naive_transfer", "naive_transfer", "#1c7ed6"),
+        ("gated_nosk", "gated_nosk", "#f08c00"),
+        ("gated_memory", "gated_memory", "#d9480f"),
+        ("oracle", "oracle (0.0)", "#2b8a3e"),
+    )
+
+    group_w = pw / len(scenarios)
+    bar_w = (group_w - 30) / len(order)
+    for gi, sc in enumerate(scenarios):
+        gx0 = ml + gi * group_w + 15
+        for bi, (key, _, col) in enumerate(order):
+            val = models[sc][key]["reg40"]
+            bx = gx0 + bi * bar_w
+            by = sy(val)
+            bh = max(2.0, sy(ymin) - by) if key == "oracle" else (sy(ymin) - by)
+            y_rect = sy(ymin) - bh if key == "oracle" else by
+            el.append(f'<rect x="{bx:.1f}" y="{y_rect:.1f}" width="{bar_w-2:.1f}" height="{bh:.1f}" fill="{col}" rx="2"/>')
+            if key in ("scratch", "naive_transfer", "gated_memory"):
+                el.append(f'<text x="{bx+(bar_w-2)/2:.1f}" y="{by-4:.1f}" text-anchor="middle" font-size="8.6" font-weight="600" fill="#212529">{val:.1f}</text>')
+            elif key == "oracle":
+                el.append(f'<text x="{bx+(bar_w-2)/2:.1f}" y="{y_rect-4:.1f}" text-anchor="middle" font-size="8.2" font-weight="600" fill="#2b8a3e">0</text>')
+        el.append(f'<text x="{ml + (gi+0.5)*group_w:.1f}" y="{mt+ph+18}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#212529">{html.escape(sc_titles[sc])}</text>')
+
+    # Legend
+    lx = ml
+    ly = mt + ph + 38
+    for _, label, col in order:
+        el.append(f'<rect x="{lx:.1f}" y="{ly-9}" width="11" height="11" fill="{col}" rx="2"/>')
+        el.append(f'<text x="{lx+15:.1f}" y="{ly}" font-size="10.2" fill="#212529">{html.escape(label)}</text>')
+        lx += len(label) * 6.3 + 28
+
+    # Bottom panel: Paired CI forest plot (negative = lower regret = better)
+    bm_top = 398
+    bm_h = 192
+    bm_l = 250
+    bm_r = 185
+    bm_w = W - bm_l - bm_r
+    cmin, cmax = -5.5, 2.5
+
+    def cx(v):
+        return bm_l + (v - cmin) / (cmax - cmin) * bm_w
+
+    el.append(f'<text x="{W/2:.1f}" y="{bm_top-14}" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">Paired Early-40 Regret Differences (gated_memory − ref, 95% CI &amp; W/T/L · Negative = Better)</text>')
+    # Subtle pass shading for x < 0
+    el.append(f'<rect x="{bm_l}" y="{bm_top}" width="{cx(0.0)-bm_l:.1f}" height="{bm_h}" fill="#ebfbee" opacity="0.55"/>')
+    for xv in range(-5, 3):
+        gx = cx(xv)
+        stroke = "#212529" if xv == 0 else "#e9ecef"
+        sw = "1.4" if xv == 0 else "1"
+        dash = ' stroke-dasharray="4,3"' if xv == 0 else ""
+        el.append(f'<line x1="{gx:.1f}" y1="{bm_top}" x2="{gx:.1f}" y2="{bm_top+bm_h}" stroke="{stroke}" stroke-width="{sw}"{dash}/>')
+        el.append(f'<text x="{gx:.1f}" y="{bm_top+bm_h+16}" text-anchor="middle" font-size="10.5" fill="#495057">{xv:+d}</text>')
+    el.append(f'<rect x="{bm_l}" y="{bm_top}" width="{bm_w}" height="{bm_h}" fill="none" stroke="#adb5bd" stroke-width="1.1"/>')
+
+    checks = [
+        ("C1: related vs scratch", "related", "scratch"),
+        ("C2: related vs shuffled", "related", "shuffled"),
+        ("C3: inverted vs naive_transfer", "inverted", "naive_transfer"),
+        ("C4: revisit vs naive_transfer", "revisit", "naive_transfer"),
+        ("Ablation: revisit vs gated_nosk", "revisit", "gated_nosk"),
+        ("Trade-off: unrelated vs naive_transfer", "unrelated", "naive_transfer"),
+    ]
+    step_y = bm_h / len(checks)
+    for i, (label, sc, ref) in enumerate(checks):
+        cy = bm_top + (i + 0.5) * step_y
+        diff, lo, hi, wtl = paired[sc, ref]
+        passed = hi < 0.0
+        col = "#2b8a3e" if passed else ("#e67700" if diff < 0.0 else "#c92a2a")
+        el.append(f'<text x="{bm_l-10}" y="{cy+4:.1f}" text-anchor="end" font-size="11" font-weight="600" fill="#212529">{html.escape(label)}</text>')
+        el.append(f'<line x1="{cx(lo):.1f}" y1="{cy:.1f}" x2="{cx(hi):.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.6"/>')
+        el.append(f'<line x1="{cx(lo):.1f}" y1="{cy-5:.1f}" x2="{cx(lo):.1f}" y2="{cy+5:.1f}" stroke="{col}" stroke-width="2"/>')
+        el.append(f'<line x1="{cx(hi):.1f}" y1="{cy-5:.1f}" x2="{cx(hi):.1f}" y2="{cy+5:.1f}" stroke="{col}" stroke-width="2"/>')
+        el.append(f'<circle cx="{cx(diff):.1f}" cy="{cy:.1f}" r="4.5" fill="{col}"/>')
+        el.append(f'<text x="{bm_l+bm_w+8}" y="{cy+4:.1f}" font-size="10.5" fill="{col}" font-weight="600">{diff:+.2f} (W/T/L {wtl})</text>')
+
+    el.append("</svg>")
+    return "\n".join(el) + "\n"
+
+
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     e003 = _parse_e003_summary()
     (ASSETS / "e003_pareto.svg").write_text(render_e003_pareto_svg(e003), encoding="utf-8")
-    models, paired = _parse_e004_summary()
-    (ASSETS / "e004_transfer.svg").write_text(render_e004_transfer_svg(models, paired), encoding="utf-8")
-    print("Generated docs/assets/e003_pareto.svg and docs/assets/e004_transfer.svg")
+    models4, paired4 = _parse_e004_summary()
+    (ASSETS / "e004_transfer.svg").write_text(render_e004_transfer_svg(models4, paired4), encoding="utf-8")
+    models5, paired5 = _parse_e005a_summary()
+    (ASSETS / "e005a_bandit.svg").write_text(render_e005a_bandit_svg(models5, paired5), encoding="utf-8")
+    print("Generated docs/assets/e003_pareto.svg, e004_transfer.svg, and e005a_bandit.svg")
 
 
 if __name__ == "__main__":
