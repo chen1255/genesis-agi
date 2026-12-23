@@ -112,6 +112,7 @@ class ADWIN:
         self.delta = float(delta)
         self.window = deque()
         self.ones = 0
+        self._mask = 0
 
     def predict(self):
         return int(2 * self.ones > len(self.window))
@@ -142,11 +143,14 @@ class ADWIN:
 
     def observe(self, bit):
         check_bit(bit)
+        if bit:
+            self._mask |= 1 << len(self.window)
         self.window.append(bit)
         self.ones += bit
         cut = False
         while self._has_cut():
             self.ones -= self.window.popleft()
+            self._mask >>= 1
             cut = True
         return cut
 
@@ -155,12 +159,24 @@ def dump_state(model):
     """Serialize recoverable predictor state into compact binary bytes."""
     if isinstance(model, Frequency):
         if model.window is None:
+            if model.count < 0 or not (0 <= model.ones <= model.count):
+                raise ValueError("invalid Frequency counts")
             return struct.pack(">BII", TAG_FREQ_ALL, model.count, model.ones)
         bits = list(model.recent)
+        if len(bits) != model.count or model.count > model.window or not (0 <= model.ones <= model.count):
+            raise ValueError("inconsistent bounded Frequency state")
         return struct.pack(">BHH", TAG_FREQ_WIN, model.window, len(bits)) + pack_bits(bits)
     if isinstance(model, Discounted):
-        return struct.pack(">Bd", TAG_DISCOUNTED, float(model.balance))
+        bal = float(model.balance)
+        if not math.isfinite(bal):
+            raise ValueError("non-finite Discounted balance")
+        return struct.pack(">Bd", TAG_DISCOUNTED, bal)
     if isinstance(model, AdaptiveMemory):
+        if len(model.history) > max(WINDOWS):
+            raise ValueError("AdaptiveMemory history exceeds max window")
+        losses = [float(x) for x in model.loss]
+        if len(losses) != len(WINDOWS) or any(not math.isfinite(x) or x < 0.0 for x in losses):
+            raise ValueError("invalid AdaptiveMemory losses")
         fixed_byte = 0 if model.fixed is None else model.fixed
         return (
             struct.pack(
@@ -168,13 +184,17 @@ def dump_state(model):
                 TAG_ADAPTIVE_V1,
                 fixed_byte,
                 len(model.history),
-                float(model.loss[0]),
-                float(model.loss[1]),
-                float(model.loss[2]),
+                losses[0],
+                losses[1],
+                losses[2],
             )
             + pack_bits(model.history)
         )
     if isinstance(model, EvidenceReset):
+        if len(model.history) > model.limit or not (0 <= model.ones <= len(model.history)):
+            raise ValueError("inconsistent EvidenceReset state")
+        if model.evidence < 0 or model.evidence > model.limit:
+            raise ValueError("EvidenceReset evidence out of bounds")
         th_byte = 0 if model.threshold is None else model.threshold
         return (
             struct.pack(
@@ -190,7 +210,11 @@ def dump_state(model):
             + pack_bits(model.history)
         )
     if isinstance(model, ADWIN):
-        return struct.pack(">BH", TAG_ADWIN, len(model.window)) + pack_bits(model.window)
+        n = len(model.window)
+        if not (0 <= model.ones <= n):
+            raise ValueError("inconsistent ADWIN state")
+        nbytes = (n + 7) // 8
+        return struct.pack(">BH", TAG_ADWIN, n) + model._mask.to_bytes(nbytes, "little")
     raise TypeError(f"unsupported model type: {type(model).__name__}")
 
 
@@ -207,7 +231,7 @@ def restore_state(data, *, delta=DELTA):
         if len(blob) != 9:
             raise ValueError("invalid Frequency(all) state length")
         _, count, ones = struct.unpack(">BII", blob)
-        if ones > count:
+        if not (0 <= ones <= count):
             raise ValueError("invalid Frequency counts: ones > count")
         m = Frequency()
         m.count = count
@@ -276,6 +300,8 @@ def restore_state(data, *, delta=DELTA):
             raise ValueError("EvidenceReset retain out of bounds")
         if count > limit:
             raise ValueError("EvidenceReset history count exceeds limit")
+        if evidence > limit:
+            raise ValueError("EvidenceReset evidence exceeds limit")
         bits = unpack_bits(blob[8:], count)
         ones = sum(bits)
         if not (0 <= ones <= count):
@@ -299,6 +325,7 @@ def restore_state(data, *, delta=DELTA):
         m = ADWIN(delta=delta)
         m.window = deque(bits)
         m.ones = ones
+        m._mask = int.from_bytes(blob[3:], "little")
         return m
 
     raise ValueError(f"unknown state tag: {tag}")

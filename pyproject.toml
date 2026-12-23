@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genesis-agi"
+dynamic = ["version"]
+description = "Minimal reproducible online learning and adaptive memory research benchmark using Python stdlib only."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.setuptools.dynamic]
+version = { attr = "genesis.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["genesis*"]

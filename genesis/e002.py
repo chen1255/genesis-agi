@@ -1,5 +1,7 @@
 """Reproducible E002 development, evaluation and reporting."""
+import argparse
 import csv
+import io
 import json
 import random
 from pathlib import Path
@@ -10,6 +12,7 @@ from genesis.memory import AdaptiveMemory, Discounted
 from genesis.model import Frequency
 
 OUT = Path("results/e002")
+HEADER = "seed scenario model a b total first40 second40 delay peak_B changes".split()
 
 
 def stream(seed, scenario):
@@ -111,16 +114,63 @@ def report(records, winner):
     return "\n".join(lines)
 
 
-if __name__ == "__main__":
-    OUT.mkdir(parents=True, exist_ok=True)
+def build_outputs():
     totals, winner = select()
-    (OUT / "selection.json").write_text(json.dumps(dict(hits=totals, winner=winner))+"\n")
+    selection_text = json.dumps(dict(hits=totals, winner=winner)) + "\n"
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(HEADER)
+    writer.writerows(run(winner))
+    csv_text = buf.getvalue()
+    rows = list(csv.reader(io.StringIO(csv_text)))[1:]
+    summary_text = report(rows, winner) + "\n"
+    return totals, winner, {
+        "selection.json": selection_text,
+        "runs.csv": csv_text,
+        "summary.txt": summary_text,
+    }
+
+
+def check_outputs(out_dir=OUT):
+    """Verify archived E002 outputs byte-for-byte without writing any files."""
+    out_dir = Path(out_dir)
+    _, _, expected = build_outputs()
+    mismatches = []
+    for name, content in expected.items():
+        path = out_dir / name
+        if not path.is_file():
+            mismatches.append(f"missing {path}")
+        elif path.read_bytes() != content.encode("utf-8"):
+            mismatches.append(f"mismatch {path}")
+    return mismatches
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="E002 reproducible evaluation.")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Read-only check against archived CSV/selection/summary without overwriting files.",
+    )
+    parser.add_argument("--out", type=Path, default=OUT, help="Output directory.")
+    args = parser.parse_args(argv)
+
+    if args.check:
+        mismatches = check_outputs(args.out)
+        if mismatches:
+            for msg in mismatches:
+                print(f"E002 CHECK FAILED: {msg}", flush=True)
+            raise SystemExit(1)
+        print(f"E002 CHECK OK: {args.out} matches byte-for-byte.", flush=True)
+        return
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    totals, winner, outputs = build_outputs()
     print("Development hits and selected window:", totals, winner, flush=True)
-    with (OUT / "runs.csv").open("w", newline="") as f:
-        writer = csv.writer(f, lineterminator="\n")
-        writer.writerow("seed scenario model a b total first40 second40 delay peak_B changes".split())
-        writer.writerows(run(winner))
-    with (OUT / "runs.csv").open() as f:
-        result = report(list(csv.reader(f))[1:], winner)
-    (OUT / "summary.txt").write_text(result+"\n")
-    print(result)
+    for name, content in outputs.items():
+        (args.out / name).write_text(content, encoding="utf-8")
+    print(outputs["summary.txt"], end="")
+
+
+if __name__ == "__main__":
+    main()

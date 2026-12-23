@@ -1,12 +1,21 @@
 import math
 import random
+import struct
 import unittest
 
+import genesis
 from genesis import experiment as e1
 from genesis import protocol as p2
 from genesis import protocol3 as p3
 from genesis.adaptive import (
     ADWIN,
+    MAX_ADWIN_BITS,
+    TAG_ADAPTIVE_V1,
+    TAG_ADWIN,
+    TAG_DISCOUNTED,
+    TAG_EVIDENCE_RESET,
+    TAG_FREQ_ALL,
+    TAG_FREQ_WIN,
     WARMUP,
     EvidenceReset,
     dump_state,
@@ -36,6 +45,10 @@ def _naive_adwin_cut(window, delta):
 
 
 class TestE003(unittest.TestCase):
+    def test_version_defined(self):
+        self.assertIsInstance(genesis.__version__, str)
+        self.assertGreaterEqual(len(genesis.__version__.split(".")), 3)
+
     def test_seed_disjointness(self):
         sets = [
             set(e1.SEEDS),
@@ -157,3 +170,64 @@ class TestE003(unittest.TestCase):
                 m.observe(2)
             with self.assertRaises(ValueError):
                 m.observe(True)
+
+    def test_restore_state_negative_cases(self):
+        bad_blobs = [
+            "not-bytes",
+            b"",
+            b"\x01" * (p3.STATE_BYTES + 1),
+            b"\x99\x00",  # unknown tag
+            # TAG_FREQ_ALL: bad length and ones > count
+            struct.pack(">BI", TAG_FREQ_ALL, 1),
+            struct.pack(">BII", TAG_FREQ_ALL, 5, 6),
+            # TAG_FREQ_WIN: window=0, window too large, count>window, non-zero padding, trailing byte
+            struct.pack(">BHH", TAG_FREQ_WIN, 0, 0),
+            struct.pack(">BHH", TAG_FREQ_WIN, 1000, 0),
+            struct.pack(">BHH", TAG_FREQ_WIN, 5, 6) + b"\x00",
+            struct.pack(">BHH", TAG_FREQ_WIN, 5, 3) + b"\x80",
+            struct.pack(">BHH", TAG_FREQ_WIN, 5, 3) + b"\x00\x00",
+            # TAG_DISCOUNTED: non-finite floats & bad length
+            struct.pack(">Bd", TAG_DISCOUNTED, float("nan")),
+            struct.pack(">Bd", TAG_DISCOUNTED, float("inf")),
+            struct.pack(">Bd", TAG_DISCOUNTED, float("-inf")),
+            struct.pack(">Bf", TAG_DISCOUNTED, 1.0),
+            # TAG_ADAPTIVE_V1: invalid fixed window, count>51, non-finite or negative loss, bad padding
+            struct.pack(">BBB3d", TAG_ADAPTIVE_V1, 7, 0, 0.0, 0.0, 0.0),
+            struct.pack(">BBB3d", TAG_ADAPTIVE_V1, 0, 52, 0.0, 0.0, 0.0) + b"\x00" * 7,
+            struct.pack(">BBB3d", TAG_ADAPTIVE_V1, 0, 0, float("nan"), 0.0, 0.0),
+            struct.pack(">BBB3d", TAG_ADAPTIVE_V1, 0, 0, float("inf"), 0.0, 0.0),
+            struct.pack(">BBB3d", TAG_ADAPTIVE_V1, 0, 0, -0.1, 0.0, 0.0),
+            struct.pack(">BBB3d", TAG_ADAPTIVE_V1, 0, 1, 0.0, 0.0, 0.0) + b"\x02",
+            # TAG_EVIDENCE_RESET: limit=0, limit>51, warmup>limit, retain>limit, count>limit, evidence>limit
+            struct.pack(">BBBBBHB", TAG_EVIDENCE_RESET, 0, 1, 8, 8, 0, 0),
+            struct.pack(">BBBBBHB", TAG_EVIDENCE_RESET, 52, 21, 8, 8, 0, 0),
+            struct.pack(">BBBBBHB", TAG_EVIDENCE_RESET, 20, 21, 8, 8, 0, 0),
+            struct.pack(">BBBBBHB", TAG_EVIDENCE_RESET, 20, 10, 8, 21, 0, 0),
+            struct.pack(">BBBBBHB", TAG_EVIDENCE_RESET, 20, 10, 8, 8, 0, 21) + b"\x00" * 3,
+            struct.pack(">BBBBBHB", TAG_EVIDENCE_RESET, 20, 10, 8, 8, 21, 0),
+            # TAG_ADWIN: truncated, count > MAX_ADWIN_BITS, non-zero padding
+            struct.pack(">BB", TAG_ADWIN, 1),
+            struct.pack(">BH", TAG_ADWIN, MAX_ADWIN_BITS + 1) + b"\x00" * 77,
+            struct.pack(">BH", TAG_ADWIN, 3) + b"\x08",
+        ]
+        for blob in bad_blobs:
+            with self.subTest(blob=blob):
+                with self.assertRaises(ValueError):
+                    restore_state(blob)
+        with self.assertRaises(ValueError):
+            restore_state(dump_state(ADWIN()), delta=float("nan"))
+
+    def test_dump_state_rejects_corrupted_in_memory_models(self):
+        m = Frequency()
+        m.count = 3
+        m.ones = 4
+        with self.assertRaises(ValueError):
+            dump_state(m)
+        d = Discounted()
+        d.balance = float("inf")
+        with self.assertRaises(ValueError):
+            dump_state(d)
+        v1 = AdaptiveMemory()
+        v1.loss[0] = float("nan")
+        with self.assertRaises(ValueError):
+            dump_state(v1)
