@@ -1,0 +1,59 @@
+{
+  "budget": 0.2,
+  "burst": 8.0,
+  "delays": {
+    "airlines": 30,
+    "elec": 12,
+    "weather": 7
+  },
+  "gated_decoupled": {
+    "dev_airlines_ll": 0.691783,
+    "dev_elec_ll": 0.29082,
+    "dev_macro_ll": 0.489794,
+    "dev_weather_ll": 0.486779,
+    "gamma_fast": 0.94,
+    "gamma_slow": 0.997,
+    "lr_fast": 0.8,
+    "w_bald": 1.5
+  },
+  "grid_sizes": {
+    "gated_decoupled": 24,
+    "online_cal_uncert": 24,
+    "online_periodic": 24,
+    "online_uncert": 24
+  },
+  "online_cal_uncert_shared": {
+    "dev_macro_ll": 0.484873,
+    "gamma": 0.999,
+    "lr": 1.0
+  },
+  "online_periodic_per_stream": {
+    "airlines": {
+      "dev_ll": 0.68885,
+      "gamma": 0.996,
+      "lr": 0.5
+    },
+    "elec": {
+      "dev_ll": 0.270036,
+      "gamma": 0.999,
+      "lr": 1.5
+    },
+    "weather": {
+      "dev_ll": 0.493508,
+      "gamma": 0.992,
+      "lr": 0.5
+    }
+  },
+  "online_periodic_shared": {
+    "dev_macro_ll": 0.489563,
+    "gamma": 0.992,
+    "lr": 0.5
+  },
+  "online_uncert_shared": {
+    "dev_macro_ll": 0.489015,
+    "gamma": 0.999,
+    "lr": 1.0
+  },
+  "probe_period": 10,
+  "protocol": "E008"
+}

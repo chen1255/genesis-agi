@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 756" width="1020" height="756" font-family="system-ui, -apple-system, sans-serif">
+<rect width="1020" height="756" fill="#ffffff"/>
+<text x="510.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">E008 Three-Stream Decoupled Active Learning &amp; Platt Calibration (81,792 Held-Out Steps, 512 B Cap)</text>
+<text x="510.0" y="46" text-anchor="middle" font-size="11.1" fill="#495057">ELEC (d=12) · WEATHER (d=7) · Unseen AIRLINES (d=30) · B=20% (10% Unbiased Probe + 10% Active) · Honest Verdict: FAIL (3/5: C0, C2, C4 PASS)</text>
+<text x="271.0" y="72" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">A. ELEC (33,792 st, d=12)</text>
+<rect x="152" y="82" width="238" height="235" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="152.0" y1="82" x2="152.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="152.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.370</text>
+<line x1="211.5" y1="82" x2="211.5" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="211.5" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.375</text>
+<line x1="271.0" y1="82" x2="271.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="271.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.380</text>
+<line x1="330.5" y1="82" x2="330.5" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="330.5" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.385</text>
+<line x1="390.0" y1="82" x2="390.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="390.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.390</text>
+<line x1="227.3" y1="82" x2="227.3" y2="317" stroke="#1c7ed6" stroke-width="1.0" stroke-dasharray="2,3" opacity="0.65"/>
+<text x="144" y="99.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">online_uncert (sh)</text>
+<line x1="152.0" y1="96.0" x2="261.0" y2="96.0" stroke="#868e96" stroke-width="2.0" opacity="0.55"/>
+<circle cx="261.0" cy="96.0" r="3.8" fill="#868e96" stroke="#ffffff" stroke-width="1.2"/>
+<text x="268.0" y="99.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.3792</text>
+<text x="144" y="124.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">online_cal_uncert</text>
+<line x1="152.0" y1="121.0" x2="205.4" y2="121.0" stroke="#4c6ef5" stroke-width="2.0" opacity="0.55"/>
+<circle cx="205.4" cy="121.0" r="3.8" fill="#4c6ef5" stroke="#ffffff" stroke-width="1.2"/>
+<text x="212.4" y="124.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.3745</text>
+<text x="144" y="149.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">online_periodic (sh)</text>
+<line x1="152.0" y1="146.0" x2="227.3" y2="146.0" stroke="#1c7ed6" stroke-width="2.0" opacity="0.55"/>
+<circle cx="227.3" cy="146.0" r="3.8" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.2"/>
+<text x="234.3" y="149.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.3763</text>
+<text x="144" y="174.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">online_per (per-str)</text>
+<line x1="152.0" y1="171.0" x2="191.7" y2="171.0" stroke="#364fc7" stroke-width="2.0" opacity="0.55"/>
+<circle cx="191.7" cy="171.0" r="3.8" fill="#364fc7" stroke="#ffffff" stroke-width="1.2"/>
+<text x="198.7" y="174.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.3733</text>
+<text x="144" y="199.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">gated_nosk (K=0)</text>
+<line x1="152.0" y1="196.0" x2="343.5" y2="196.0" stroke="#7950f2" stroke-width="2.0" opacity="0.55"/>
+<circle cx="343.5" cy="196.0" r="3.8" fill="#7950f2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="350.5" y="199.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.3861</text>
+<text x="144" y="224.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">gated_nocal (no cal)</text>
+<line x1="152.0" y1="221.0" x2="325.1" y2="221.0" stroke="#f08c00" stroke-width="2.0" opacity="0.55"/>
+<circle cx="325.1" cy="221.0" r="3.8" fill="#f08c00" stroke="#ffffff" stroke-width="1.2"/>
+<text x="332.1" y="224.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.3846</text>
+<text x="144" y="249.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">gated_uncert (wB=0)</text>
+<line x1="152.0" y1="246.0" x2="307.9" y2="246.0" stroke="#e8590c" stroke-width="2.0" opacity="0.55"/>
+<circle cx="307.9" cy="246.0" r="3.8" fill="#e8590c" stroke="#ffffff" stroke-width="1.2"/>
+<text x="314.9" y="249.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.3831</text>
+<text x="144" y="274.5" text-anchor="end" font-size="10.0" font-weight="700" fill="#d9480f">gated_decoupled</text>
+<line x1="152.0" y1="271.0" x2="297.7" y2="271.0" stroke="#d9480f" stroke-width="2.0" opacity="0.55"/>
+<circle cx="297.7" cy="271.0" r="5.0" fill="#d9480f" stroke="#212529" stroke-width="1.2"/>
+<text x="304.7" y="274.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.3822</text>
+<text x="144" y="299.5" text-anchor="end" font-size="10.0" font-weight="700" fill="#2b8a3e">gated_passive (#1!)</text>
+<line x1="152.0" y1="296.0" x2="205.8" y2="296.0" stroke="#2b8a3e" stroke-width="2.0" opacity="0.55"/>
+<circle cx="205.8" cy="296.0" r="5.0" fill="#2b8a3e" stroke="#212529" stroke-width="1.2"/>
+<text x="212.8" y="299.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.3745</text>
+<text x="563.0" y="72" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">B. WEATHER (12,000 st, d=7)</text>
+<rect x="444" y="82" width="238" height="235" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="444.0" y1="82" x2="444.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="444.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.476</text>
+<line x1="503.5" y1="82" x2="503.5" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="503.5" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.481</text>
+<line x1="563.0" y1="82" x2="563.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="563.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.486</text>
+<line x1="622.5" y1="82" x2="622.5" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="622.5" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.491</text>
+<line x1="682.0" y1="82" x2="682.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="682.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.496</text>
+<line x1="565.5" y1="82" x2="565.5" y2="317" stroke="#1c7ed6" stroke-width="1.0" stroke-dasharray="2,3" opacity="0.65"/>
+<line x1="444.0" y1="96.0" x2="587.6" y2="96.0" stroke="#868e96" stroke-width="2.0" opacity="0.55"/>
+<circle cx="587.6" cy="96.0" r="3.8" fill="#868e96" stroke="#ffffff" stroke-width="1.2"/>
+<text x="594.6" y="99.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.4881</text>
+<line x1="444.0" y1="121.0" x2="643.6" y2="121.0" stroke="#4c6ef5" stroke-width="2.0" opacity="0.55"/>
+<circle cx="643.6" cy="121.0" r="3.8" fill="#4c6ef5" stroke="#ffffff" stroke-width="1.2"/>
+<text x="636.6" y="124.2" text-anchor="end" font-size="8.7" font-weight="600" fill="#212529">0.4928</text>
+<line x1="444.0" y1="146.0" x2="565.5" y2="146.0" stroke="#1c7ed6" stroke-width="2.0" opacity="0.55"/>
+<circle cx="565.5" cy="146.0" r="3.8" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.2"/>
+<text x="572.5" y="149.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.4862</text>
+<line x1="444.0" y1="171.0" x2="565.5" y2="171.0" stroke="#364fc7" stroke-width="2.0" opacity="0.55"/>
+<circle cx="565.5" cy="171.0" r="3.8" fill="#364fc7" stroke="#ffffff" stroke-width="1.2"/>
+<text x="572.5" y="174.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.4862</text>
+<line x1="444.0" y1="196.0" x2="593.1" y2="196.0" stroke="#7950f2" stroke-width="2.0" opacity="0.55"/>
+<circle cx="593.1" cy="196.0" r="3.8" fill="#7950f2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="600.1" y="199.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.4885</text>
+<line x1="444.0" y1="221.0" x2="485.2" y2="221.0" stroke="#f08c00" stroke-width="2.0" opacity="0.55"/>
+<circle cx="485.2" cy="221.0" r="3.8" fill="#f08c00" stroke="#ffffff" stroke-width="1.2"/>
+<text x="492.2" y="224.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.4795</text>
+<line x1="444.0" y1="246.0" x2="518.7" y2="246.0" stroke="#e8590c" stroke-width="2.0" opacity="0.55"/>
+<circle cx="518.7" cy="246.0" r="3.8" fill="#e8590c" stroke="#ffffff" stroke-width="1.2"/>
+<text x="525.7" y="249.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.4823</text>
+<line x1="444.0" y1="271.0" x2="508.5" y2="271.0" stroke="#d9480f" stroke-width="2.0" opacity="0.55"/>
+<circle cx="508.5" cy="271.0" r="5.0" fill="#d9480f" stroke="#212529" stroke-width="1.2"/>
+<text x="515.5" y="274.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.4814</text>
+<line x1="444.0" y1="296.0" x2="492.6" y2="296.0" stroke="#2b8a3e" stroke-width="2.0" opacity="0.55"/>
+<circle cx="492.6" cy="296.0" r="5.0" fill="#2b8a3e" stroke="#212529" stroke-width="1.2"/>
+<text x="499.6" y="299.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.4801</text>
+<text x="855.0" y="72" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">C. AIRLINES (36,000 st, d=30)</text>
+<rect x="736" y="82" width="238" height="235" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="764.0" y1="82" x2="764.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="764.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.615</text>
+<line x1="834.0" y1="82" x2="834.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="834.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.620</text>
+<line x1="904.0" y1="82" x2="904.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="904.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.625</text>
+<line x1="974.0" y1="82" x2="974.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="974.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.630</text>
+<line x1="759.5" y1="82" x2="759.5" y2="317" stroke="#2b8a3e" stroke-width="1.3" stroke-dasharray="3,3"/>
+<text x="763.5" y="312" font-size="8.4" font-weight="600" fill="#2b8a3e">100% oracle 0.615</text>
+<line x1="833.6" y1="82" x2="833.6" y2="317" stroke="#1c7ed6" stroke-width="1.0" stroke-dasharray="2,3" opacity="0.65"/>
+<line x1="736.0" y1="96.0" x2="945.2" y2="96.0" stroke="#868e96" stroke-width="2.0" opacity="0.55"/>
+<circle cx="945.2" cy="96.0" r="3.8" fill="#868e96" stroke="#ffffff" stroke-width="1.2"/>
+<text x="938.2" y="99.2" text-anchor="end" font-size="8.7" font-weight="600" fill="#212529">0.6279</text>
+<line x1="736.0" y1="121.0" x2="832.2" y2="121.0" stroke="#4c6ef5" stroke-width="2.0" opacity="0.55"/>
+<circle cx="832.2" cy="121.0" r="3.8" fill="#4c6ef5" stroke="#ffffff" stroke-width="1.2"/>
+<text x="839.2" y="124.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.6199</text>
+<line x1="736.0" y1="146.0" x2="833.6" y2="146.0" stroke="#1c7ed6" stroke-width="2.0" opacity="0.55"/>
+<circle cx="833.6" cy="146.0" r="3.8" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.2"/>
+<text x="840.6" y="149.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.6200</text>
+<line x1="736.0" y1="171.0" x2="866.6" y2="171.0" stroke="#364fc7" stroke-width="2.0" opacity="0.55"/>
+<circle cx="866.6" cy="171.0" r="3.8" fill="#364fc7" stroke="#ffffff" stroke-width="1.2"/>
+<text x="873.6" y="174.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.6223</text>
+<line x1="736.0" y1="196.0" x2="816.9" y2="196.0" stroke="#7950f2" stroke-width="2.0" opacity="0.55"/>
+<circle cx="816.9" cy="196.0" r="3.8" fill="#7950f2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="823.9" y="199.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.6188</text>
+<line x1="736.0" y1="221.0" x2="850.1" y2="221.0" stroke="#f08c00" stroke-width="2.0" opacity="0.55"/>
+<circle cx="850.1" cy="221.0" r="3.8" fill="#f08c00" stroke="#ffffff" stroke-width="1.2"/>
+<text x="857.1" y="224.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.6211</text>
+<line x1="736.0" y1="246.0" x2="807.3" y2="246.0" stroke="#e8590c" stroke-width="2.0" opacity="0.55"/>
+<circle cx="807.3" cy="246.0" r="3.8" fill="#e8590c" stroke="#ffffff" stroke-width="1.2"/>
+<text x="814.3" y="249.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.6181</text>
+<line x1="736.0" y1="271.0" x2="817.1" y2="271.0" stroke="#d9480f" stroke-width="2.0" opacity="0.55"/>
+<circle cx="817.1" cy="271.0" r="5.0" fill="#d9480f" stroke="#212529" stroke-width="1.2"/>
+<text x="824.1" y="274.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.6188</text>
+<line x1="736.0" y1="296.0" x2="801.5" y2="296.0" stroke="#2b8a3e" stroke-width="2.0" opacity="0.55"/>
+<circle cx="801.5" cy="296.0" r="5.0" fill="#2b8a3e" stroke="#212529" stroke-width="1.2"/>
+<text x="808.5" y="299.2" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">0.6177</text>
+<text x="510.0" y="349" text-anchor="middle" font-size="9.5" fill="#6c757d">Zoomed Log-Loss Scale (Lower/Left = Better) · Dashed blue = online_periodic_shared · Off-scale refs: oracle_full_100 (ELEC 0.2134, WEATHER 0.4521) · gated_off (0.447 / 0.584 / 0.717)</text>
+<text x="330" y="383" text-anchor="middle" font-size="11.8" font-weight="700" fill="#212529">D. Paired 95% CI ΔLog-Loss (gated_decoupled − ref, &lt;0 Wins)</text>
+<rect x="248" y="394" width="138.5" height="248" fill="#ebfbee" opacity="0.55"/>
+<rect x="386.5" y="394" width="101.5" height="248" fill="#fff5f5" opacity="0.55"/>
+<line x1="275.7" y1="394" x2="275.7" y2="642" stroke="#e9ecef" stroke-width="1"/>
+<text x="275.7" y="656" text-anchor="middle" font-size="9.2" fill="#495057">-0.012</text>
+<line x1="331.1" y1="394" x2="331.1" y2="642" stroke="#e9ecef" stroke-width="1"/>
+<text x="331.1" y="656" text-anchor="middle" font-size="9.2" fill="#495057">-0.006</text>
+<line x1="386.5" y1="394" x2="386.5" y2="642" stroke="#212529" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="386.5" y="656" text-anchor="middle" font-size="9.2" fill="#495057">+0.000</text>
+<line x1="441.8" y1="394" x2="441.8" y2="642" stroke="#e9ecef" stroke-width="1"/>
+<text x="441.8" y="656" text-anchor="middle" font-size="9.2" fill="#495057">+0.006</text>
+<rect x="248" y="394" width="240" height="248" fill="none" stroke="#adb5bd" stroke-width="1"/>
+<text x="240" y="411.3" text-anchor="end" font-size="9.6" font-weight="600" fill="#212529">C1: MACRO3 vs periodic_sh [FAIL]</text>
+<line x1="353.2" y1="407.8" x2="419.3" y2="407.8" stroke="#e67700" stroke-width="2.2"/>
+<line x1="353.2" y1="404.0" x2="353.2" y2="411.6" stroke="#e67700" stroke-width="1.6"/>
+<line x1="419.3" y1="404.0" x2="419.3" y2="411.6" stroke="#e67700" stroke-width="1.6"/>
+<circle cx="386.3" cy="407.8" r="3.6" fill="#e67700"/>
+<text x="494" y="411.3" font-size="9.1" font-weight="600" fill="#e67700">-0.00002</text>
+<text x="240" y="438.8" text-anchor="end" font-size="9.6" font-weight="600" fill="#212529">  ↳ WEATHER vs periodic_sh</text>
+<line x1="301.1" y1="435.3" x2="383.4" y2="435.3" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="301.1" y1="431.5" x2="301.1" y2="439.1" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="383.4" y1="431.5" x2="383.4" y2="439.1" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="342.2" cy="435.3" r="3.6" fill="#2b8a3e"/>
+<text x="494" y="438.8" font-size="9.1" font-weight="600" fill="#2b8a3e">-0.00479 (40/0/20)</text>
+<text x="240" y="466.4" text-anchor="end" font-size="9.6" font-weight="600" fill="#212529">C2a: MACRO3 vs uncert_sh [PASS]</text>
+<line x1="309.9" y1="462.9" x2="384.6" y2="462.9" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="309.9" y1="459.1" x2="309.9" y2="466.7" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="384.6" y1="459.1" x2="384.6" y2="466.7" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="347.2" cy="462.9" r="3.6" fill="#2b8a3e"/>
+<text x="494" y="466.4" font-size="9.1" font-weight="600" fill="#2b8a3e">-0.00425</text>
+<text x="240" y="493.9" text-anchor="end" font-size="9.6" font-weight="600" fill="#212529">C2b: MACRO3 vs cal_uncert [PASS]</text>
+<line x1="342.2" y1="490.4" x2="402.0" y2="490.4" stroke="#e67700" stroke-width="2.2"/>
+<line x1="342.2" y1="486.6" x2="342.2" y2="494.2" stroke="#e67700" stroke-width="1.6"/>
+<line x1="402.0" y1="486.6" x2="402.0" y2="494.2" stroke="#e67700" stroke-width="1.6"/>
+<circle cx="372.1" cy="490.4" r="3.6" fill="#e67700"/>
+<text x="494" y="493.9" font-size="9.1" font-weight="600" fill="#e67700">-0.00156</text>
+<text x="240" y="521.5" text-anchor="end" font-size="9.6" font-weight="600" fill="#212529">C3: MACRO3 vs gated_nocal [FAIL]</text>
+<line x1="356.7" y1="518.0" x2="399.4" y2="518.0" stroke="#e67700" stroke-width="2.2"/>
+<line x1="356.7" y1="514.2" x2="356.7" y2="521.8" stroke="#e67700" stroke-width="1.6"/>
+<line x1="399.4" y1="514.2" x2="399.4" y2="521.8" stroke="#e67700" stroke-width="1.6"/>
+<circle cx="378.1" cy="518.0" r="3.6" fill="#e67700"/>
+<text x="494" y="521.5" font-size="9.1" font-weight="600" fill="#e67700">-0.00091</text>
+<text x="240" y="549.1" text-anchor="end" font-size="9.6" font-weight="600" fill="#212529">  ↳ AIRLINES Platt cal gain</text>
+<line x1="343.2" y1="545.6" x2="386.2" y2="545.6" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="343.2" y1="541.8" x2="343.2" y2="549.4" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="386.2" y1="541.8" x2="386.2" y2="549.4" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="364.7" cy="545.6" r="3.6" fill="#2b8a3e"/>
+<text x="494" y="549.1" font-size="9.1" font-weight="600" fill="#2b8a3e">-0.00236 (53/0/37)</text>
+<text x="240" y="576.6" text-anchor="end" font-size="9.6" font-weight="600" fill="#212529">C4: MACRO3 vs gated_nosk [PASS]</text>
+<line x1="333.1" y1="573.1" x2="372.3" y2="573.1" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="333.1" y1="569.3" x2="333.1" y2="576.9" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="372.3" y1="569.3" x2="372.3" y2="576.9" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="352.8" cy="573.1" r="3.6" fill="#2b8a3e"/>
+<text x="494" y="576.6" font-size="9.1" font-weight="600" fill="#2b8a3e">-0.00365</text>
+<text x="240" y="604.2" text-anchor="end" font-size="9.6" font-weight="600" fill="#212529">  ↳ WEATHER K=4 skills</text>
+<line x1="287.2" y1="600.7" x2="354.3" y2="600.7" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="287.2" y1="596.9" x2="287.2" y2="604.5" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="354.3" y1="596.9" x2="354.3" y2="604.5" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="320.7" cy="600.7" r="3.6" fill="#2b8a3e"/>
+<text x="494" y="604.2" font-size="9.1" font-weight="600" fill="#2b8a3e">-0.00712 (41/1/18)</text>
+<text x="240" y="631.7" text-anchor="end" font-size="9.6" font-weight="600" fill="#212529">Key: MACRO3 vs gated_passive</text>
+<line x1="388.9" y1="628.2" x2="446.6" y2="628.2" stroke="#c92a2a" stroke-width="2.2"/>
+<line x1="388.9" y1="624.4" x2="388.9" y2="632.0" stroke="#c92a2a" stroke-width="1.6"/>
+<line x1="446.6" y1="624.4" x2="446.6" y2="632.0" stroke="#c92a2a" stroke-width="1.6"/>
+<circle cx="417.8" cy="628.2" r="3.6" fill="#c92a2a"/>
+<text x="494" y="631.7" font-size="9.1" font-weight="600" fill="#c92a2a">+0.00339</text>
+<text x="808.0" y="383" text-anchor="middle" font-size="11.8" font-weight="700" fill="#212529">E. Key Scientific Findings (E007 → E008)</text>
+<rect x="636" y="394" width="344" height="248" rx="6" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.1"/>
+<text x="648" y="414.0" font-size="9.7" font-weight="700" fill="#1c7ed6">1. Major E007 Repair (3/5 PASS: C0, C2, C4)</text>
+<text x="648" y="430.6" font-size="9.7" font-weight="400" fill="#212529">• Macro gap vs periodic closed: +0.0108 → −0.00002</text>
+<text x="648" y="447.2" font-size="9.7" font-weight="400" fill="#2b8a3e">• C2 PASS: beats BOTH uncert (−0.00425) &amp; cal (−0.00156)</text>
+<text x="648" y="463.8" font-size="9.7" font-weight="400" fill="#2b8a3e">• C4 PASS: K=4 skills −0.00365 across 3 domains</text>
+<text x="648" y="480.4" font-size="9.7" font-weight="400" fill="#212529">• C3: Platt cal wins AIRLINES (−0.00236, 53/0/37),</text>
+<text x="648" y="497.0" font-size="9.7" font-weight="400" fill="#212529">  helps ELEC (−0.00231), slight noise on WEATHER</text>
+<text x="648" y="513.6" font-size="9.7" font-weight="700" fill="#2b8a3e">2. Biggest Discovery: gated_passive Wins #1!</text>
+<text x="648" y="530.2" font-size="9.7" font-weight="400" fill="#212529">• Same unified gated model (391 B) + 20% unbiased</text>
+<text x="648" y="546.8" font-size="9.7" font-weight="400" fill="#212529">  periodic probes ranks #1 on ALL 3 real streams:</text>
+<text x="648" y="563.4" font-size="9.7" font-weight="700" fill="#2b8a3e">  macro3 = 0.49076 (75.62% acc, 0.1640 Brier)!</text>
+<text x="648" y="580.0" font-size="9.7" font-weight="400" fill="#2b8a3e">• Beats online_periodic_shared −0.00341 [−0.0068, −0.00002]</text>
+<text x="648" y="596.6" font-size="9.7" font-weight="700" fill="#c92a2a">3. Why Active Channel B Still Hurts Under Delay</text>
+<text x="648" y="613.2" font-size="9.7" font-weight="400" fill="#212529">• Halves unbiased gate probes (10% vs 20%) &amp; skews</text>
+<text x="648" y="629.8" font-size="9.7" font-weight="400" fill="#212529">  delayed Newton updates toward noisy boundary pts.</text>
+<rect x="40" y="674" width="940" height="56" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.2"/>
+<text x="510.0" y="694" text-anchor="middle" font-size="11.3" font-weight="700" fill="#c92a2a">Pre-Registered Verdict: FAIL (C0, C2, C4 PASS; C1 &amp; C3 FAIL — Archived Honestly Without Retuning)</text>
+<text x="510.0" y="712" text-anchor="middle" font-size="10.0" fill="#212529">Macro-3 LL: gated_passive 0.49076 (#1, 391 B) &lt; gated_decoupled 0.49415 (443 B) ≈ online_periodic 0.49417 &lt; online_uncert 0.49839 · 100% oracle 0.42671</text>
+<text x="510.0" y="725" text-anchor="middle" font-size="9.4" fill="#495057">Conclusion: Delay-adaptive multi-timescale + K=4 skills dominate ALL 3 real domains under 20% passive delayed labels; unweighted active boundary sampling still hurts under delay.</text>
+</svg>

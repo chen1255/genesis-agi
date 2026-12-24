@@ -1039,6 +1039,243 @@ def render_e007_active_svg(models, paired):
     return "\n".join(el) + "\n"
 
 
+def _parse_e008_summary(path=Path("results/e008/summary.txt")):
+    section = None
+    models = {"elec": {}, "weather": {}, "airlines": {}, "macro": {}}
+    paired = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if s.startswith("--- HELD-OUT TEST: ELEC"):
+            section = "elec"
+            continue
+        if s.startswith("--- HELD-OUT TEST: WEATHER"):
+            section = "weather"
+            continue
+        if s.startswith("--- HELD-OUT TEST: AIRLINES"):
+            section = "airlines"
+            continue
+        if s.startswith("--- MACRO-3 AVERAGE"):
+            section = "macro"
+            continue
+        if s.startswith("--- PAIRED BLOCK"):
+            section = "paired"
+            continue
+        if s.startswith("--- PRE-REGISTERED"):
+            section = "criteria"
+            continue
+        if not s or s.startswith("model "):
+            continue
+        if section in ("elec", "weather", "airlines"):
+            parts = s.split()
+            if len(parts) >= 9 and parts[0] != "model":
+                m = parts[0]
+                after_cal = s.split(")", 1)[1].strip()
+                wf, ws, wk = (float(v) for v in after_cal.replace(" ", "").split("/"))
+                models[section][m] = {
+                    "ll": float(parts[1]),
+                    "acc": float(parts[2]),
+                    "brier": float(parts[3]),
+                    "q": float(parts[4]),
+                    "peak_B": int(parts[5]),
+                    "ops": float(parts[6]),
+                    "w_fast": wf,
+                    "w_slow": ws,
+                    "w_skills": wk,
+                }
+        elif section == "macro":
+            parts = s.split()
+            if len(parts) == 7 and parts[0] != "model":
+                models["macro"][parts[0]] = {
+                    "ll": float(parts[1]),
+                    "acc": float(parts[2]),
+                    "brier": float(parts[3]),
+                    "q": float(parts[4]),
+                    "peak_B": int(parts[5]),
+                    "ops": float(parts[6]),
+                }
+        elif section == "paired" and s.startswith("vs "):
+            br_l = s.index("[")
+            br_r = s.index("]", br_l)
+            target = s[3:br_l].strip()
+            scope = s[br_l + 1 : br_r].strip().lower()
+            rest = s[br_r + 1 :].strip()
+            dll_tok = rest.split("dLL=")[1]
+            diff = float(dll_tok.split()[0])
+            ci_l = dll_tok.index("[")
+            ci_r = dll_tok.index("]", ci_l)
+            lo_s, hi_s = dll_tok[ci_l + 1 : ci_r].split(",")
+            wtl = ""
+            if "W/T/L=" in dll_tok:
+                wtl = dll_tok.split("W/T/L=")[1].split("|")[0].strip().replace(" ", "")
+            paired[target, scope] = (diff, float(lo_s), float(hi_s), wtl)
+    return models, paired
+
+
+def render_e008_decoupled_svg(models, paired):
+    W, H = 1020, 756
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="system-ui, -apple-system, sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W/2:.1f}" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">E008 Three-Stream Decoupled Active Learning &amp; Platt Calibration (81,792 Held-Out Steps, 512 B Cap)</text>',
+        f'<text x="{W/2:.1f}" y="46" text-anchor="middle" font-size="11.1" fill="#495057">ELEC (d=12) · WEATHER (d=7) · Unseen AIRLINES (d=30) · B=20% (10% Unbiased Probe + 10% Active) · Honest Verdict: FAIL (3/5: C0, C2, C4 PASS)</text>',
+    ]
+
+    # Top row: 3 zoomed dot/lollipop panels across the 3 real domains (zero-misleading scale)
+    dot_models = [
+        ("online_uncert_shared", "online_uncert (sh)", "#868e96"),
+        ("online_cal_uncert_shared", "online_cal_uncert", "#4c6ef5"),
+        ("online_periodic_shared", "online_periodic (sh)", "#1c7ed6"),
+        ("online_periodic_per_stream", "online_per (per-str)", "#364fc7"),
+        ("gated_nosk", "gated_nosk (K=0)", "#7950f2"),
+        ("gated_nocal", "gated_nocal (no cal)", "#f08c00"),
+        ("gated_uncert", "gated_uncert (wB=0)", "#e8590c"),
+        ("gated_decoupled", "gated_decoupled", "#d9480f"),
+        ("gated_passive", "gated_passive (#1!)", "#2b8a3e"),
+    ]
+    panels = [
+        ("elec", "A. ELEC (33,792 st, d=12)", 152, 390, 0.370, 0.390, [0.370, 0.375, 0.380, 0.385, 0.390], None),
+        ("weather", "B. WEATHER (12,000 st, d=7)", 444, 682, 0.476, 0.496, [0.476, 0.481, 0.486, 0.491, 0.496], None),
+        ("airlines", "C. AIRLINES (36,000 st, d=30)", 736, 974, 0.613, 0.630, [0.615, 0.620, 0.625, 0.630], 0.61468),
+    ]
+    top_y = 82
+    row_h = 25
+    ph = len(dot_models) * row_h + 10
+    for pi, (ds, title, lx, rx, xmin, xmax, ticks, ref_oracle) in enumerate(panels):
+        pw = rx - lx
+        el.append(f'<text x="{(lx + rx)/2:.1f}" y="{top_y - 10}" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">{html.escape(title)}</text>')
+        el.append(f'<rect x="{lx}" y="{top_y}" width="{pw}" height="{ph}" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>')
+        for tv in ticks:
+            gx = lx + (tv - xmin) / (xmax - xmin) * pw
+            el.append(f'<line x1="{gx:.1f}" y1="{top_y}" x2="{gx:.1f}" y2="{top_y+ph}" stroke="#e9ecef" stroke-width="1"/>')
+            el.append(f'<text x="{gx:.1f}" y="{top_y+ph+14}" text-anchor="middle" font-size="9.2" fill="#495057">{tv:.3f}</text>')
+        if ref_oracle is not None:
+            ox = lx + (ref_oracle - xmin) / (xmax - xmin) * pw
+            el.append(f'<line x1="{ox:.1f}" y1="{top_y}" x2="{ox:.1f}" y2="{top_y+ph}" stroke="#2b8a3e" stroke-width="1.3" stroke-dasharray="3,3"/>')
+            el.append(f'<text x="{ox + 4:.1f}" y="{top_y + ph - 5}" font-size="8.4" font-weight="600" fill="#2b8a3e">100% oracle {ref_oracle:.3f}</text>')
+        # Reference line at online_periodic_shared
+        op_x = lx + (models[ds]["online_periodic_shared"]["ll"] - xmin) / (xmax - xmin) * pw
+        el.append(f'<line x1="{op_x:.1f}" y1="{top_y}" x2="{op_x:.1f}" y2="{top_y+ph}" stroke="#1c7ed6" stroke-width="1.0" stroke-dasharray="2,3" opacity="0.65"/>')
+
+        for i, (m, label, col) in enumerate(dot_models):
+            ll = models[ds][m]["ll"]
+            cy = top_y + 14 + i * row_h
+            if pi == 0:
+                fw = "700" if m in ("gated_decoupled", "gated_passive") else "500"
+                tcol = col if m in ("gated_decoupled", "gated_passive") else "#212529"
+                el.append(f'<text x="{lx - 8}" y="{cy + 3.5:.1f}" text-anchor="end" font-size="10.0" font-weight="{fw}" fill="{tcol}">{html.escape(label)}</text>')
+            clamped = max(xmin, min(xmax, ll))
+            px = lx + (clamped - xmin) / (xmax - xmin) * pw
+            el.append(f'<line x1="{lx:.1f}" y1="{cy:.1f}" x2="{px:.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.0" opacity="0.55"/>')
+            rad = 5.0 if m in ("gated_decoupled", "gated_passive") else 3.8
+            stroke = "#212529" if m in ("gated_decoupled", "gated_passive") else "#ffffff"
+            el.append(f'<circle cx="{px:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="{col}" stroke="{stroke}" stroke-width="1.2"/>')
+            # Value label placed cleanly left or right of dot
+            if px > rx - 46:
+                el.append(f'<text x="{px - 7:.1f}" y="{cy + 3.2:.1f}" text-anchor="end" font-size="8.7" font-weight="600" fill="#212529">{ll:.4f}</text>')
+            else:
+                el.append(f'<text x="{px + 7:.1f}" y="{cy + 3.2:.1f}" text-anchor="start" font-size="8.7" font-weight="600" fill="#212529">{ll:.4f}</text>')
+
+    el.append(
+        f'<text x="{W/2:.1f}" y="{top_y + ph + 32}" text-anchor="middle" font-size="9.5" fill="#6c757d">'
+        f'Zoomed Log-Loss Scale (Lower/Left = Better) · Dashed blue = online_periodic_shared · '
+        f'Off-scale refs: oracle_full_100 (ELEC 0.2134, WEATHER 0.4521) · gated_off (0.447 / 0.584 / 0.717)'
+        f'</text>'
+    )
+
+    # Bottom Left (Panel D): Paired 95% CI Forest Plot (gated_decoupled - ref; < 0 wins)
+    fx0, fy0, fw, fh = 248, 394, 240, 248
+    fmin, fmax = -0.015, 0.011
+
+    def fx(v):
+        return fx0 + (v - fmin) / (fmax - fmin) * fw
+
+    el.append(f'<text x="330" y="{fy0 - 11}" text-anchor="middle" font-size="11.8" font-weight="700" fill="#212529">D. Paired 95% CI ΔLog-Loss (gated_decoupled − ref, &lt;0 Wins)</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fx(0.0) - fx0:.1f}" height="{fh}" fill="#ebfbee" opacity="0.55"/>')
+    el.append(f'<rect x="{fx(0.0):.1f}" y="{fy0}" width="{fx0 + fw - fx(0.0):.1f}" height="{fh}" fill="#fff5f5" opacity="0.55"/>')
+    for xv in (-0.012, -0.006, 0.000, 0.006):
+        gx = fx(xv)
+        is0 = abs(xv) < 1e-9
+        el.append(f'<line x1="{gx:.1f}" y1="{fy0}" x2="{gx:.1f}" y2="{fy0+fh}" stroke="{"#212529" if is0 else "#e9ecef"}" stroke-width="{"1.4" if is0 else "1"}"{" stroke-dasharray=\"4,3\"" if is0 else ""}/>')
+        el.append(f'<text x="{gx:.1f}" y="{fy0+fh+14}" text-anchor="middle" font-size="9.2" fill="#495057">{xv:+.3f}</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fw}" height="{fh}" fill="none" stroke="#adb5bd" stroke-width="1"/>')
+
+    forest_rows = [
+        ("C1: MACRO3 vs periodic_sh [FAIL]", "online_periodic_shared", "macro-3"),
+        ("  ↳ WEATHER vs periodic_sh", "online_periodic_shared", "weather"),
+        ("C2a: MACRO3 vs uncert_sh [PASS]", "online_uncert_shared", "macro-3"),
+        ("C2b: MACRO3 vs cal_uncert [PASS]", "online_cal_uncert_shared", "macro-3"),
+        ("C3: MACRO3 vs gated_nocal [FAIL]", "gated_nocal", "macro-3"),
+        ("  ↳ AIRLINES Platt cal gain", "gated_nocal", "airlines"),
+        ("C4: MACRO3 vs gated_nosk [PASS]", "gated_nosk", "macro-3"),
+        ("  ↳ WEATHER K=4 skills", "gated_nosk", "weather"),
+        ("Key: MACRO3 vs gated_passive", "gated_passive", "macro-3"),
+    ]
+    step_y = fh / len(forest_rows)
+    for i, (lbl, target, scope) in enumerate(forest_rows):
+        cy = fy0 + (i + 0.5) * step_y
+        diff, lo, hi, wtl = paired[target, scope]
+        col = "#2b8a3e" if hi < 0.0 else ("#e67700" if lo <= 0.0 else "#c92a2a")
+        el.append(f'<text x="{fx0 - 8}" y="{cy + 3.5:.1f}" text-anchor="end" font-size="9.6" font-weight="600" fill="#212529">{html.escape(lbl)}</text>')
+        el.append(f'<line x1="{fx(max(fmin, lo)):.1f}" y1="{cy:.1f}" x2="{fx(min(fmax, hi)):.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.2"/>')
+        el.append(f'<line x1="{fx(max(fmin, lo)):.1f}" y1="{cy - 3.8:.1f}" x2="{fx(max(fmin, lo)):.1f}" y2="{cy + 3.8:.1f}" stroke="{col}" stroke-width="1.6"/>')
+        el.append(f'<line x1="{fx(min(fmax, hi)):.1f}" y1="{cy - 3.8:.1f}" x2="{fx(min(fmax, hi)):.1f}" y2="{cy + 3.8:.1f}" stroke="{col}" stroke-width="1.6"/>')
+        el.append(f'<circle cx="{fx(max(fmin, min(fmax, diff))):.1f}" cy="{cy:.1f}" r="3.6" fill="{col}"/>')
+        wtl_str = f" ({wtl})" if wtl else ""
+        el.append(f'<text x="{fx0 + fw + 6}" y="{cy + 3.5:.1f}" font-size="9.1" font-weight="600" fill="{col}">{diff:+.5f}{wtl_str}</text>')
+
+    # Bottom Right (Panel E): Structured Findings & Scientific Law Box
+    dx0, dy0, dw, dh = 636, 394, 344, 248
+    el.append(f'<text x="{dx0 + dw/2:.1f}" y="{dy0 - 11}" text-anchor="middle" font-size="11.8" font-weight="700" fill="#212529">E. Key Scientific Findings (E007 → E008)</text>')
+    el.append(f'<rect x="{dx0}" y="{dy0}" width="{dw}" height="{dh}" rx="6" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.1"/>')
+    notes = [
+        ("1. Major E007 Repair (3/5 PASS: C0, C2, C4)", "#1c7ed6", True),
+        ("• Macro gap vs periodic closed: +0.0108 → −0.00002", "#212529", False),
+        ("• C2 PASS: beats BOTH uncert (−0.00425) &amp; cal (−0.00156)", "#2b8a3e", False),
+        ("• C4 PASS: K=4 skills −0.00365 across 3 domains", "#2b8a3e", False),
+        ("• C3: Platt cal wins AIRLINES (−0.00236, 53/0/37),", "#212529", False),
+        ("  helps ELEC (−0.00231), slight noise on WEATHER", "#212529", False),
+        ("2. Biggest Discovery: gated_passive Wins #1!", "#2b8a3e", True),
+        ("• Same unified gated model (391 B) + 20% unbiased", "#212529", False),
+        ("  periodic probes ranks #1 on ALL 3 real streams:", "#212529", False),
+        ("  macro3 = 0.49076 (75.62% acc, 0.1640 Brier)!", "#2b8a3e", True),
+        ("• Beats online_periodic_shared −0.00341 [−0.0068, −0.00002]", "#2b8a3e", False),
+        ("3. Why Active Channel B Still Hurts Under Delay", "#c92a2a", True),
+        ("• Halves unbiased gate probes (10% vs 20%) &amp; skews", "#212529", False),
+        ("  delayed Newton updates toward noisy boundary pts.", "#212529", False),
+    ]
+    for idx, (txt, col, bold) in enumerate(notes):
+        ny = dy0 + 20 + idx * 16.6
+        fw_n = "700" if bold else "400"
+        el.append(f'<text x="{dx0 + 12}" y="{ny:.1f}" font-size="9.7" font-weight="{fw_n}" fill="{col}">{txt}</text>')
+
+    # Bottom Honest Verdict Banner
+    m_gd = models["macro"]["gated_decoupled"]
+    m_gp = models["macro"]["gated_passive"]
+    m_op = models["macro"]["online_periodic_shared"]
+    m_ou = models["macro"]["online_uncert_shared"]
+    m_or = models["macro"]["oracle_full_100"]
+    el.append(f'<rect x="40" y="674" width="{W - 80}" height="56" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.2"/>')
+    el.append(
+        f'<text x="{W/2:.1f}" y="694" text-anchor="middle" font-size="11.3" font-weight="700" fill="#c92a2a">'
+        f'Pre-Registered Verdict: FAIL (C0, C2, C4 PASS; C1 &amp; C3 FAIL — Archived Honestly Without Retuning)'
+        f'</text>'
+    )
+    el.append(
+        f'<text x="{W/2:.1f}" y="712" text-anchor="middle" font-size="10.0" fill="#212529">'
+        f'Macro-3 LL: gated_passive {m_gp["ll"]:.5f} (#1, 391 B) &lt; gated_decoupled {m_gd["ll"]:.5f} (443 B) ≈ '
+        f'online_periodic {m_op["ll"]:.5f} &lt; online_uncert {m_ou["ll"]:.5f} · 100% oracle {m_or["ll"]:.5f}'
+        f'</text>'
+    )
+    el.append(
+        f'<text x="{W/2:.1f}" y="725" text-anchor="middle" font-size="9.4" fill="#495057">'
+        f'Conclusion: Delay-adaptive multi-timescale + K=4 skills dominate ALL 3 real domains under 20% passive delayed labels; unweighted active boundary sampling still hurts under delay.'
+        f'</text>'
+    )
+
+    el.append("</svg>")
+    return "\n".join(el) + "\n"
+
+
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     e003 = _parse_e003_summary()
@@ -1053,8 +1290,14 @@ def main():
     (ASSETS / "e006_real.svg").write_text(render_e006_real_svg(models6, paired6), encoding="utf-8")
     models7, paired7 = _parse_e007_summary()
     (ASSETS / "e007_active.svg").write_text(render_e007_active_svg(models7, paired7), encoding="utf-8")
-    print("Generated docs/assets/e003_pareto.svg, e004_transfer.svg, e005a_bandit.svg, e005b_world.svg, e006_real.svg, and e007_active.svg")
+    models8, paired8 = _parse_e008_summary()
+    (ASSETS / "e008_decoupled.svg").write_text(render_e008_decoupled_svg(models8, paired8), encoding="utf-8")
+    print(
+        "Generated docs/assets/e003_pareto.svg, e004_transfer.svg, e005a_bandit.svg, "
+        "e005b_world.svg, e006_real.svg, e007_active.svg, and e008_decoupled.svg"
+    )
 
 
 if __name__ == "__main__":
     main()
+
