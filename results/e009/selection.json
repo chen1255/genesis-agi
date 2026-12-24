@@ -1,0 +1,61 @@
+{
+  "gated_linear": {
+    "alpha_share": 0.01,
+    "dev_airlines_ll": 0.690511,
+    "dev_elec_ll": 0.155779,
+    "dev_macro_ll": 0.439972,
+    "dev_weather_ll": 0.473626,
+    "gamma_fast": 0.84,
+    "gamma_slow": 0.98,
+    "lr_fast": 1.2
+  },
+  "gated_modrep": {
+    "dev_airlines_ll": 0.646556,
+    "dev_elec_ll": 0.129956,
+    "dev_macro_ll": 0.415485,
+    "dev_weather_ll": 0.469943,
+    "gamma_cf": 0.88,
+    "gamma_cs": 0.996,
+    "lam_nl": 3.0,
+    "lr_nl": 1.0
+  },
+  "grid_sizes": {
+    "gated_linear": 24,
+    "gated_modrep": 24,
+    "online_linear": 24,
+    "online_nl": 24
+  },
+  "online_linear_shared": {
+    "dev_macro_ll": 0.462888,
+    "gamma": 0.985,
+    "lr": 1.0
+  },
+  "online_nl_per_stream": {
+    "airlines": {
+      "dev_ll": 0.643575,
+      "gamma": 0.996,
+      "lam_nl": 4.0,
+      "lr": 0.5
+    },
+    "elec": {
+      "dev_ll": 0.12939,
+      "gamma": 0.86,
+      "lam_nl": 4.0,
+      "lr": 1.0
+    },
+    "weather": {
+      "dev_ll": 0.465087,
+      "gamma": 0.996,
+      "lam_nl": 4.0,
+      "lr": 0.5
+    }
+  },
+  "online_nl_shared": {
+    "dev_macro_ll": 0.432794,
+    "gamma": 0.996,
+    "lam_nl": 4.0,
+    "lr": 1.0
+  },
+  "protocol": "E009",
+  "state_cap_bytes": 2048
+}

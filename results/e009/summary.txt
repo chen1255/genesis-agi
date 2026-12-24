@@ -1,0 +1,113 @@
+E009 Three-Stream 2 KB Modular Multi-Representation Gated Streaming Summary
+===========================================================================
+State Cap: 2048 B | Modules: Linear(fast/slow+K=4) + Quad+RFF16(fast/slow) + EntitySketch(M=256)
+DEV online_linear_shared : lr=1.0 gamma=0.985 (macro3=0.462888)
+DEV gated_linear (E006)  : lr_f=1.2 g_f=0.84 g_s=0.98 a=0.01 (macro3=0.439972)
+DEV online_nl_shared     : lr=1.0 gamma=0.996 lam=4.0 (macro3=0.432794)
+DEV gated_modrep (unif.) : lr_nl=1.0 g_cf=0.88 g_cs=0.996 lam_nl=3.0 (macro3=0.415485)
+
+--- HELD-OUT TEST: ELEC (88x384=33792 steps, d=6) ---
+model                    logloss   acc(%)    brier  peakB  ops/st        w_L/w_Sk/w_C/w_E
+majority                 0.68078   57.836  0.24384     12     4.0  1.00/ 0.00/ 0.00/ 0.00
+persistence              0.40519   85.884  0.12077     21     6.0  1.00/ 0.00/ 0.00/ 0.00
+online_linear_shared     0.25569   89.574  0.07714    113   132.0  1.00/ 0.00/ 0.00/ 0.00
+gated_linear             0.20765   91.602  0.06188    395   368.1  0.57/ 0.43/ 0.00/ 0.00
+online_nl_shared         0.22268   91.320  0.06555   1304   742.0  1.00/ 0.00/ 0.00/ 0.00
+online_nl_per_stream     0.18845   92.747  0.05398   1304   742.0  1.00/ 0.00/ 0.00/ 0.00
+gated_off                0.21860   92.081  0.06106    139   132.0  1.00/ 0.00/ 0.00/ 0.00
+gated_nocont             0.20876   91.501  0.06233   1479   609.5  0.54/ 0.40/ 0.00/ 0.06
+gated_noent              0.18467   92.628  0.05489    703  1253.0  0.20/ 0.29/ 0.51/ 0.00
+gated_nosk               0.18647   92.554  0.05531   1747  1387.7  0.29/ 0.00/ 0.62/ 0.09
+gated_modrep             0.18567   92.602  0.05516   1835  1497.5  0.19/ 0.26/ 0.51/ 0.04
+oracle_linear_block      0.33425   84.606  0.10651      0     0.0  1.00/ 0.00/ 0.00/ 0.00
+
+--- HELD-OUT TEST: WEATHER (60x200=12000 steps, d=8) ---
+model                    logloss   acc(%)    brier  peakB  ops/st        w_L/w_Sk/w_C/w_E
+majority                 0.62725   67.992  0.21774     12     4.0  1.00/ 0.00/ 0.00/ 0.00
+persistence              0.59295   68.067  0.20238     21     6.0  1.00/ 0.00/ 0.00/ 0.00
+online_linear_shared     0.45848   78.275  0.14909    145   172.0  1.00/ 0.00/ 0.00/ 0.00
+gated_linear             0.44908   78.108  0.14723    491   451.8  0.39/ 0.61/ 0.00/ 0.00
+online_nl_shared         0.44807   78.850  0.14489   1356   900.0  1.00/ 0.00/ 0.00/ 0.00
+online_nl_per_stream     0.44414   78.725  0.14482   1356   900.0  1.00/ 0.00/ 0.00/ 0.00
+gated_off                0.81647   74.850  0.19893    171   172.0  1.00/ 0.00/ 0.00/ 0.00
+gated_nocont             0.44917   78.108  0.14725   1591   773.1  0.29/ 0.54/ 0.00/ 0.17
+gated_noent              0.44310   78.908  0.14456    831  1476.9  0.22/ 0.43/ 0.36/ 0.00
+gated_nosk               0.44409   78.867  0.14461   1891  1665.0  0.32/ 0.00/ 0.44/ 0.24
+gated_modrep             0.44294   78.875  0.14451   1995  1796.9  0.19/ 0.37/ 0.33/ 0.12
+oracle_linear_block      0.41752   80.317  0.13528      0     0.0  1.00/ 0.00/ 0.00/ 0.00
+
+--- HELD-OUT TEST: AIRLINES (90x400=36000 steps, d=7) ---
+model                    logloss   acc(%)    brier  peakB  ops/st        w_L/w_Sk/w_C/w_E
+majority                 0.63351   67.092  0.22078     12     4.0  1.00/ 0.00/ 0.00/ 0.00
+persistence              0.62491   67.103  0.21691     21     6.0  1.00/ 0.00/ 0.00/ 0.00
+online_linear_shared     0.62990   66.728  0.21738    129   152.0  1.00/ 0.00/ 0.00/ 0.00
+gated_linear             0.61449   68.064  0.21144    443   379.2  0.29/ 0.71/ 0.00/ 0.00
+online_nl_shared         0.59640   70.150  0.20220   1330   821.0  1.00/ 0.00/ 0.00/ 0.00
+online_nl_per_stream     0.58065   70.942  0.19669   1330   821.0  1.00/ 0.00/ 0.00/ 0.00
+gated_off                0.99778   62.467  0.28749    155   152.0  1.00/ 0.00/ 0.00/ 0.00
+gated_nocont             0.58471   70.728  0.19854   1535   675.2  0.14/ 0.28/ 0.00/ 0.58
+gated_noent              0.61538   68.122  0.21163    767  1348.5  0.24/ 0.56/ 0.20/ 0.00
+gated_nosk               0.58473   70.861  0.19821   1819  1518.1  0.18/ 0.00/ 0.15/ 0.67
+gated_modrep             0.58562   70.669  0.19883   1915  1633.8  0.11/ 0.24/ 0.09/ 0.56
+oracle_linear_block      0.59364   68.944  0.20342      0     0.0  1.00/ 0.00/ 0.00/ 0.00
+
+--- MACRO-3 AVERAGE ACROSS ALL 3 REAL DOMAINS (elec + weather + airlines) ---
+model                  macro3_ll macro3_acc%  macro3_br  max_B  avg_ops
+majority                 0.64718      64.307    0.22745     12      4.0
+persistence              0.54102      73.685    0.18002     21      6.0
+online_linear_shared     0.44802      78.192    0.14787    145    152.0
+gated_linear             0.42374      79.258    0.14019    491    399.7
+online_nl_shared         0.42238      80.107    0.13755   1356    821.0
+online_nl_per_stream     0.40441      80.804    0.13183   1356    821.0
+gated_off                0.67762      76.466    0.18249    171    152.0
+gated_nocont             0.41422      80.112    0.13604   1591    685.9
+gated_noent              0.41438      79.886    0.13703    831   1359.5
+gated_nosk               0.40510      80.761    0.13271   1891   1523.6
+gated_modrep             0.40474      80.715    0.13283   1995   1642.7
+oracle_linear_block      0.44847      77.956    0.14840      0      0.0
+
+--- PAIRED BLOCK COMPARISONS (gated_modrep - baseline; negative dLL / positive dAcc favors gated_modrep) ---
+  vs online_linear_shared   [elec    ] dLL=-0.07001 [-0.07885,-0.06118] W/T/L=85/ 0/ 3 | dAcc=+3.027pp [+2.514,+3.541] W/T/L=83/ 2/ 3
+  vs online_linear_shared   [weather ] dLL=-0.01553 [-0.02010,-0.01096] W/T/L=49/ 0/11 | dAcc=+0.600pp [+0.030,+1.170] W/T/L=26/10/24
+  vs online_linear_shared   [airlines] dLL=-0.04428 [-0.04869,-0.03987] W/T/L=90/ 0/ 0 | dAcc=+3.942pp [+3.198,+4.685] W/T/L=78/ 6/ 6
+  vs online_linear_shared   [MACRO-3 ] dLL=-0.04328 [-0.04690,-0.03965]
+  vs gated_linear           [elec    ] dLL=-0.02198 [-0.02547,-0.01848] W/T/L=84/ 0/ 4 | dAcc=+1.000pp [+0.773,+1.228] W/T/L=71/ 6/11
+  vs gated_linear           [weather ] dLL=-0.00614 [-0.00945,-0.00283] W/T/L=43/ 0/17 | dAcc=+0.767pp [+0.272,+1.262] W/T/L=34/ 7/19
+  vs gated_linear           [airlines] dLL=-0.02887 [-0.03307,-0.02468] W/T/L=82/ 0/ 8 | dAcc=+2.606pp [+1.947,+3.264] W/T/L=66/10/14
+  vs gated_linear           [MACRO-3 ] dLL=-0.01900 [-0.02112,-0.01687]
+  vs online_nl_shared       [elec    ] dLL=-0.03700 [-0.04294,-0.03107] W/T/L=85/ 0/ 3 | dAcc=+1.281pp [+0.990,+1.572] W/T/L=70/ 4/14
+  vs online_nl_shared       [weather ] dLL=-0.00513 [-0.00881,-0.00145] W/T/L=34/ 0/26 | dAcc=+0.025pp [-0.424,+0.474] W/T/L=32/ 5/23
+  vs online_nl_shared       [airlines] dLL=-0.01078 [-0.01224,-0.00932] W/T/L=89/ 0/ 1 | dAcc=+0.519pp [+0.234,+0.805] W/T/L=58/ 6/26
+  vs online_nl_shared       [MACRO-3 ] dLL=-0.01764 [-0.02002,-0.01526]
+  vs online_nl_per_stream   [elec    ] dLL=-0.00278 [-0.00577,+0.00021] W/T/L=39/ 0/49 | dAcc=-0.145pp [-0.347,+0.057] W/T/L=36/ 9/43
+  vs online_nl_per_stream   [weather ] dLL=-0.00119 [-0.00480,+0.00241] W/T/L=29/ 0/31 | dAcc=+0.150pp [-0.308,+0.608] W/T/L=28/ 8/24
+  vs online_nl_per_stream   [airlines] dLL=+0.00497 [+0.00408,+0.00586] W/T/L=10/ 0/80 | dAcc=-0.272pp [-0.527,-0.017] W/T/L=27/14/49
+  vs online_nl_per_stream   [MACRO-3 ] dLL=+0.00033 [-0.00126,+0.00192]
+  vs gated_nocont           [elec    ] dLL=-0.02309 [-0.02678,-0.01941] W/T/L=83/ 0/ 5 | dAcc=+1.101pp [+0.878,+1.324] W/T/L=74/ 3/11
+  vs gated_nocont           [weather ] dLL=-0.00623 [-0.00936,-0.00310] W/T/L=41/ 0/19 | dAcc=+0.767pp [+0.310,+1.223] W/T/L=34/ 9/17
+  vs gated_nocont           [airlines] dLL=+0.00091 [+0.00074,+0.00107] W/T/L=11/ 0/79 | dAcc=-0.058pp [-0.161,+0.044] W/T/L=29/24/37
+  vs gated_nocont           [MACRO-3 ] dLL=-0.00947 [-0.01108,-0.00786]
+  vs gated_noent            [elec    ] dLL=+0.00100 [+0.00063,+0.00137] W/T/L=15/ 0/73 | dAcc=-0.027pp [-0.091,+0.038] W/T/L=19/41/28
+  vs gated_noent            [weather ] dLL=-0.00015 [-0.00054,+0.00023] W/T/L=26/ 0/34 | dAcc=-0.033pp [-0.180,+0.114] W/T/L=17/28/15
+  vs gated_noent            [airlines] dLL=-0.02976 [-0.03361,-0.02591] W/T/L=89/ 0/ 1 | dAcc=+2.547pp [+1.976,+3.118] W/T/L=73/10/ 7
+  vs gated_noent            [MACRO-3 ] dLL=-0.00964 [-0.01093,-0.00834]
+  vs gated_nosk             [elec    ] dLL=-0.00080 [-0.00178,+0.00017] W/T/L=48/ 0/40 | dAcc=+0.047pp [-0.085,+0.180] W/T/L=35/21/32
+  vs gated_nosk             [weather ] dLL=-0.00115 [-0.00245,+0.00016] W/T/L=31/ 0/29 | dAcc=+0.008pp [-0.277,+0.294] W/T/L=20/12/28
+  vs gated_nosk             [airlines] dLL=+0.00089 [+0.00059,+0.00119] W/T/L=21/ 0/69 | dAcc=-0.192pp [-0.348,-0.036] W/T/L=26/22/42
+  vs gated_nosk             [MACRO-3 ] dLL=-0.00035 [-0.00090,+0.00020]
+  vs gated_off              [elec    ] dLL=-0.03293 [-0.03759,-0.02828] W/T/L=85/ 0/ 3 | dAcc=+0.521pp [+0.295,+0.747] W/T/L=57/ 8/23
+  vs gated_off              [weather ] dLL=-0.37353 [-0.40417,-0.34289] W/T/L=60/ 0/ 0 | dAcc=+4.025pp [+3.291,+4.759] W/T/L=57/ 0/ 3
+  vs gated_off              [airlines] dLL=-0.41216 [-0.42789,-0.39644] W/T/L=90/ 0/ 0 | dAcc=+8.203pp [+7.653,+8.752] W/T/L=89/ 0/ 1
+  vs gated_off              [MACRO-3 ] dLL=-0.27287 [-0.28446,-0.26129]
+  vs oracle_linear_block    [elec    ] dLL=-0.14857 [-0.16440,-0.13274] W/T/L=87/ 0/ 1 | dAcc=+7.996pp [+6.982,+9.010] W/T/L=88/ 0/ 0
+  vs oracle_linear_block    [weather ] dLL=+0.02542 [+0.01739,+0.03345] W/T/L= 7/ 0/53 | dAcc=-1.442pp [-2.056,-0.827] W/T/L=11/ 9/40
+  vs oracle_linear_block    [airlines] dLL=-0.00802 [-0.01247,-0.00357] W/T/L=57/ 0/33 | dAcc=+1.725pp [+1.171,+2.279] W/T/L=55/ 9/26
+  vs oracle_linear_block    [MACRO-3 ] dLL=-0.04372 [-0.04982,-0.03762]
+
+--- PRE-REGISTERED CRITERIA EVALUATION ---
+C0 Anchor & 2KB state sanity (3 streams): PASS
+C1 vs gated_linear (macro3 CI hi<0, each<=+0.002): macro3=-0.01900 [-0.02112,-0.01687] (e=-0.02198, w=-0.00614, a=-0.02887) -> PASS
+C2 vs online_nl_shared (macro3 CI hi<0, each<=+0.003): macro3=-0.01764 [-0.02002,-0.01526] (e=-0.03700, w=-0.00513, a=-0.01078) -> PASS
+C3 Quad+RFF16 vs gated_nocont (macro3 & elec CI hi<0): macro3=-0.00947 [-0.01108,-0.00786], elec=-0.02309 [-0.02678,-0.01941] -> PASS
+C4 EntitySketch vs gated_noent (macro3 & airlines CI hi<0): macro3=-0.00964 [-0.01093,-0.00834], airlines=-0.02976 [-0.03361,-0.02591] -> PASS
+OVERALL VERDICT: PASS
