@@ -608,6 +608,231 @@ def render_e005b_world_svg(models, paired):
     return "\n".join(el) + "\n"
 
 
+def _parse_e006_summary(path=Path("results/e006/summary.txt")):
+    section = None
+    models = {"elec": {}, "weather": {}, "macro": {}}
+    paired = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if s.startswith("--- HELD-OUT TEST: ELEC"):
+            section = "elec"
+            continue
+        if s.startswith("--- HELD-OUT TEST: WEATHER"):
+            section = "weather"
+            continue
+        if s.startswith("--- MACRO AVERAGE"):
+            section = "macro"
+            continue
+        if s.startswith("--- PAIRED BLOCK"):
+            section = "paired"
+            continue
+        if s.startswith("--- PRE-REGISTERED"):
+            section = "criteria"
+            continue
+        if not s or s.startswith("model "):
+            continue
+        if section in ("elec", "weather"):
+            parts = s.split()
+            if len(parts) >= 9 and parts[0] != "model":
+                m = parts[0]
+                wf, ws, wk = (float(v) for v in "".join(parts[8:]).split("/"))
+                models[section][m] = {
+                    "ll": float(parts[1]),
+                    "acc": float(parts[2]),
+                    "brier": float(parts[3]),
+                    "peak_B": int(parts[4]),
+                    "ops": float(parts[5]),
+                    "promos": int(parts[6]),
+                    "arch": int(parts[7]),
+                    "w_fast": wf,
+                    "w_slow": ws,
+                    "w_skills": wk,
+                }
+        elif section == "macro":
+            parts = s.split()
+            if len(parts) == 6 and parts[0] != "model":
+                models["macro"][parts[0]] = {
+                    "ll": float(parts[1]),
+                    "acc": float(parts[2]),
+                    "brier": float(parts[3]),
+                    "peak_B": int(parts[4]),
+                    "ops": float(parts[5]),
+                }
+        elif section == "paired" and s.startswith("vs "):
+            # Format: vs <target> [<scope>] dLL=<val> [<lo>,<hi>] [W/T/L=w/t/l ...]
+            br_l = s.index("[")
+            br_r = s.index("]", br_l)
+            target = s[3:br_l].strip()
+            scope = s[br_l + 1 : br_r].strip().lower()
+            rest = s[br_r + 1 :].strip()
+            dll_tok = rest.split("dLL=")[1]
+            diff = float(dll_tok.split()[0])
+            ci_l = dll_tok.index("[")
+            ci_r = dll_tok.index("]", ci_l)
+            lo_s, hi_s = dll_tok[ci_l + 1 : ci_r].split(",")
+            wtl = ""
+            if "W/T/L=" in dll_tok:
+                wtl = dll_tok.split("W/T/L=")[1].split("|")[0].strip().replace(" ", "")
+            paired[target, scope] = (diff, float(lo_s), float(hi_s), wtl)
+    return models, paired
+
+
+def render_e006_real_svg(models, paired):
+    W, H = 980, 700
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="system-ui, -apple-system, sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W/2:.1f}" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">E006 Non-Synthetic Real-World Streaming Benchmark (45,792 Held-Out Steps, 512 B Cap)</text>',
+        f'<text x="{W/2:.1f}" y="47" text-anchor="middle" font-size="11.2" fill="#495057">One Unified DEV-Selected Config Across Fast-Drift NSW Electricity (88×384) &amp; Slow/Noisy 50-Yr NOAA Weather (60×200) · Verdict: PASS (5/5)</text>',
+    ]
+
+    bar_order = [
+        ("persistence", "persistence (Markov-1)", "#adb5bd"),
+        ("static_linear", "static_linear (γ=1.0)", "#868e96"),
+        ("online_linear_shared", "online_linear (shared)", "#1c7ed6"),
+        ("online_linear_per_stream", "online_linear (per-stream)", "#4c6ef5"),
+        ("gated_off", "gated_off (gate=False)", "#e8590c"),
+        ("gated_nosk", "gated_nosk (K=0)", "#7950f2"),
+        ("gated_stream", "gated_stream (K=4, ≤491B)", "#2b8a3e"),
+        ("oracle_static", "oracle_static (hindsight)", "#495057"),
+        ("oracle_block", "oracle_block (hindsight)", "#212529"),
+    ]
+
+    # Top two panels: Log-Loss horizontal bars (lower is better)
+    panels = [
+        ("elec", "A. Held-Out ELEC (88×384 = 33,792 steps) · Log-Loss ↓", 36, 468, 0.45),
+        ("weather", "B. Held-Out WEATHER (60×200 = 12,000 steps) · Log-Loss ↓", 512, 944, 0.65),
+    ]
+    top_y = 78
+    row_h = 26
+    for ds, title, px0, px1, xcap in panels:
+        lx = px0 + 158
+        rx = px1 - 12
+        pw = rx - lx
+        el.append(f'<text x="{(px0+px1)/2:.1f}" y="{top_y - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">{html.escape(title)}</text>')
+        ph = len(bar_order) * row_h + 10
+        el.append(f'<rect x="{lx}" y="{top_y}" width="{pw}" height="{ph}" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>')
+        ticks = [0.0, 0.1, 0.2, 0.3, 0.4] if ds == "elec" else [0.0, 0.2, 0.4, 0.6]
+        for tv in ticks:
+            gx = lx + (tv / xcap) * pw
+            el.append(f'<line x1="{gx:.1f}" y1="{top_y}" x2="{gx:.1f}" y2="{top_y+ph}" stroke="#e9ecef" stroke-width="1"/>')
+            el.append(f'<text x="{gx:.1f}" y="{top_y+ph+14}" text-anchor="middle" font-size="9.8" fill="#495057">{tv:.1f}</text>')
+        for i, (m, label, col) in enumerate(bar_order):
+            d = models[ds][m]
+            ll = d["ll"]
+            acc = d["acc"]
+            cy = top_y + 7 + i * row_h
+            bh = 16
+            clipped = ll > xcap
+            bw = (min(ll, xcap) / xcap) * pw
+            fw = "700" if m == "gated_stream" else "500"
+            el.append(f'<text x="{lx - 7}" y="{cy + 12:.1f}" text-anchor="end" font-size="10.2" font-weight="{fw}" fill="#212529">{html.escape(label)}</text>')
+            el.append(f'<rect x="{lx:.1f}" y="{cy:.1f}" width="{bw:.1f}" height="{bh}" rx="2" fill="{col}" opacity="{"0.95" if m=="gated_stream" else "0.82"}"/>')
+            val_txt = f"{ll:.3f} ({acc:.1f}%)" + (" ▶" if clipped else "")
+            tx = lx + bw + 5 if not clipped and bw < pw - 92 else lx + bw - 5
+            anc = "start" if not clipped and bw < pw - 92 else "end"
+            tcol = "#ffffff" if anc == "end" else "#212529"
+            el.append(f'<text x="{tx:.1f}" y="{cy + 12:.1f}" text-anchor="{anc}" font-size="9.5" font-weight="600" fill="{tcol}">{html.escape(val_txt)}</text>')
+
+    # Bottom Left (Panel C): Automatic Posterior Weight Decomposition of gated_stream
+    cx0, cy0, cw, ch = 44, 376, 360, 238
+    el.append(f'<text x="{cx0 + cw/2:.1f}" y="{cy0 - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">C. Auto Self-Routing Posterior Mass (gated_stream)</text>')
+    el.append(f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="6" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>')
+    # Legend
+    leg_items = [("Fast (γ=0.78)", "#1c7ed6"), ("Slow (γ=0.985)", "#f08c00"), ("K=4 Skills", "#2b8a3e")]
+    for idx, (ltxt, lcol) in enumerate(leg_items):
+        lx_i = cx0 + 18 + idx * 114
+        el.append(f'<rect x="{lx_i}" y="{cy0 + 14}" width="11" height="11" rx="2" fill="{lcol}"/>')
+        el.append(f'<text x="{lx_i + 16}" y="{cy0 + 23}" font-size="10.2" fill="#212529">{html.escape(ltxt)}</text>')
+
+    bar_x = cx0 + 78
+    bar_w = cw - 96
+    for idx, (ds, lbl, sub) in enumerate([
+        ("elec", "ELEC", "Fast drift (59 promos, 178 arch)"),
+        ("weather", "WEATHER", "Slow/noisy (22 promos, 62 arch)"),
+    ]):
+        d = models[ds]["gated_stream"]
+        by = cy0 + 54 + idx * 82
+        wf, ws, wk = d["w_fast"], d["w_slow"], d["w_skills"]
+        el.append(f'<text x="{bar_x - 8}" y="{by + 19}" text-anchor="end" font-size="11" font-weight="700" fill="#212529">{lbl}</text>')
+        cur_x = bar_x
+        for frac, col in ((wf, "#1c7ed6"), (ws, "#f08c00"), (wk, "#2b8a3e")):
+            seg_w = frac * bar_w
+            el.append(f'<rect x="{cur_x:.1f}" y="{by}" width="{seg_w:.1f}" height="28" fill="{col}"/>')
+            if frac >= 0.11:
+                el.append(f'<text x="{cur_x + seg_w/2:.1f}" y="{by + 18}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">{frac*100:.0f}%</text>')
+            cur_x += seg_w
+        el.append(f'<rect x="{bar_x}" y="{by}" width="{bar_w}" height="28" fill="none" stroke="#495057" stroke-width="0.8"/>')
+        el.append(f'<text x="{bar_x}" y="{by + 44}" font-size="9.8" fill="#495057">{html.escape(sub)} · peak {d["peak_B"]} B</text>')
+
+    el.append(
+        f'<text x="{cx0 + cw/2:.1f}" y="{cy0 + ch - 14}" text-anchor="middle" font-size="9.8" fill="#495057">'
+        f'Zero stream-specific tuning: shifts fast+skills on ELEC, slow+skills on WEATHER'
+        f'</text>'
+    )
+
+    # Bottom Right (Panel D): Forest plot of block-paired 95% CIs (dLL = gated_stream - ref; <0 wins!)
+    fx0, fy0, fw, fh = 612, 376, 224, 212
+    fmin, fmax = -0.042, 0.010
+
+    def fx(v):
+        return fx0 + (v - fmin) / (fmax - fmin) * fw
+
+    el.append(f'<text x="{(432 + 944)/2:.1f}" y="{fy0 - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">D. Block-Paired 95% CI ΔLog-Loss (gated_stream − ref, &lt;0 Wins)</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fx(0.0) - fx0:.1f}" height="{fh}" fill="#ebfbee" opacity="0.6"/>')
+    for xv in (-0.04, -0.03, -0.02, -0.01, 0.00, 0.01):
+        gx = fx(xv)
+        is0 = abs(xv) < 1e-9
+        el.append(f'<line x1="{gx:.1f}" y1="{fy0}" x2="{gx:.1f}" y2="{fy0+fh}" stroke="{"#212529" if is0 else "#e9ecef"}" stroke-width="{"1.4" if is0 else "1"}"{" stroke-dasharray=\"4,3\"" if is0 else ""}/>')
+        el.append(f'<text x="{gx:.1f}" y="{fy0+fh+15}" text-anchor="middle" font-size="9.5" fill="#495057">{xv:+.2f}</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fw}" height="{fh}" fill="none" stroke="#adb5bd" stroke-width="1"/>')
+
+    forest_rows = [
+        ("C1: ELEC vs shared", "online_linear_shared", "elec"),
+        ("C2: WEATHER vs shared", "online_linear_shared", "weather"),
+        ("C3a: ELEC vs per-stream", "online_linear_per_stream", "elec"),
+        ("C3b: WEATHER vs per-stream", "online_linear_per_stream", "weather"),
+        ("C3: MACRO vs per-stream", "online_linear_per_stream", "macro"),
+        ("C4a: ELEC vs gated_nosk", "gated_nosk", "elec"),
+        ("C4b: WEATHER vs gated_nosk", "gated_nosk", "weather"),
+        ("C4: MACRO vs gated_nosk", "gated_nosk", "macro"),
+    ]
+    step_y = fh / len(forest_rows)
+    for i, (lbl, target, scope) in enumerate(forest_rows):
+        cy = fy0 + (i + 0.5) * step_y
+        diff, lo, hi, wtl = paired[target, scope]
+        col = "#2b8a3e" if hi < 0.0 else ("#1c7ed6" if diff <= 0.005 else "#c92a2a")
+        el.append(f'<text x="{fx0 - 8}" y="{cy + 3.5:.1f}" text-anchor="end" font-size="10.0" font-weight="600" fill="#212529">{html.escape(lbl)}</text>')
+        el.append(f'<line x1="{fx(lo):.1f}" y1="{cy:.1f}" x2="{fx(hi):.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.4"/>')
+        el.append(f'<line x1="{fx(lo):.1f}" y1="{cy - 4:.1f}" x2="{fx(lo):.1f}" y2="{cy + 4:.1f}" stroke="{col}" stroke-width="1.8"/>')
+        el.append(f'<line x1="{fx(hi):.1f}" y1="{cy - 4:.1f}" x2="{fx(hi):.1f}" y2="{cy + 4:.1f}" stroke="{col}" stroke-width="1.8"/>')
+        el.append(f'<circle cx="{fx(diff):.1f}" cy="{cy:.1f}" r="4.0" fill="{col}"/>')
+        wtl_str = f" ({wtl})" if wtl else ""
+        el.append(f'<text x="{fx0 + fw + 6}" y="{cy + 3.5:.1f}" font-size="9.6" font-weight="600" fill="{col}">{diff:+.4f}{wtl_str}</text>')
+
+    # Bottom Verdict Banner
+    m_gs = models["macro"]["gated_stream"]
+    m_sh = models["macro"]["online_linear_shared"]
+    m_ps = models["macro"]["online_linear_per_stream"]
+    m_nk = models["macro"]["gated_nosk"]
+    el.append(f'<rect x="44" y="636" width="{W - 88}" height="46" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.2"/>')
+    el.append(
+        f'<text x="{W/2:.1f}" y="655" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2b8a3e">'
+        f'Pre-Registered Verdict: PASS (C0 + C1 + C2 + C3 + C4 All Met on Real-World Streams)'
+        f'</text>'
+    )
+    el.append(
+        f'<text x="{W/2:.1f}" y="672" text-anchor="middle" font-size="10.2" fill="#212529">'
+        f'Macro LL: gated_stream {m_gs["ll"]:.4f} vs shared {m_sh["ll"]:.4f} ({m_gs["ll"]-m_sh["ll"]:+.4f}) · '
+        f'per-stream {m_ps["ll"]:.4f} ({m_gs["ll"]-m_ps["ll"]:+.4f}) · gated_nosk {m_nk["ll"]:.4f} ({m_gs["ll"]-m_nk["ll"]:+.4f}) · '
+        f'Trade-off: −0.40 pp 0-1 Acc vs per-stream specialist'
+        f'</text>'
+    )
+
+    el.append("</svg>")
+    return "\n".join(el) + "\n"
+
+
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     e003 = _parse_e003_summary()
@@ -618,7 +843,9 @@ def main():
     (ASSETS / "e005a_bandit.svg").write_text(render_e005a_bandit_svg(models5, paired5), encoding="utf-8")
     models5b, paired5b = _parse_e005b_summary()
     (ASSETS / "e005b_world.svg").write_text(render_e005b_world_svg(models5b, paired5b), encoding="utf-8")
-    print("Generated docs/assets/e003_pareto.svg, e004_transfer.svg, e005a_bandit.svg, and e005b_world.svg")
+    models6, paired6 = _parse_e006_summary()
+    (ASSETS / "e006_real.svg").write_text(render_e006_real_svg(models6, paired6), encoding="utf-8")
+    print("Generated docs/assets/e003_pareto.svg, e004_transfer.svg, e005a_bandit.svg, e005b_world.svg, and e006_real.svg")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" width="980" height="700" font-family="system-ui, -apple-system, sans-serif">
+<rect width="980" height="700" fill="#ffffff"/>
+<text x="490.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">E006 Non-Synthetic Real-World Streaming Benchmark (45,792 Held-Out Steps, 512 B Cap)</text>
+<text x="490.0" y="47" text-anchor="middle" font-size="11.2" fill="#495057">One Unified DEV-Selected Config Across Fast-Drift NSW Electricity (88×384) &amp; Slow/Noisy 50-Yr NOAA Weather (60×200) · Verdict: PASS (5/5)</text>
+<text x="252.0" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">A. Held-Out ELEC (88×384 = 33,792 steps) · Log-Loss ↓</text>
+<rect x="194" y="78" width="262" height="244" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="194.0" y1="78" x2="194.0" y2="322" stroke="#e9ecef" stroke-width="1"/>
+<text x="194.0" y="336" text-anchor="middle" font-size="9.8" fill="#495057">0.0</text>
+<line x1="252.2" y1="78" x2="252.2" y2="322" stroke="#e9ecef" stroke-width="1"/>
+<text x="252.2" y="336" text-anchor="middle" font-size="9.8" fill="#495057">0.1</text>
+<line x1="310.4" y1="78" x2="310.4" y2="322" stroke="#e9ecef" stroke-width="1"/>
+<text x="310.4" y="336" text-anchor="middle" font-size="9.8" fill="#495057">0.2</text>
+<line x1="368.7" y1="78" x2="368.7" y2="322" stroke="#e9ecef" stroke-width="1"/>
+<text x="368.7" y="336" text-anchor="middle" font-size="9.8" fill="#495057">0.3</text>
+<line x1="426.9" y1="78" x2="426.9" y2="322" stroke="#e9ecef" stroke-width="1"/>
+<text x="426.9" y="336" text-anchor="middle" font-size="9.8" fill="#495057">0.4</text>
+<text x="187" y="97.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">persistence (Markov-1)</text>
+<rect x="194.0" y="85.0" width="235.9" height="16" rx="2" fill="#adb5bd" opacity="0.82"/>
+<text x="424.9" y="97.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.405 (85.9%)</text>
+<text x="187" y="123.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">static_linear (γ=1.0)</text>
+<rect x="194.0" y="111.0" width="217.0" height="16" rx="2" fill="#868e96" opacity="0.82"/>
+<text x="406.0" y="123.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.373 (82.6%)</text>
+<text x="187" y="149.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">online_linear (shared)</text>
+<rect x="194.0" y="137.0" width="142.5" height="16" rx="2" fill="#1c7ed6" opacity="0.82"/>
+<text x="341.5" y="149.0" text-anchor="start" font-size="9.5" font-weight="600" fill="#212529">0.245 (90.1%)</text>
+<text x="187" y="175.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">online_linear (per-stream)</text>
+<rect x="194.0" y="163.0" width="141.5" height="16" rx="2" fill="#4c6ef5" opacity="0.82"/>
+<text x="340.5" y="175.0" text-anchor="start" font-size="9.5" font-weight="600" fill="#212529">0.243 (91.9%)</text>
+<text x="187" y="201.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">gated_off (gate=False)</text>
+<rect x="194.0" y="189.0" width="140.8" height="16" rx="2" fill="#e8590c" opacity="0.82"/>
+<text x="339.8" y="201.0" text-anchor="start" font-size="9.5" font-weight="600" fill="#212529">0.242 (91.9%)</text>
+<text x="187" y="227.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">gated_nosk (K=0)</text>
+<rect x="194.0" y="215.0" width="127.4" height="16" rx="2" fill="#7950f2" opacity="0.82"/>
+<text x="326.4" y="227.0" text-anchor="start" font-size="9.5" font-weight="600" fill="#212529">0.219 (91.4%)</text>
+<text x="187" y="253.0" text-anchor="end" font-size="10.2" font-weight="700" fill="#212529">gated_stream (K=4, ≤491B)</text>
+<rect x="194.0" y="241.0" width="124.2" height="16" rx="2" fill="#2b8a3e" opacity="0.95"/>
+<text x="323.2" y="253.0" text-anchor="start" font-size="9.5" font-weight="600" fill="#212529">0.213 (91.5%)</text>
+<text x="187" y="279.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">oracle_static (hindsight)</text>
+<rect x="194.0" y="267.0" width="214.4" height="16" rx="2" fill="#495057" opacity="0.82"/>
+<text x="403.4" y="279.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.368 (83.1%)</text>
+<text x="187" y="305.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">oracle_block (hindsight)</text>
+<rect x="194.0" y="293.0" width="170.9" height="16" rx="2" fill="#212529" opacity="0.82"/>
+<text x="359.9" y="305.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.293 (86.8%)</text>
+<text x="728.0" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">B. Held-Out WEATHER (60×200 = 12,000 steps) · Log-Loss ↓</text>
+<rect x="670" y="78" width="262" height="244" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="670.0" y1="78" x2="670.0" y2="322" stroke="#e9ecef" stroke-width="1"/>
+<text x="670.0" y="336" text-anchor="middle" font-size="9.8" fill="#495057">0.0</text>
+<line x1="750.6" y1="78" x2="750.6" y2="322" stroke="#e9ecef" stroke-width="1"/>
+<text x="750.6" y="336" text-anchor="middle" font-size="9.8" fill="#495057">0.2</text>
+<line x1="831.2" y1="78" x2="831.2" y2="322" stroke="#e9ecef" stroke-width="1"/>
+<text x="831.2" y="336" text-anchor="middle" font-size="9.8" fill="#495057">0.4</text>
+<line x1="911.8" y1="78" x2="911.8" y2="322" stroke="#e9ecef" stroke-width="1"/>
+<text x="911.8" y="336" text-anchor="middle" font-size="9.8" fill="#495057">0.6</text>
+<text x="663" y="97.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">persistence (Markov-1)</text>
+<rect x="670.0" y="85.0" width="239.0" height="16" rx="2" fill="#adb5bd" opacity="0.82"/>
+<text x="904.0" y="97.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.593 (68.1%)</text>
+<text x="663" y="123.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">static_linear (γ=1.0)</text>
+<rect x="670.0" y="111.0" width="194.8" height="16" rx="2" fill="#868e96" opacity="0.82"/>
+<text x="859.8" y="123.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.483 (75.9%)</text>
+<text x="663" y="149.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">online_linear (shared)</text>
+<rect x="670.0" y="137.0" width="188.2" height="16" rx="2" fill="#1c7ed6" opacity="0.82"/>
+<text x="853.2" y="149.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.467 (77.9%)</text>
+<text x="663" y="175.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">online_linear (per-stream)</text>
+<rect x="670.0" y="163.0" width="181.6" height="16" rx="2" fill="#4c6ef5" opacity="0.82"/>
+<text x="846.6" y="175.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.451 (78.3%)</text>
+<text x="663" y="201.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">gated_off (gate=False)</text>
+<rect x="670.0" y="189.0" width="262.0" height="16" rx="2" fill="#e8590c" opacity="0.82"/>
+<text x="927.0" y="201.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">1.220 (74.5%) ▶</text>
+<text x="663" y="227.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">gated_nosk (K=0)</text>
+<rect x="670.0" y="215.0" width="183.5" height="16" rx="2" fill="#7950f2" opacity="0.82"/>
+<text x="848.5" y="227.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.455 (77.9%)</text>
+<text x="663" y="253.0" text-anchor="end" font-size="10.2" font-weight="700" fill="#212529">gated_stream (K=4, ≤491B)</text>
+<rect x="670.0" y="241.0" width="182.2" height="16" rx="2" fill="#2b8a3e" opacity="0.95"/>
+<text x="847.2" y="253.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.452 (77.9%)</text>
+<text x="663" y="279.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">oracle_static (hindsight)</text>
+<rect x="670.0" y="267.0" width="178.9" height="16" rx="2" fill="#495057" opacity="0.82"/>
+<text x="843.9" y="279.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#ffffff">0.444 (78.8%)</text>
+<text x="663" y="305.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#212529">oracle_block (hindsight)</text>
+<rect x="670.0" y="293.0" width="169.5" height="16" rx="2" fill="#212529" opacity="0.82"/>
+<text x="844.5" y="305.0" text-anchor="start" font-size="9.5" font-weight="600" fill="#212529">0.421 (80.1%)</text>
+<text x="224.0" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">C. Auto Self-Routing Posterior Mass (gated_stream)</text>
+<rect x="44" y="376" width="360" height="238" rx="6" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<rect x="62" y="390" width="11" height="11" rx="2" fill="#1c7ed6"/>
+<text x="78" y="399" font-size="10.2" fill="#212529">Fast (γ=0.78)</text>
+<rect x="176" y="390" width="11" height="11" rx="2" fill="#f08c00"/>
+<text x="192" y="399" font-size="10.2" fill="#212529">Slow (γ=0.985)</text>
+<rect x="290" y="390" width="11" height="11" rx="2" fill="#2b8a3e"/>
+<text x="306" y="399" font-size="10.2" fill="#212529">K=4 Skills</text>
+<text x="114" y="449" text-anchor="end" font-size="11" font-weight="700" fill="#212529">ELEC</text>
+<rect x="122.0" y="430" width="113.5" height="28" fill="#1c7ed6"/>
+<text x="178.8" y="448" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">43%</text>
+<rect x="235.5" y="430" width="34.3" height="28" fill="#f08c00"/>
+<text x="252.7" y="448" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">13%</text>
+<rect x="269.8" y="430" width="116.2" height="28" fill="#2b8a3e"/>
+<text x="327.9" y="448" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">44%</text>
+<rect x="122" y="430" width="264" height="28" fill="none" stroke="#495057" stroke-width="0.8"/>
+<text x="122" y="474" font-size="9.8" fill="#495057">Fast drift (59 promos, 178 arch) · peak 395 B</text>
+<text x="114" y="531" text-anchor="end" font-size="11" font-weight="700" fill="#212529">WEATHER</text>
+<rect x="122.0" y="512" width="10.6" height="28" fill="#1c7ed6"/>
+<rect x="132.6" y="512" width="110.9" height="28" fill="#f08c00"/>
+<text x="188.0" y="530" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">42%</text>
+<rect x="243.4" y="512" width="142.6" height="28" fill="#2b8a3e"/>
+<text x="314.7" y="530" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">54%</text>
+<rect x="122" y="512" width="264" height="28" fill="none" stroke="#495057" stroke-width="0.8"/>
+<text x="122" y="556" font-size="9.8" fill="#495057">Slow/noisy (22 promos, 62 arch) · peak 491 B</text>
+<text x="224.0" y="600" text-anchor="middle" font-size="9.8" fill="#495057">Zero stream-specific tuning: shifts fast+skills on ELEC, slow+skills on WEATHER</text>
+<text x="688.0" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">D. Block-Paired 95% CI ΔLog-Loss (gated_stream − ref, &lt;0 Wins)</text>
+<rect x="612" y="376" width="180.9" height="212" fill="#ebfbee" opacity="0.6"/>
+<line x1="620.6" y1="376" x2="620.6" y2="588" stroke="#e9ecef" stroke-width="1"/>
+<text x="620.6" y="603" text-anchor="middle" font-size="9.5" fill="#495057">-0.04</text>
+<line x1="663.7" y1="376" x2="663.7" y2="588" stroke="#e9ecef" stroke-width="1"/>
+<text x="663.7" y="603" text-anchor="middle" font-size="9.5" fill="#495057">-0.03</text>
+<line x1="706.8" y1="376" x2="706.8" y2="588" stroke="#e9ecef" stroke-width="1"/>
+<text x="706.8" y="603" text-anchor="middle" font-size="9.5" fill="#495057">-0.02</text>
+<line x1="749.8" y1="376" x2="749.8" y2="588" stroke="#e9ecef" stroke-width="1"/>
+<text x="749.8" y="603" text-anchor="middle" font-size="9.5" fill="#495057">-0.01</text>
+<line x1="792.9" y1="376" x2="792.9" y2="588" stroke="#212529" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="792.9" y="603" text-anchor="middle" font-size="9.5" fill="#495057">+0.00</text>
+<line x1="836.0" y1="376" x2="836.0" y2="588" stroke="#e9ecef" stroke-width="1"/>
+<text x="836.0" y="603" text-anchor="middle" font-size="9.5" fill="#495057">+0.01</text>
+<rect x="612" y="376" width="224" height="212" fill="none" stroke="#adb5bd" stroke-width="1"/>
+<text x="604" y="392.8" text-anchor="end" font-size="10.0" font-weight="600" fill="#212529">C1: ELEC vs shared</text>
+<line x1="630.3" y1="389.2" x2="685.5" y2="389.2" stroke="#2b8a3e" stroke-width="2.4"/>
+<line x1="630.3" y1="385.2" x2="630.3" y2="393.2" stroke="#2b8a3e" stroke-width="1.8"/>
+<line x1="685.5" y1="385.2" x2="685.5" y2="393.2" stroke="#2b8a3e" stroke-width="1.8"/>
+<circle cx="657.9" cy="389.2" r="4.0" fill="#2b8a3e"/>
+<text x="842" y="392.8" font-size="9.6" font-weight="600" fill="#2b8a3e">-0.0314 (76/0/12)</text>
+<text x="604" y="419.2" text-anchor="end" font-size="10.0" font-weight="600" fill="#212529">C2: WEATHER vs shared</text>
+<line x1="706.2" y1="415.8" x2="751.2" y2="415.8" stroke="#2b8a3e" stroke-width="2.4"/>
+<line x1="706.2" y1="411.8" x2="706.2" y2="419.8" stroke="#2b8a3e" stroke-width="1.8"/>
+<line x1="751.2" y1="411.8" x2="751.2" y2="419.8" stroke="#2b8a3e" stroke-width="1.8"/>
+<circle cx="728.7" cy="415.8" r="4.0" fill="#2b8a3e"/>
+<text x="842" y="419.2" font-size="9.6" font-weight="600" fill="#2b8a3e">-0.0149 (49/0/11)</text>
+<text x="604" y="445.8" text-anchor="end" font-size="10.0" font-weight="600" fill="#212529">C3a: ELEC vs per-stream</text>
+<line x1="637.0" y1="442.2" x2="692.7" y2="442.2" stroke="#2b8a3e" stroke-width="2.4"/>
+<line x1="637.0" y1="438.2" x2="637.0" y2="446.2" stroke="#2b8a3e" stroke-width="1.8"/>
+<line x1="692.7" y1="438.2" x2="692.7" y2="446.2" stroke="#2b8a3e" stroke-width="1.8"/>
+<circle cx="664.9" cy="442.2" r="4.0" fill="#2b8a3e"/>
+<text x="842" y="445.8" font-size="9.6" font-weight="600" fill="#2b8a3e">-0.0297 (76/0/12)</text>
+<text x="604" y="472.2" text-anchor="end" font-size="10.0" font-weight="600" fill="#212529">C3b: WEATHER vs per-stream</text>
+<line x1="788.3" y1="468.8" x2="810.2" y2="468.8" stroke="#1c7ed6" stroke-width="2.4"/>
+<line x1="788.3" y1="464.8" x2="788.3" y2="472.8" stroke="#1c7ed6" stroke-width="1.8"/>
+<line x1="810.2" y1="464.8" x2="810.2" y2="472.8" stroke="#1c7ed6" stroke-width="1.8"/>
+<circle cx="799.3" cy="468.8" r="4.0" fill="#1c7ed6"/>
+<text x="842" y="472.2" font-size="9.6" font-weight="600" fill="#1c7ed6">+0.0015 (24/0/36)</text>
+<text x="604" y="498.8" text-anchor="end" font-size="10.0" font-weight="600" fill="#212529">C3: MACRO vs per-stream</text>
+<line x1="717.1" y1="495.2" x2="747.0" y2="495.2" stroke="#2b8a3e" stroke-width="2.4"/>
+<line x1="717.1" y1="491.2" x2="717.1" y2="499.2" stroke="#2b8a3e" stroke-width="1.8"/>
+<line x1="747.0" y1="491.2" x2="747.0" y2="499.2" stroke="#2b8a3e" stroke-width="1.8"/>
+<circle cx="732.1" cy="495.2" r="4.0" fill="#2b8a3e"/>
+<text x="842" y="498.8" font-size="9.6" font-weight="600" fill="#2b8a3e">-0.0141</text>
+<text x="604" y="525.2" text-anchor="end" font-size="10.0" font-weight="600" fill="#212529">C4a: ELEC vs gated_nosk</text>
+<line x1="757.6" y1="521.8" x2="781.2" y2="521.8" stroke="#2b8a3e" stroke-width="2.4"/>
+<line x1="757.6" y1="517.8" x2="757.6" y2="525.8" stroke="#2b8a3e" stroke-width="1.8"/>
+<line x1="781.2" y1="517.8" x2="781.2" y2="525.8" stroke="#2b8a3e" stroke-width="1.8"/>
+<circle cx="769.4" cy="521.8" r="4.0" fill="#2b8a3e"/>
+<text x="842" y="525.2" font-size="9.6" font-weight="600" fill="#2b8a3e">-0.0054 (57/0/31)</text>
+<text x="604" y="551.8" text-anchor="end" font-size="10.0" font-weight="600" fill="#212529">C4b: WEATHER vs gated_nosk</text>
+<line x1="769.5" y1="548.2" x2="788.2" y2="548.2" stroke="#2b8a3e" stroke-width="2.4"/>
+<line x1="769.5" y1="544.2" x2="769.5" y2="552.2" stroke="#2b8a3e" stroke-width="1.8"/>
+<line x1="788.2" y1="544.2" x2="788.2" y2="552.2" stroke="#2b8a3e" stroke-width="1.8"/>
+<circle cx="778.8" cy="548.2" r="4.0" fill="#2b8a3e"/>
+<text x="842" y="551.8" font-size="9.6" font-weight="600" fill="#2b8a3e">-0.0033 (37/0/23)</text>
+<text x="604" y="578.2" text-anchor="end" font-size="10.0" font-weight="600" fill="#212529">C4: MACRO vs gated_nosk</text>
+<line x1="766.6" y1="574.8" x2="781.7" y2="574.8" stroke="#2b8a3e" stroke-width="2.4"/>
+<line x1="766.6" y1="570.8" x2="766.6" y2="578.8" stroke="#2b8a3e" stroke-width="1.8"/>
+<line x1="781.7" y1="570.8" x2="781.7" y2="578.8" stroke="#2b8a3e" stroke-width="1.8"/>
+<circle cx="774.1" cy="574.8" r="4.0" fill="#2b8a3e"/>
+<text x="842" y="578.2" font-size="9.6" font-weight="600" fill="#2b8a3e">-0.0044</text>
+<rect x="44" y="636" width="892" height="46" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.2"/>
+<text x="490.0" y="655" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2b8a3e">Pre-Registered Verdict: PASS (C0 + C1 + C2 + C3 + C4 All Met on Real-World Streams)</text>
+<text x="490.0" y="672" text-anchor="middle" font-size="10.2" fill="#212529">Macro LL: gated_stream 0.3327 vs shared 0.3559 (-0.0231) · per-stream 0.3469 (-0.0141) · gated_nosk 0.3371 (-0.0044) · Trade-off: −0.40 pp 0-1 Acc vs per-stream specialist</text>
+</svg>

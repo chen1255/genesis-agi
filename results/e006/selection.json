@@ -1,0 +1,65 @@
+{
+  "gated_stream": {
+    "alpha_share": 0.01,
+    "dev_elec_ll": 0.152214,
+    "dev_macro_ll": 0.313923,
+    "dev_weather_ll": 0.475632,
+    "gamma_fast": 0.78,
+    "gamma_slow": 0.985,
+    "lr_fast": 1.5
+  },
+  "grid_sizes": {
+    "gated_stream": 24,
+    "online_linear": 24
+  },
+  "online_linear_per_stream": {
+    "elec": {
+      "dev_acc": 0.947222,
+      "dev_ll": 0.160176,
+      "gamma": 0.75,
+      "lr": 1.5
+    },
+    "weather": {
+      "dev_acc": 0.764333,
+      "dev_ll": 0.471147,
+      "gamma": 0.98,
+      "lr": 0.5
+    }
+  },
+  "online_linear_shared": {
+    "dev_elec_ll": 0.198798,
+    "dev_macro_ll": 0.3397,
+    "dev_weather_ll": 0.480603,
+    "gamma": 0.98,
+    "lr": 1.0
+  },
+  "protocol": "E006",
+  "splits": {
+    "elec": {
+      "block_size": 384,
+      "dev": [
+        5760,
+        11520
+      ],
+      "gz_sha256": "67a53c45ac6d607360377e81aa3d3fc9db8cd9ed6580d499ab49f10131e9fdcc",
+      "raw_sha256": "cdf901433885f29eca6911f70c0eeafb50d90596c879c30c5b99f5a2e8e734ff",
+      "test": [
+        11520,
+        45312
+      ]
+    },
+    "weather": {
+      "block_size": 200,
+      "dev": [
+        3159,
+        6159
+      ],
+      "gz_sha256": "fa2d28112f3e973b730f0b5f15a208d1d469001e0ae3b2fc2ef968040805d943",
+      "raw_sha256": "3c38f05bdc5c4cb115f122414c66976e3662c875d96d7199d9e47fc46aff150e",
+      "test": [
+        6159,
+        18159
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+E006 Real-World Streaming Benchmark Summary (Non-Synthetic Exit)
+================================================================
+State cap: 512 B | Datasets: elec (88x384=33792 TEST), weather (60x200=12000 TEST)
+DEV selected online_linear_shared    : lr=1.0 gamma=0.98 (DEV macro_ll=0.339700: elec=0.198798, weather=0.480603)
+DEV selected online_linear_per_stream: elec(lr=1.5, gamma=0.75, dev_ll=0.160176) | weather(lr=0.5, gamma=0.98, dev_ll=0.471147)
+DEV selected gated_stream (unified)  : lr_fast=1.5 gamma_fast=0.78 gamma_slow=0.985 alpha_share=0.01 (DEV macro_ll=0.313923: elec=0.152214, weather=0.475632)
+
+--- HELD-OUT TEST: ELEC (88 blocks x 384 = 33792 steps) ---
+model                        logloss   acc(%)    brier  peakB  ops/st promos  arch       w_f/w_s/w_k
+majority                     0.68078   57.836  0.24384     12     4.0      0     0  1.00/ 0.00/ 0.00
+persistence                  0.40519   85.884  0.12077     21     6.0      0     0  1.00/ 0.00/ 0.00
+nocontext                    0.57813   69.919  0.19684     12     8.0      0     0  1.00/ 0.00/ 0.00
+static_linear                0.37272   82.632  0.12017    113   144.0      0     0  1.00/ 0.00/ 0.00
+online_linear_shared         0.24471   90.149  0.07271    113   144.0      0     0  1.00/ 0.00/ 0.00
+online_linear_per_stream     0.24309   91.856  0.06343    113   144.0      0     0  1.00/ 0.00/ 0.00
+gated_off                    0.24179   91.895  0.06316    123   144.0      0     0  1.00/ 0.00/ 0.00
+gated_nosk                   0.21881   91.424  0.06453    251   287.1     76     0  0.67/ 0.33/ 0.00
+gated_stream                 0.21336   91.457  0.06351    395   384.4     59   178  0.43/ 0.13/ 0.44
+oracle_static                0.36832   83.103  0.11837      0    71.0      0     0  0.00/ 1.00/ 0.00
+oracle_block                 0.29349   86.825  0.09202      0    71.0      0     0  0.00/ 1.00/ 0.00
+
+--- HELD-OUT TEST: WEATHER (60 blocks x 200 = 12000 steps) ---
+model                        logloss   acc(%)    brier  peakB  ops/st promos  arch       w_f/w_s/w_k
+majority                     0.62725   67.992  0.21774     12     4.0      0     0  1.00/ 0.00/ 0.00
+persistence                  0.59295   68.067  0.20238     21     6.0      0     0  1.00/ 0.00/ 0.00
+nocontext                    0.60367   67.800  0.20807     12     8.0      0     0  1.00/ 0.00/ 0.00
+static_linear                0.48334   75.933  0.16042    145   186.0      0     0  1.00/ 0.00/ 0.00
+online_linear_shared         0.46701   77.900  0.15113    145   186.0      0     0  1.00/ 0.00/ 0.00
+online_linear_per_stream     0.45063   78.275  0.14754    145   186.0      0     0  1.00/ 0.00/ 0.00
+gated_off                    1.22039   74.450  0.21987    155   186.0      0     0  1.00/ 0.00/ 0.00
+gated_nosk                   0.45537   77.900  0.14926    315   343.6     28     0  0.08/ 0.92/ 0.00
+gated_stream                 0.45210   77.883  0.14831    491   438.5     22    62  0.04/ 0.42/ 0.54
+oracle_static                0.44378   78.792  0.14461      0    93.0      0     0  0.00/ 1.00/ 0.00
+oracle_block                 0.42057   80.117  0.13639      0    93.0      0     0  0.00/ 1.00/ 0.00
+
+--- MACRO AVERAGE ACROSS BOTH REAL STREAMS (equal weight: 0.5*elec + 0.5*weather) ---
+model                       macro_ll macro_acc(%) macro_brier max_peakB avg_ops/st
+majority                     0.65402       62.914     0.23079        12        4.0
+persistence                  0.49907       76.975     0.16158        21        6.0
+nocontext                    0.59090       68.859     0.20245        12        8.0
+static_linear                0.42803       79.283     0.14029       145      165.0
+online_linear_shared         0.35586       84.024     0.11192       145      165.0
+online_linear_per_stream     0.34686       85.066     0.10549       145      165.0
+gated_off                    0.73109       83.172     0.14152       155      165.0
+gated_nosk                   0.33709       84.662     0.10690       315      315.4
+gated_stream                 0.33273       84.670     0.10591       491      411.4
+oracle_static                0.40605       80.947     0.13149         0       82.0
+oracle_block                 0.35703       83.471     0.11421         0       82.0
+
+--- PAIRED BLOCK COMPARISONS (gated_stream - baseline; negative dLL / positive dAcc favors gated_stream) ---
+  vs online_linear_shared     [elec   ] dLL=-0.03135 [-0.03776,-0.02493] W/T/L=76/ 0/12 | dAcc=+1.308pp [+0.879,+1.737] W/T/L=58/ 7/23
+  vs online_linear_shared     [weather] dLL=-0.01491 [-0.02014,-0.00969] W/T/L=49/ 0/11 | dAcc=-0.017pp [-0.523,+0.490] W/T/L=28/ 3/29
+  vs online_linear_shared     [MACRO  ] dLL=-0.02313 [-0.02727,-0.01899]
+  vs online_linear_per_stream [elec   ] dLL=-0.02973 [-0.03620,-0.02327] W/T/L=76/ 0/12 | dAcc=-0.400pp [-0.620,-0.179] W/T/L=24/ 7/57
+  vs online_linear_per_stream [weather] dLL=+0.00147 [-0.00108,+0.00402] W/T/L=24/ 0/36 | dAcc=-0.392pp [-0.798,+0.015] W/T/L=22/ 3/35
+  vs online_linear_per_stream [MACRO  ] dLL=-0.01413 [-0.01761,-0.01066]
+  vs gated_nosk               [elec   ] dLL=-0.00545 [-0.00819,-0.00271] W/T/L=57/ 0/31 | dAcc=+0.033pp [-0.175,+0.240] W/T/L=35/12/41
+  vs gated_nosk               [weather] dLL=-0.00327 [-0.00544,-0.00110] W/T/L=37/ 0/23 | dAcc=-0.017pp [-0.385,+0.352] W/T/L=25/11/24
+  vs gated_nosk               [MACRO  ] dLL=-0.00436 [-0.00611,-0.00261]
+  vs gated_off                [elec   ] dLL=-0.02843 [-0.03460,-0.02226] W/T/L=77/ 0/11 | dAcc=-0.438pp [-0.662,-0.213] W/T/L=24/ 6/58
+  vs gated_off                [weather] dLL=-0.76829 [-0.82328,-0.71331] W/T/L=60/ 0/ 0 | dAcc=+3.433pp [+2.595,+4.271] W/T/L=50/ 3/ 7
+  vs gated_off                [MACRO  ] dLL=-0.39836 [-0.42603,-0.37070]
+  vs static_linear            [elec   ] dLL=-0.15936 [-0.17432,-0.14439] W/T/L=88/ 0/ 0 | dAcc=+8.825pp [+7.625,+10.024] W/T/L=88/ 0/ 0
+  vs static_linear            [weather] dLL=-0.03124 [-0.03738,-0.02510] W/T/L=57/ 0/ 3 | dAcc=+1.950pp [+1.209,+2.691] W/T/L=43/ 3/14
+  vs static_linear            [MACRO  ] dLL=-0.09530 [-0.10339,-0.08721]
+  vs persistence              [elec   ] dLL=-0.19183 [-0.20960,-0.17405] W/T/L=86/ 0/ 2 | dAcc=+5.572pp [+4.743,+6.402] W/T/L=82/ 0/ 6
+  vs persistence              [weather] dLL=-0.14085 [-0.15214,-0.12957] W/T/L=60/ 0/ 0 | dAcc=+9.817pp [+8.283,+11.350] W/T/L=58/ 1/ 1
+  vs persistence              [MACRO  ] dLL=-0.16634 [-0.17687,-0.15581]
+  vs oracle_static            [elec   ] dLL=-0.15496 [-0.17024,-0.13967] W/T/L=88/ 0/ 0 | dAcc=+8.354pp [+7.186,+9.522] W/T/L=88/ 0/ 0
+  vs oracle_static            [weather] dLL=+0.00832 [+0.00193,+0.01471] W/T/L=23/ 0/37 | dAcc=-0.908pp [-1.593,-0.223] W/T/L=23/ 4/33
+  vs oracle_static            [MACRO  ] dLL=-0.07332 [-0.08160,-0.06503]
+  vs oracle_block             [elec   ] dLL=-0.08013 [-0.09055,-0.06972] W/T/L=86/ 0/ 2 | dAcc=+4.631pp [+3.793,+5.470] W/T/L=77/ 3/ 8
+  vs oracle_block             [weather] dLL=+0.03153 [+0.02456,+0.03850] W/T/L= 2/ 0/58 | dAcc=-2.233pp [-2.960,-1.507] W/T/L= 9/ 6/45
+  vs oracle_block             [MACRO  ] dLL=-0.02430 [-0.03057,-0.01803]
+
+--- PRE-REGISTERED CRITERIA EVALUATION ---
+C0 Anchor sanity (beats majority/persistence/nocontext/static_linear on LL & Acc on both streams): PASS
+C1 elec vs online_linear_shared (95% CI hi < 0): dLL=-0.03135 [-0.03776,-0.02493] W/T/L=76/0/12 -> PASS
+C2 weather vs online_linear_shared (95% CI hi < 0): dLL=-0.01491 [-0.02014,-0.00969] W/T/L=49/0/11 -> PASS
+C3 parity vs online_linear_per_stream (macro <= 0, each <= +0.005): macro=-0.01413, elec=-0.02973, weather=+0.00147 -> PASS
+C4 episodic skill bank vs gated_nosk (macro CI hi < 0, each <= +0.002): macro=-0.00436 [-0.00611,-0.00261], elec=-0.00545, weather=-0.00327 -> PASS
+OVERALL VERDICT: PASS
