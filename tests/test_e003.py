@@ -9,6 +9,7 @@ from genesis import protocol as p2
 from genesis import protocol3 as p3
 from genesis import protocol4 as p4
 from genesis import protocol5a as p5
+from genesis import protocol5b as p5b
 from genesis.adaptive import (
     ADWIN,
     MAX_ADWIN_BITS,
@@ -63,6 +64,8 @@ class TestE003(unittest.TestCase):
             set(p4.TEST),
             set(p5.DEV),
             set(p5.TEST),
+            set(p5b.DEV),
+            set(p5b.TEST),
         ]
         total = sum(len(s) for s in sets)
         union = set().union(*sets)

@@ -7,6 +7,7 @@ from genesis import protocol as p2
 from genesis import protocol3 as p3
 from genesis import protocol4 as p4
 from genesis import protocol5a as p5
+from genesis import protocol5b as p5b
 from genesis.bandit import (
     MAT_SIZE,
     MAX_Q_WEIGHT,
@@ -59,6 +60,8 @@ class TestE005a(unittest.TestCase):
             set(p5.SANDBOX),
             set(p5.DEV),
             set(p5.TEST),
+            set(p5b.DEV),
+            set(p5b.TEST),
         ]
         self.assertEqual(sum(len(s) for s in partitions), len(set().union(*partitions)))
 

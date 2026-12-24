@@ -1,0 +1,116 @@
+scenario model nll40 tv40 ret40 nll120 tv120 ret120 peak_B mean_resets mean_slow mean_ops
+related random 1.6094 0.4887 -6.024 1.6094 0.4887 -18.675 3 0.00 0.00 2.0
+related model_free 1.6094 0.4887 -1.660 1.6094 0.4887 -2.612 289 0.00 0.00 19.0
+related scratch 1.0755 0.3284 +0.265 0.9808 0.2650 +8.575 121 0.00 0.00 4217.0
+related shuffled 1.2315 0.4127 -0.569 1.2311 0.4120 +1.706 121 0.00 0.00 4277.0
+related static_table 1.2338 0.4029 -1.087 1.1680 0.3800 -0.919 121 0.00 0.00 4217.0
+related decay_table 1.2378 0.4139 -0.024 1.2379 0.4132 +2.004 121 0.00 0.00 4277.0
+related gated_nosk 1.0297 0.3196 +1.360 1.0009 0.3020 +9.399 322 1.44 52.30 4345.6
+related gated_world 1.0392 0.3197 +1.161 1.0164 0.3036 +8.893 546 1.35 53.31 4353.1
+related oracle 0.7810 0.0000 +4.980 0.7810 0.0000 +15.388 13 0.00 0.00 4120.0
+related gated_vs_scratch_ret40 +0.8956 [+0.4899,+1.3013] W/T/L=118/8/74
+related gated_vs_scratch_nll40 -0.0363 [-0.0606,-0.0120] W/T/L=113/0/87
+related gated_vs_scratch_tv40 -0.0088 [-0.0217,+0.0041] W/T/L=106/0/94
+related gated_vs_shuffled_ret40 +1.7299 [+1.3138,+2.1460] W/T/L=141/8/51
+related gated_vs_static_table_ret40 +2.2478 [+1.8586,+2.6370] W/T/L=164/3/33
+related gated_vs_decay_table_ret40 +1.1843 [+0.8054,+1.5632] W/T/L=137/9/54
+related gated_vs_decay_table_nll40 -0.1986 [-0.2190,-0.1783] W/T/L=187/0/13
+related gated_vs_decay_table_tv40 -0.0942 [-0.1040,-0.0844] W/T/L=182/0/18
+related gated_vs_gated_nosk_ret40 -0.1995 [-0.5489,+0.1499] W/T/L=86/21/93
+related gated_vs_gated_nosk_nll40 +0.0096 [-0.0100,+0.0291] W/T/L=88/7/105
+related gated_vs_gated_nosk_tv40 +0.0000 [-0.0114,+0.0114] W/T/L=95/7/98
+related gated_vs_oracle_ret40 -3.8196 [-4.1509,-3.4883] W/T/L=4/0/196
+unrelated random 1.6094 0.4897 -6.016 1.6094 0.4897 -19.105 3 0.00 0.00 2.0
+unrelated model_free 1.6094 0.4897 -3.081 1.6094 0.4897 -6.349 289 0.00 0.00 19.0
+unrelated scratch 1.0558 0.3190 +0.130 0.9769 0.2602 +8.122 121 0.00 0.00 4217.0
+unrelated shuffled 1.2320 0.4139 -0.644 1.2458 0.4157 +1.790 121 0.00 0.00 4277.0
+unrelated static_table 1.6273 0.5083 -4.762 1.4481 0.4761 -9.006 121 0.00 0.00 4217.0
+unrelated decay_table 1.2328 0.4136 -0.555 1.2380 0.4131 +1.366 121 0.00 0.00 4277.0
+unrelated gated_nosk 1.0758 0.3301 +0.318 1.0665 0.3351 +7.359 322 1.68 32.99 4332.1
+unrelated gated_world 1.0636 0.3201 +0.239 1.0581 0.3278 +6.865 546 1.75 29.34 4344.7
+unrelated oracle 0.7856 0.0000 +4.980 0.7856 0.0000 +15.388 13 0.00 0.00 4120.0
+unrelated gated_vs_scratch_ret40 +0.1089 [-0.2709,+0.4887] W/T/L=102/6/92
+unrelated gated_vs_scratch_nll40 +0.0077 [-0.0183,+0.0338] W/T/L=101/0/99
+unrelated gated_vs_scratch_tv40 +0.0011 [-0.0121,+0.0143] W/T/L=103/0/97
+unrelated gated_vs_shuffled_ret40 +0.8830 [+0.5297,+1.2363] W/T/L=129/9/62
+unrelated gated_vs_static_table_ret40 +5.0007 [+4.4072,+5.5942] W/T/L=182/3/15
+unrelated gated_vs_decay_table_ret40 +0.7939 [+0.4202,+1.1676] W/T/L=129/14/57
+unrelated gated_vs_decay_table_nll40 -0.1692 [-0.1925,-0.1459] W/T/L=168/0/32
+unrelated gated_vs_decay_table_tv40 -0.0934 [-0.1042,-0.0827] W/T/L=173/0/27
+unrelated gated_vs_gated_nosk_ret40 -0.0791 [-0.4272,+0.2690] W/T/L=86/24/90
+unrelated gated_vs_gated_nosk_nll40 -0.0122 [-0.0406,+0.0162] W/T/L=95/10/95
+unrelated gated_vs_gated_nosk_tv40 -0.0100 [-0.0246,+0.0047] W/T/L=104/10/86
+unrelated gated_vs_oracle_ret40 -4.7414 [-5.0367,-4.4461] W/T/L=1/0/199
+inverted random 1.6094 0.4887 -6.052 1.6094 0.4887 -18.680 3 0.00 0.00 2.0
+inverted model_free 1.6094 0.4887 -4.875 1.6094 0.4887 -9.144 289 0.00 0.00 19.0
+inverted scratch 1.0639 0.3185 +0.220 0.9798 0.2621 +8.264 121 0.00 0.00 4217.0
+inverted shuffled 1.2320 0.4103 -0.464 1.2358 0.4121 +1.780 121 0.00 0.00 4277.0
+inverted static_table 2.3146 0.5681 -12.653 1.8650 0.5273 -29.175 121 0.00 0.00 4217.0
+inverted decay_table 1.2310 0.4121 -0.906 1.2356 0.4117 +1.470 121 0.00 0.00 4277.0
+inverted gated_nosk 1.0550 0.3174 -0.563 1.1152 0.3573 +6.279 322 2.29 15.11 4319.6
+inverted gated_world 1.0630 0.3213 -0.497 1.0909 0.3425 +6.285 546 2.32 11.54 4332.6
+inverted oracle 0.7871 0.0000 +4.980 0.7871 0.0000 +15.388 13 0.00 0.00 4120.0
+inverted gated_vs_scratch_ret40 -0.7171 [-1.1311,-0.3031] W/T/L=76/9/115
+inverted gated_vs_scratch_nll40 -0.0009 [-0.0251,+0.0232] W/T/L=98/0/102
+inverted gated_vs_scratch_tv40 +0.0028 [-0.0082,+0.0138] W/T/L=90/0/110
+inverted gated_vs_shuffled_ret40 -0.0330 [-0.4537,+0.3877] W/T/L=102/7/91
+inverted gated_vs_static_table_ret40 +12.1566 [+11.3377,+12.9755] W/T/L=198/0/2
+inverted gated_vs_decay_table_ret40 +0.4097 [+0.0312,+0.7882] W/T/L=104/6/90
+inverted gated_vs_decay_table_nll40 -0.1680 [-0.1909,-0.1451] W/T/L=168/0/32
+inverted gated_vs_decay_table_tv40 -0.0908 [-0.0991,-0.0826] W/T/L=185/0/15
+inverted gated_vs_gated_nosk_ret40 +0.0665 [-0.3227,+0.4557] W/T/L=84/33/83
+inverted gated_vs_gated_nosk_nll40 +0.0080 [-0.0165,+0.0324] W/T/L=80/21/99
+inverted gated_vs_gated_nosk_tv40 +0.0039 [-0.0073,+0.0151] W/T/L=84/21/95
+inverted gated_vs_oracle_ret40 -5.4770 [-5.8244,-5.1296] W/T/L=1/0/199
+revisit random 1.6094 0.4897 -6.288 1.6094 0.4897 -18.969 3 0.00 0.00 2.0
+revisit model_free 1.6094 0.4897 -4.709 1.6094 0.4897 -8.279 289 0.00 0.00 19.0
+revisit scratch 1.0639 0.3189 +0.166 0.9720 0.2575 +8.354 121 0.00 0.00 4217.0
+revisit shuffled 1.2421 0.4131 -0.359 1.2464 0.4150 +1.804 121 0.00 0.00 4277.0
+revisit static_table 1.5970 0.4976 -3.219 1.4310 0.4668 -3.618 121 0.00 0.00 4217.0
+revisit decay_table 1.2328 0.4102 -1.004 1.2358 0.4112 +1.058 121 0.00 0.00 4277.0
+revisit gated_nosk 1.0653 0.3205 -0.618 1.0631 0.3323 +6.101 322 2.24 21.20 4323.8
+revisit gated_world 1.0449 0.3042 +0.206 1.0642 0.3287 +7.628 546 2.23 45.55 4311.8
+revisit oracle 0.7824 0.0000 +4.980 0.7824 0.0000 +15.388 13 0.00 0.00 4120.0
+revisit gated_vs_scratch_ret40 +0.0402 [-0.3631,+0.4435] W/T/L=92/7/101
+revisit gated_vs_scratch_nll40 -0.0190 [-0.0477,+0.0098] W/T/L=116/0/84
+revisit gated_vs_scratch_tv40 -0.0147 [-0.0278,-0.0016] W/T/L=120/0/80
+revisit gated_vs_shuffled_ret40 +0.5648 [+0.1666,+0.9630] W/T/L=118/7/75
+revisit gated_vs_static_table_ret40 +3.4246 [+2.8822,+3.9670] W/T/L=170/2/28
+revisit gated_vs_decay_table_ret40 +1.2096 [+0.8323,+1.5869] W/T/L=131/7/62
+revisit gated_vs_decay_table_nll40 -0.1879 [-0.2126,-0.1633] W/T/L=176/0/24
+revisit gated_vs_decay_table_tv40 -0.1060 [-0.1162,-0.0959] W/T/L=187/0/13
+revisit gated_vs_gated_nosk_ret40 +0.8244 [+0.4297,+1.2191] W/T/L=115/20/65
+revisit gated_vs_gated_nosk_nll40 -0.0204 [-0.0495,+0.0086] W/T/L=104/5/91
+revisit gated_vs_gated_nosk_tv40 -0.0163 [-0.0290,-0.0036] W/T/L=104/5/91
+revisit gated_vs_oracle_ret40 -4.7742 [-5.1298,-4.4186] W/T/L=2/1/197
+macro random 1.6094 0.4892 -6.095 1.6094 0.4892 -18.857 3 0.00 0.00 2.0
+macro model_free 1.6094 0.4892 -3.581 1.6094 0.4892 -6.596 289 0.00 0.00 19.0
+macro scratch 1.0648 0.3212 +0.195 0.9774 0.2612 +8.329 121 0.00 0.00 4217.0
+macro shuffled 1.2344 0.4125 -0.509 1.2398 0.4137 +1.770 121 0.00 0.00 4277.0
+macro static_table 1.6932 0.4942 -5.430 1.4780 0.4626 -10.679 121 0.00 0.00 4217.0
+macro decay_table 1.2336 0.4124 -0.622 1.2368 0.4123 +1.474 121 0.00 0.00 4277.0
+macro gated_nosk 1.0564 0.3219 +0.124 1.0614 0.3317 +7.285 322 1.91 30.40 4330.3
+macro gated_world 1.0527 0.3163 +0.277 1.0574 0.3256 +7.418 546 1.91 34.94 4335.5
+macro oracle 0.7840 0.0000 +4.980 0.7840 0.0000 +15.388 13 0.00 0.00 4120.0
+macro gated_vs_scratch_nll40 -0.0121 [-0.0249,+0.0007] W/T/L=110/0/90
+macro gated_vs_scratch_tv40 -0.0049 [-0.0115,+0.0017] W/T/L=109/0/91
+macro gated_vs_scratch_ret40 +0.0819 [-0.1282,+0.2920] W/T/L=105/4/91
+macro gated_vs_scratch_ret120 -0.9111 [-1.2859,-0.5363] W/T/L=77/2/121
+macro gated_vs_shuffled_nll40 -0.1818 [-0.1943,-0.1692] W/T/L=196/0/4
+macro gated_vs_shuffled_tv40 -0.0962 [-0.1011,-0.0913] W/T/L=199/0/1
+macro gated_vs_shuffled_ret40 +0.7862 [+0.5892,+0.9832] W/T/L=143/0/57
+macro gated_vs_shuffled_ret120 +5.6478 [+5.2701,+6.0254] W/T/L=195/0/5
+macro gated_vs_static_table_nll40 -0.6405 [-0.6553,-0.6257] W/T/L=200/0/0
+macro gated_vs_static_table_tv40 -0.1779 [-0.1833,-0.1725] W/T/L=200/0/0
+macro gated_vs_static_table_ret40 +5.7074 [+5.4247,+5.9902] W/T/L=200/0/0
+macro gated_vs_static_table_ret120 +18.0970 [+17.4548,+18.7392] W/T/L=200/0/0
+macro gated_vs_decay_table_nll40 -0.1809 [-0.1943,-0.1676] W/T/L=194/0/6
+macro gated_vs_decay_table_tv40 -0.0961 [-0.1013,-0.0910] W/T/L=198/0/2
+macro gated_vs_decay_table_ret40 +0.8994 [+0.7137,+1.0850] W/T/L=147/0/53
+macro gated_vs_decay_table_ret120 +5.9432 [+5.5845,+6.3019] W/T/L=198/0/2
+macro gated_vs_gated_nosk_nll40 -0.0038 [-0.0166,+0.0091] W/T/L=99/2/99
+macro gated_vs_gated_nosk_tv40 -0.0056 [-0.0121,+0.0009] W/T/L=101/2/97
+macro gated_vs_gated_nosk_ret40 +0.1531 [-0.0355,+0.3417] W/T/L=115/5/80
+macro gated_vs_gated_nosk_ret120 +0.1331 [-0.2455,+0.5116] W/T/L=102/0/98
+criteria C1_rel_ret=PASS(scr=+0.4899,shf=+1.3138) C2_inv_ret=PASS(+0.0312) C3_rev_ret=PASS(+0.8323) C4_wm_qual=PASS(nll=-0.1676,tv=-0.0910)
+verdict PASS mf=(0.4,0.4) scratch=(0.15) decay=(0.9,0.2) gated=(0.995,2.6,0.2)
