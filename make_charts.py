@@ -833,6 +833,212 @@ def render_e006_real_svg(models, paired):
     return "\n".join(el) + "\n"
 
 
+def _parse_e007_summary(path=Path("results/e007/summary.txt")):
+    section = None
+    models = {"elec": {}, "weather": {}, "macro": {}}
+    paired = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if s.startswith("--- HELD-OUT TEST: ELEC"):
+            section = "elec"
+            continue
+        if s.startswith("--- HELD-OUT TEST: WEATHER"):
+            section = "weather"
+            continue
+        if s.startswith("--- MACRO AVERAGE"):
+            section = "macro"
+            continue
+        if s.startswith("--- PAIRED BLOCK"):
+            section = "paired"
+            continue
+        if s.startswith("--- PRE-REGISTERED"):
+            section = "criteria"
+            continue
+        if not s or s.startswith("model "):
+            continue
+        if section in ("elec", "weather"):
+            parts = s.split()
+            if len(parts) >= 9 and parts[0] != "model":
+                m = parts[0]
+                models[section][m] = {
+                    "ll": float(parts[1]),
+                    "acc": float(parts[2]),
+                    "brier": float(parts[3]),
+                    "q": float(parts[4]),
+                    "peak_B": int(parts[5]),
+                }
+        elif section == "macro":
+            parts = s.split()
+            if len(parts) == 7 and parts[0] != "model":
+                models["macro"][parts[0]] = {
+                    "ll": float(parts[1]),
+                    "acc": float(parts[2]),
+                    "brier": float(parts[3]),
+                    "q": float(parts[4]),
+                    "peak_B": int(parts[5]),
+                }
+        elif section == "paired" and s.startswith("vs "):
+            br_l = s.index("[")
+            br_r = s.index("]", br_l)
+            target = s[3:br_l].strip()
+            scope = s[br_l + 1 : br_r].strip().lower()
+            rest = s[br_r + 1 :].strip()
+            dll_tok = rest.split("dLL=")[1]
+            diff = float(dll_tok.split()[0])
+            ci_l = dll_tok.index("[")
+            ci_r = dll_tok.index("]", ci_l)
+            lo_s, hi_s = dll_tok[ci_l + 1 : ci_r].split(",")
+            wtl = ""
+            if "W/T/L=" in dll_tok:
+                wtl = dll_tok.split("W/T/L=")[1].split("|")[0].strip().replace(" ", "")
+            paired[target, scope] = (diff, float(lo_s), float(hi_s), wtl)
+    return models, paired
+
+
+def render_e007_active_svg(models, paired):
+    W, H = 980, 720
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="system-ui, -apple-system, sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W/2:.1f}" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">E007 Delayed Partial-Feedback &amp; 20% Active Querying (45,792 Steps, 512 B Cap)</text>',
+        f'<text x="{W/2:.1f}" y="47" text-anchor="middle" font-size="11.2" fill="#495057">ELEC delay=12 (6h) · WEATHER delay=7 (7d) · Token Bucket B=20% · Honest Negative Verdict: FAIL (2/5: C0 &amp; C4 PASS; C1–C3 FAIL)</text>',
+    ]
+
+    bar_order = [
+        ("persistence_20", "persistence_20 (delayed)", "#adb5bd"),
+        ("online_periodic_shared", "online_periodic (shared)", "#1c7ed6"),
+        ("online_uncert_shared", "online_uncert (shared)", "#4c6ef5"),
+        ("online_uncert_per_stream", "online_uncert (per-str)", "#364fc7"),
+        ("gated_off", "gated_off (gate=False)", "#e8590c"),
+        ("gated_passive", "gated_passive (1/5 per)", "#0b7285"),
+        ("gated_uncert", "gated_uncert (w_bald=0)", "#f08c00"),
+        ("gated_nosk", "gated_nosk (K=0)", "#7950f2"),
+        ("gated_active", "gated_active (BALD+K=4)", "#c92a2a"),
+        ("oracle_full_100", "oracle_full_100 (100% d=0)", "#2b8a3e"),
+    ]
+
+    panels = [
+        ("elec", "A. Held-Out ELEC (delay=12, B=20%) · Log-Loss ↓", 36, 468, 0.65),
+        ("weather", "B. Held-Out WEATHER (delay=7, B=20%) · Log-Loss ↓", 512, 944, 0.70),
+    ]
+    top_y = 76
+    row_h = 24
+    for ds, title, px0, px1, xcap in panels:
+        lx = px0 + 158
+        rx = px1 - 12
+        pw = rx - lx
+        el.append(f'<text x="{(px0+px1)/2:.1f}" y="{top_y - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">{html.escape(title)}</text>')
+        ph = len(bar_order) * row_h + 10
+        el.append(f'<rect x="{lx}" y="{top_y}" width="{pw}" height="{ph}" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>')
+        ticks = [0.0, 0.2, 0.4, 0.6]
+        for tv in ticks:
+            gx = lx + (tv / xcap) * pw
+            el.append(f'<line x1="{gx:.1f}" y1="{top_y}" x2="{gx:.1f}" y2="{top_y+ph}" stroke="#e9ecef" stroke-width="1"/>')
+            el.append(f'<text x="{gx:.1f}" y="{top_y+ph+14}" text-anchor="middle" font-size="9.6" fill="#495057">{tv:.1f}</text>')
+        for i, (m, label, col) in enumerate(bar_order):
+            d = models[ds][m]
+            ll = d["ll"]
+            acc = d["acc"]
+            cy = top_y + 6 + i * row_h
+            bh = 15
+            clipped = ll > xcap
+            bw = (min(ll, xcap) / xcap) * pw
+            fw = "700" if m in ("gated_active", "online_periodic_shared") else "500"
+            el.append(f'<text x="{lx - 7}" y="{cy + 11:.1f}" text-anchor="end" font-size="10.0" font-weight="{fw}" fill="#212529">{html.escape(label)}</text>')
+            el.append(f'<rect x="{lx:.1f}" y="{cy:.1f}" width="{bw:.1f}" height="{bh}" rx="2" fill="{col}" opacity="{"0.95" if m=="gated_active" else "0.82"}"/>')
+            val_txt = f"{ll:.3f} ({acc:.1f}%)" + (" ▶" if clipped else "")
+            tx = lx + bw + 5 if not clipped and bw < pw - 90 else lx + bw - 5
+            anc = "start" if not clipped and bw < pw - 90 else "end"
+            tcol = "#ffffff" if anc == "end" else "#212529"
+            el.append(f'<text x="{tx:.1f}" y="{cy + 11:.1f}" text-anchor="{anc}" font-size="9.2" font-weight="600" fill="{tcol}">{html.escape(val_txt)}</text>')
+
+    # Bottom Left (Panel C): Forest plot of C1-C4 + BALD ablation
+    fx0, fy0, fw, fh = 228, 376, 250, 234
+    fmin, fmax = -0.050, 0.036
+
+    def fx(v):
+        return fx0 + (v - fmin) / (fmax - fmin) * fw
+
+    el.append(f'<text x="304" y="{fy0 - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">C. Paired 95% CI ΔLog-Loss (gated_active − ref, &lt;0 Wins)</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fx(0.0) - fx0:.1f}" height="{fh}" fill="#ebfbee" opacity="0.55"/>')
+    el.append(f'<rect x="{fx(0.0):.1f}" y="{fy0}" width="{fx0 + fw - fx(0.0):.1f}" height="{fh}" fill="#fff5f5" opacity="0.55"/>')
+    for xv in (-0.04, -0.02, 0.00, 0.02):
+        gx = fx(xv)
+        is0 = abs(xv) < 1e-9
+        el.append(f'<line x1="{gx:.1f}" y1="{fy0}" x2="{gx:.1f}" y2="{fy0+fh}" stroke="{"#212529" if is0 else "#e9ecef"}" stroke-width="{"1.4" if is0 else "1"}"{" stroke-dasharray=\"4,3\"" if is0 else ""}/>')
+        el.append(f'<text x="{gx:.1f}" y="{fy0+fh+15}" text-anchor="middle" font-size="9.5" fill="#495057">{xv:+.2f}</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fw}" height="{fh}" fill="none" stroke="#adb5bd" stroke-width="1"/>')
+
+    forest_rows = [
+        ("C1: MACRO vs periodic_sh", "online_periodic_shared", "macro"),
+        ("C2: MACRO vs uncert_sh", "online_uncert_shared", "macro"),
+        ("C3: MACRO vs gated_passive", "gated_passive", "macro"),
+        ("C4: MACRO vs gated_nosk", "gated_nosk", "macro"),
+        ("  ↳ ELEC vs gated_nosk", "gated_nosk", "elec"),
+        ("  ↳ WEATHER vs gated_nosk", "gated_nosk", "weather"),
+        ("Abl: MACRO vs gated_uncert", "gated_uncert", "macro"),
+        ("  ↳ WEATHER BALD gain", "gated_uncert", "weather"),
+    ]
+    step_y = fh / len(forest_rows)
+    for i, (lbl, target, scope) in enumerate(forest_rows):
+        cy = fy0 + (i + 0.5) * step_y
+        diff, lo, hi, wtl = paired[target, scope]
+        col = "#2b8a3e" if hi < 0.0 else ("#e67700" if lo <= 0.0 else "#c92a2a")
+        el.append(f'<text x="{fx0 - 8}" y="{cy + 3.5:.1f}" text-anchor="end" font-size="9.8" font-weight="600" fill="#212529">{html.escape(lbl)}</text>')
+        el.append(f'<line x1="{fx(max(fmin, lo)):.1f}" y1="{cy:.1f}" x2="{fx(min(fmax, hi)):.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.3"/>')
+        el.append(f'<line x1="{fx(max(fmin, lo)):.1f}" y1="{cy - 4:.1f}" x2="{fx(max(fmin, lo)):.1f}" y2="{cy + 4:.1f}" stroke="{col}" stroke-width="1.8"/>')
+        el.append(f'<line x1="{fx(min(fmax, hi)):.1f}" y1="{cy - 4:.1f}" x2="{fx(min(fmax, hi)):.1f}" y2="{cy + 4:.1f}" stroke="{col}" stroke-width="1.8"/>')
+        el.append(f'<circle cx="{fx(diff):.1f}" cy="{cy:.1f}" r="3.8" fill="{col}"/>')
+        wtl_str = f" ({wtl})" if wtl else ""
+        el.append(f'<text x="{fx0 + fw + 6}" y="{cy + 3.5:.1f}" font-size="9.4" font-weight="600" fill="{col}">{diff:+.4f}{wtl_str}</text>')
+
+    # Bottom Right (Panel D): Root-Cause Postmortem Box
+    dx0, dy0, dw, dh = 612, 376, 332, 234
+    el.append(f'<text x="{dx0 + dw/2:.1f}" y="{dy0 - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">D. Diagnosed Mechanisms (Honest Postmortem)</text>')
+    el.append(f'<rect x="{dx0}" y="{dy0}" width="{dw}" height="{dh}" rx="6" fill="#fff9db" stroke="#e67700" stroke-width="1.1"/>')
+    notes = [
+        ("1. Delay Inverts Optimal Timescale (C1/C2 FAIL)", "#c92a2a", True),
+        ("At 6h delay + 20% labels on ELEC, DEV pushed", "#212529", False),
+        ("single baselines to γ=0.98–0.998. Forced fast", "#212529", False),
+        ("γ_fast≤0.82 overfit stale labels (gated_off=0.646).", "#212529", False),
+        ("2. Unweighted Active Selection Bias (C3 FAIL)", "#c92a2a", True),
+        ("Boundary-only querying skews Fixed-Share routing", "#212529", False),
+        ("(gated_uncert +0.019 worse than gated_passive).", "#212529", False),
+        ("3. Two Genuine Positive Signals Preserved:", "#2b8a3e", True),
+        ("• K=4 Episodic Skills (C4 PASS): −0.0183 macro", "#2b8a3e", False),
+        ("  (ELEC −0.0332, 61/0/27; 4.2× larger than E006!)", "#2b8a3e", False),
+        ("• Closed-Form BALD vs Uncert: −0.0139 macro", "#2b8a3e", False),
+        ("  (WEATHER −0.0143, 42/1/17; cuts bias by 72%).", "#2b8a3e", False),
+    ]
+    for idx, (txt, col, bold) in enumerate(notes):
+        ny = dy0 + 22 + idx * 17.5
+        fw_n = "700" if bold else "400"
+        el.append(f'<text x="{dx0 + 12}" y="{ny:.1f}" font-size="10.0" font-weight="{fw_n}" fill="{col}">{html.escape(txt)}</text>')
+
+    # Bottom Verdict Banner (Honest FAIL)
+    m_ga = models["macro"]["gated_active"]
+    m_op = models["macro"]["online_periodic_shared"]
+    m_gp = models["macro"]["gated_passive"]
+    m_nk = models["macro"]["gated_nosk"]
+    m_or = models["macro"]["oracle_full_100"]
+    el.append(f'<rect x="44" y="652" width="{W - 88}" height="48" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.2"/>')
+    el.append(
+        f'<text x="{W/2:.1f}" y="672" text-anchor="middle" font-size="11.4" font-weight="700" fill="#c92a2a">'
+        f'Pre-Registered Verdict: FAIL (C0 &amp; C4 PASS; C1, C2, C3 FAIL — Archived Honestly Without Retuning)'
+        f'</text>'
+    )
+    el.append(
+        f'<text x="{W/2:.1f}" y="689" text-anchor="middle" font-size="10.0" fill="#212529">'
+        f'Macro LL: gated_active {m_ga["ll"]:.4f} vs periodic {m_op["ll"]:.4f} ({m_ga["ll"]-m_op["ll"]:+.4f}) · '
+        f'gated_passive {m_gp["ll"]:.4f} ({m_ga["ll"]-m_gp["ll"]:+.4f}) · gated_nosk {m_nk["ll"]:.4f} ({m_ga["ll"]-m_nk["ll"]:+.4f}) · '
+        f'oracle_100% {m_or["ll"]:.4f}'
+        f'</text>'
+    )
+
+    el.append("</svg>")
+    return "\n".join(el) + "\n"
+
+
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     e003 = _parse_e003_summary()
@@ -845,7 +1051,9 @@ def main():
     (ASSETS / "e005b_world.svg").write_text(render_e005b_world_svg(models5b, paired5b), encoding="utf-8")
     models6, paired6 = _parse_e006_summary()
     (ASSETS / "e006_real.svg").write_text(render_e006_real_svg(models6, paired6), encoding="utf-8")
-    print("Generated docs/assets/e003_pareto.svg, e004_transfer.svg, e005a_bandit.svg, e005b_world.svg, and e006_real.svg")
+    models7, paired7 = _parse_e007_summary()
+    (ASSETS / "e007_active.svg").write_text(render_e007_active_svg(models7, paired7), encoding="utf-8")
+    print("Generated docs/assets/e003_pareto.svg, e004_transfer.svg, e005a_bandit.svg, e005b_world.svg, e006_real.svg, and e007_active.svg")
 
 
 if __name__ == "__main__":

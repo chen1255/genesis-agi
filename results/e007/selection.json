@@ -1,0 +1,52 @@
+{
+  "budget": 0.2,
+  "burst": 8.0,
+  "delays": {
+    "elec": 12,
+    "weather": 7
+  },
+  "gated_active": {
+    "dev_elec_ll": 0.292598,
+    "dev_macro_ll": 0.396435,
+    "dev_weather_ll": 0.500271,
+    "gamma_fast": 0.82,
+    "gamma_slow": 0.995,
+    "lr_fast": 1.5,
+    "w_bald": 4.5
+  },
+  "grid_sizes": {
+    "gated_active": 24,
+    "online_periodic": 24,
+    "online_uncert": 24
+  },
+  "online_periodic_shared": {
+    "dev_elec_ll": 0.280071,
+    "dev_macro_ll": 0.388603,
+    "dev_weather_ll": 0.497135,
+    "gamma": 0.98,
+    "lr": 0.5
+  },
+  "online_uncert_per_stream": {
+    "elec": {
+      "dev_acc": 0.87309,
+      "dev_ll": 0.278833,
+      "gamma": 0.998,
+      "lr": 1.5
+    },
+    "weather": {
+      "dev_acc": 0.758667,
+      "dev_ll": 0.492984,
+      "gamma": 0.998,
+      "lr": 1.0
+    }
+  },
+  "online_uncert_shared": {
+    "dev_elec_ll": 0.282447,
+    "dev_macro_ll": 0.390234,
+    "dev_weather_ll": 0.498021,
+    "gamma": 0.992,
+    "lr": 1.0
+  },
+  "probe_period": 25,
+  "protocol": "E007"
+}
