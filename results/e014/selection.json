@@ -1,0 +1,70 @@
+{
+  "cost_abstain": 0.25,
+  "cost_error": 1.0,
+  "gated_lin_abst": {
+    "cal_gamma": 0.985,
+    "dev_covtype_cost": 0.177,
+    "dev_gasdrift_cost": 0.067396,
+    "dev_insects_cost": 0.213917,
+    "dev_macro_cost": 0.158228,
+    "dev_rialto_cost": 0.1746,
+    "gamma_lf": 0.96,
+    "lr_lin": 0.8
+  },
+  "gated_modrep_abst": {
+    "cal_gamma": 0.992,
+    "dev_covtype_cost": 0.157875,
+    "dev_gasdrift_cost": 0.052396,
+    "dev_insects_cost": 0.210833,
+    "dev_macro_cost": 0.148351,
+    "dev_rialto_cost": 0.1723,
+    "lam0_nl": 2.0,
+    "lr_nl": 1.3
+  },
+  "grid_sizes": {
+    "gated_lin": 12,
+    "gated_modrep": 12,
+    "lin_abst": 12,
+    "nl_abst": 12
+  },
+  "lin_abst_shared": {
+    "cal_gamma": 0.995,
+    "dev_macro_cost": 0.163859,
+    "gamma": 0.995,
+    "lr": 0.6
+  },
+  "nl_abst_per_stream": {
+    "covtype": {
+      "cal_gamma": 0.996,
+      "dev_cost": 0.164458,
+      "lam0": 2.5,
+      "lr": 1.0
+    },
+    "gasdrift": {
+      "cal_gamma": 0.992,
+      "dev_cost": 0.078854,
+      "lam0": 2.5,
+      "lr": 1.0
+    },
+    "insects": {
+      "cal_gamma": 0.996,
+      "dev_cost": 0.232375,
+      "lam0": 2.5,
+      "lr": 1.0
+    },
+    "rialto": {
+      "cal_gamma": 0.985,
+      "dev_cost": 0.1882,
+      "lam0": 2.5,
+      "lr": 1.0
+    }
+  },
+  "nl_abst_shared": {
+    "cal_gamma": 0.985,
+    "dev_macro_cost": 0.166784,
+    "lam0": 2.5,
+    "lr": 1.0
+  },
+  "protocol": "E014",
+  "state_cap_bytes": 8192
+}
