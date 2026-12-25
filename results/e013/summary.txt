@@ -1,0 +1,170 @@
+E013 Real-World 4-Domain 8 KB Multi-Class Contextual Bandit Summary (1-Bit Feedback)
+====================================================================================
+State Cap: 8192 B | Streams: covtype(C=7) + rialto(C=10) + insects(C=6) + unseen GASDRIFT(C=6)
+DEV lin_eps_shared       : lr=0.6 gamma=0.995 eps=0.02 (macro4=62.12%)
+DEV lin_ucb_shared       : lr=0.8 gamma=0.995 c=0.0 (macro4=63.92%)
+DEV gated_lin_bandit     : lr=0.8 g_f=0.96 c=0.8 eps_d=0.03 (macro4=66.85%)
+DEV nl_ucb_shared        : lr=1.0 lam0=2.5 c=1.0 (macro4=63.24%)
+DEV gated_modrep_dim     : lr_nl=1.0 lam0=2.0 c=0.8 eps_d=0.03 (macro4=69.60%)
+
+--- HELD-OUT TEST: COVTYPE (60x400=24000 steps, C=7, d=12, 1-bit feedback) ---
+model                  reward(%)   regret      mLL  peakB   eps%   ph%       w_L/w_C/w_E
+noncontextual_ucb         73.596  0.26404  0.49951     72   0.00   0.0  1.00/ 0.00/ 0.00
+lin_eps_shared            80.946  0.19054  0.28045    401   2.00 100.0  1.00/ 0.00/ 0.00
+lin_ucb_shared            82.121  0.17879  0.27184    401   0.00   0.0  1.00/ 0.00/ 0.00
+gated_lin_bandit          84.358  0.15642  0.25144    686   0.75  34.5  1.00/ 0.00/ 0.00
+nl_ucb_shared             86.879  0.13121  0.29574   1470   0.00   0.0  1.00/ 0.00/ 0.00
+nl_ucb_per_stream         86.717  0.13283  0.30157   1470   0.00   0.0  1.00/ 0.00/ 0.00
+gated_off                 79.688  0.20312  0.59022    405   0.92  39.4  1.00/ 0.00/ 0.00
+gated_greedy              87.929  0.12071  0.22584   3086   0.00   0.0  0.26/ 0.59/ 0.15
+gated_no_eps              87.688  0.12312  0.22322   3086   0.00   0.0  0.27/ 0.58/ 0.15
+gated_int_sketch          87.333  0.12667  0.22111   3086   0.65  31.1  0.26/ 0.58/ 0.15
+gated_nocont              84.600  0.15400  0.25362   1524   0.75  34.5  0.60/ 0.00/ 0.40
+gated_noent               87.175  0.12825  0.22096   2248   0.66  31.0  0.34/ 0.66/ 0.00
+gated_modrep_dim          87.333  0.12667  0.22111   3086   0.65  31.1  0.26/ 0.58/ 0.15
+full_feedback_modrep      91.621  0.08379  0.21898   3086   0.00   0.0  0.22/ 0.64/ 0.13
+
+--- HELD-OUT TEST: RIALTO (50x400=20000 steps, C=10, d=27, 1-bit feedback) ---
+model                  reward(%)   regret      mLL  peakB   eps%   ph%       w_L/w_C/w_E
+noncontextual_ucb          6.910  0.93090  0.26902     96   0.00   0.0  1.00/ 0.00/ 0.00
+lin_eps_shared            50.360  0.49640  0.42395   1088   2.00 100.0  1.00/ 0.00/ 0.00
+lin_ucb_shared            54.280  0.45720  0.44235   1088   0.00   0.0  1.00/ 0.00/ 0.00
+gated_lin_bandit          56.245  0.43755  0.39262   1940   0.21  10.6  1.00/ 0.00/ 0.00
+nl_ucb_shared             52.565  0.47435  0.49085   3036   0.00   0.0  1.00/ 0.00/ 0.00
+nl_ucb_per_stream         50.620  0.49380  0.66018   3036   0.00   0.0  1.00/ 0.00/ 0.00
+gated_off                 54.530  0.45470  0.50645   1092   0.47  20.5  1.00/ 0.00/ 0.00
+gated_greedy              57.400  0.42600  0.37546   7586   0.00   0.0  0.44/ 0.24/ 0.32
+gated_no_eps              58.260  0.41740  0.37721   7586   0.00   0.0  0.44/ 0.23/ 0.33
+gated_int_sketch          58.115  0.41885  0.38036   7586   0.20  11.4  0.44/ 0.23/ 0.33
+gated_nocont              58.290  0.41710  0.38844   3558   0.24  12.3  0.59/ 0.00/ 0.41
+gated_noent               57.215  0.42785  0.37951   5968   0.21  12.0  0.69/ 0.31/ 0.00
+gated_modrep_dim          58.115  0.41885  0.38036   7586   0.20  11.4  0.44/ 0.23/ 0.33
+full_feedback_modrep      69.055  0.30945  0.39819   7586   0.00   0.0  0.40/ 0.22/ 0.37
+
+--- HELD-OUT TEST: INSECTS (70x400=28000 steps, C=6, d=33, 1-bit feedback) ---
+model                  reward(%)   regret      mLL  peakB   eps%   ph%       w_L/w_C/w_E
+noncontextual_ucb         33.729  0.66271  0.53379     64   0.00   0.0  1.00/ 0.00/ 0.00
+lin_eps_shared            67.104  0.32896  0.56980    908   2.00 100.0  1.00/ 0.00/ 0.00
+lin_ucb_shared            64.564  0.35436  0.68880    908   0.00   0.0  1.00/ 0.00/ 0.00
+gated_lin_bandit          70.121  0.29879  0.50871   1532   0.31  19.7  1.00/ 0.00/ 0.00
+nl_ucb_shared             61.754  0.38246  1.09795   2212   0.00   0.0  1.00/ 0.00/ 0.00
+nl_ucb_per_stream         61.539  0.38461  1.10988   2212   0.00   0.0  1.00/ 0.00/ 0.00
+gated_off                 51.018  0.48982  2.04601    912   1.21  53.6  1.00/ 0.00/ 0.00
+gated_greedy              70.643  0.29357  0.50085   5490   0.00   0.0  0.60/ 0.30/ 0.10
+gated_no_eps              70.571  0.29429  0.50269   5490   0.00   0.0  0.61/ 0.30/ 0.09
+gated_int_sketch          70.561  0.29439  0.49855   5490   0.31  19.6  0.62/ 0.28/ 0.09
+gated_nocont              69.832  0.30168  0.50777   2638   0.31  19.6  0.84/ 0.00/ 0.16
+gated_noent               70.475  0.29525  0.49900   4384   0.32  19.6  0.66/ 0.34/ 0.00
+gated_modrep_dim          70.404  0.29596  0.49897   5490   0.31  18.8  0.62/ 0.28/ 0.09
+full_feedback_modrep      73.186  0.26814  0.52660   5490   0.00   0.0  0.70/ 0.25/ 0.05
+
+--- HELD-OUT TEST: GASDRIFT (24x400=9600 steps, C=6, d=32, 1-bit feedback) ---
+model                  reward(%)   regret      mLL  peakB   eps%   ph%       w_L/w_C/w_E
+noncontextual_ucb         19.406  0.80594  0.49474     64   0.00   0.0  1.00/ 0.00/ 0.00
+lin_eps_shared            79.438  0.20563  0.34078    882   2.00 100.0  1.00/ 0.00/ 0.00
+lin_ucb_shared            80.417  0.19583  0.46213    882   0.00   0.0  1.00/ 0.00/ 0.00
+gated_lin_bandit          81.635  0.18365  0.30039   1488   0.12   6.9  1.00/ 0.00/ 0.00
+nl_ucb_shared             79.667  0.20333  0.46399   2168   0.00   0.0  1.00/ 0.00/ 0.00
+nl_ucb_per_stream         78.500  0.21500  0.47510   2168   0.00   0.0  1.00/ 0.00/ 0.00
+gated_off                 57.969  0.42031  1.84397    886   1.22  55.8  1.00/ 0.00/ 0.00
+gated_greedy              84.010  0.15990  0.27616   5356   0.00   0.0  0.39/ 0.34/ 0.27
+gated_no_eps              82.750  0.17250  0.28056   5356   0.00   0.0  0.44/ 0.33/ 0.22
+gated_int_sketch          84.156  0.15844  0.27425   5356   0.14   7.4  0.35/ 0.35/ 0.30
+gated_nocont              83.208  0.16792  0.28742   2576   0.11   6.8  0.64/ 0.00/ 0.36
+gated_noent               83.177  0.16823  0.27904   4268   0.08   5.1  0.54/ 0.46/ 0.00
+gated_modrep_dim          83.688  0.16312  0.27822   5356   0.09   6.2  0.37/ 0.37/ 0.26
+full_feedback_modrep      86.531  0.13469  0.26666   5356   0.00   0.0  0.26/ 0.46/ 0.27
+
+--- MACRO-4 AVERAGE ACROSS ALL 4 REAL MULTI-CLASS DOMAINS (covtype + rialto + insects + gasdrift) ---
+model                  macro4_rew% macro4_reg macro4_mLL  max_B  avg_ops
+noncontextual_ucb           33.410    0.66590    0.44927     96     43.5
+lin_eps_shared              69.462    0.30538    0.40374   1088   3106.8
+lin_ucb_shared              70.345    0.29655    0.46628   1088   3106.8
+gated_lin_bandit            73.090    0.26910    0.36329   1940   6049.0
+nl_ucb_shared               70.216    0.29784    0.58714   3036   9236.5
+nl_ucb_per_stream           69.344    0.30656    0.63668   3036   9236.5
+gated_off                   60.801    0.39199    1.24666   1092   3106.8
+gated_greedy                74.996    0.25004    0.34457   7586  25013.5
+gated_no_eps                74.817    0.25183    0.34592   7586  25013.5
+gated_int_sketch            75.041    0.24959    0.34357   7586  25013.5
+gated_nocont                73.983    0.26017    0.35931   3558  10559.0
+gated_noent                 74.511    0.25489    0.34463   5968  20489.0
+gated_modrep_dim            74.885    0.25115    0.34466   7586  25013.5
+full_feedback_modrep        80.098    0.19902    0.35261   7586  25013.5
+
+1-Bit Partial-Feedback Recovery vs Full-Label Ceiling: covtype=95.32% | rialto=84.16% | insects=96.20% | gasdrift=96.71% | macro4=93.10%
+
+--- PAIRED BLOCK COMPARISONS (gated_modrep_dim - baseline; positive dRew favors gated_modrep_dim) ---
+  vs noncontextual_ucb      [covtype ] dRew=+13.737pp [+12.054,+15.421] W/T/L=59/ 1/ 0
+  vs noncontextual_ucb      [rialto  ] dRew=+51.205pp [+43.836,+58.574] W/T/L=50/ 0/ 0
+  vs noncontextual_ucb      [insects ] dRew=+36.675pp [+33.416,+39.934] W/T/L=67/ 1/ 2
+  vs noncontextual_ucb      [gasdrift] dRew=+64.281pp [+60.853,+67.710] W/T/L=24/ 0/ 0
+  vs noncontextual_ucb      [MACRO-4 ] dRew=+41.475pp [+39.245,+43.704]
+  vs lin_eps_shared         [covtype ] dRew= +6.388pp [ +4.939, +7.836] W/T/L=55/ 1/ 4
+  vs lin_eps_shared         [rialto  ] dRew= +7.755pp [ +5.246,+10.264] W/T/L=43/ 2/ 5
+  vs lin_eps_shared         [insects ] dRew= +3.300pp [ +2.461, +4.139] W/T/L=65/ 0/ 5
+  vs lin_eps_shared         [gasdrift] dRew= +4.250pp [ +2.734, +5.766] W/T/L=21/ 1/ 2
+  vs lin_eps_shared         [MACRO-4 ] dRew= +5.423pp [ +4.579, +6.267]
+  vs lin_ucb_shared         [covtype ] dRew= +5.213pp [ +3.584, +6.841] W/T/L=48/ 1/11
+  vs lin_ucb_shared         [rialto  ] dRew= +3.835pp [ +1.928, +5.742] W/T/L=31/ 3/16
+  vs lin_ucb_shared         [insects ] dRew= +5.839pp [ +4.926, +6.753] W/T/L=66/ 2/ 2
+  vs lin_ucb_shared         [gasdrift] dRew= +3.271pp [ +2.025, +4.517] W/T/L=21/ 0/ 3
+  vs lin_ucb_shared         [MACRO-4 ] dRew= +4.539pp [ +3.803, +5.276]
+  vs gated_lin_bandit       [covtype ] dRew= +2.975pp [ +1.822, +4.128] W/T/L=41/ 4/15
+  vs gated_lin_bandit       [rialto  ] dRew= +1.870pp [ +0.624, +3.116] W/T/L=30/ 3/17
+  vs gated_lin_bandit       [insects ] dRew= +0.282pp [ -0.425, +0.989] W/T/L=31/ 8/31
+  vs gated_lin_bandit       [gasdrift] dRew= +2.052pp [ +0.904, +3.200] W/T/L=18/ 1/ 5
+  vs gated_lin_bandit       [MACRO-4 ] dRew= +1.795pp [ +1.253, +2.337]
+  vs nl_ucb_shared          [covtype ] dRew= +0.454pp [ -0.213, +1.121] W/T/L=32/ 4/24
+  vs nl_ucb_shared          [rialto  ] dRew= +5.550pp [ +3.854, +7.246] W/T/L=40/ 1/ 9
+  vs nl_ucb_shared          [insects ] dRew= +8.650pp [ +7.475, +9.825] W/T/L=66/ 3/ 1
+  vs nl_ucb_shared          [gasdrift] dRew= +4.021pp [ +2.826, +5.216] W/T/L=22/ 0/ 2
+  vs nl_ucb_shared          [MACRO-4 ] dRew= +4.669pp [ +4.050, +5.288]
+  vs nl_ucb_per_stream      [covtype ] dRew= +0.617pp [ -0.066, +1.299] W/T/L=33/ 7/20
+  vs nl_ucb_per_stream      [rialto  ] dRew= +7.495pp [ +5.557, +9.433] W/T/L=44/ 1/ 5
+  vs nl_ucb_per_stream      [insects ] dRew= +8.864pp [ +7.693,+10.035] W/T/L=66/ 2/ 2
+  vs nl_ucb_per_stream      [gasdrift] dRew= +5.188pp [ +3.383, +6.992] W/T/L=22/ 1/ 1
+  vs nl_ucb_per_stream      [MACRO-4 ] dRew= +5.541pp [ +4.797, +6.285]
+  vs gated_greedy           [covtype ] dRew= -0.596pp [ -0.997, -0.195] W/T/L=18/ 7/35
+  vs gated_greedy           [rialto  ] dRew= +0.715pp [ -0.231, +1.661] W/T/L=27/ 7/16
+  vs gated_greedy           [insects ] dRew= -0.239pp [ -0.657, +0.178] W/T/L=30/ 6/34
+  vs gated_greedy           [gasdrift] dRew= -0.323pp [ -0.897, +0.251] W/T/L= 8/ 6/10
+  vs gated_greedy           [MACRO-4 ] dRew= -0.111pp [ -0.423, +0.201]
+  vs gated_no_eps           [covtype ] dRew= -0.354pp [ -0.920, +0.212] W/T/L=22/ 5/33
+  vs gated_no_eps           [rialto  ] dRew= -0.145pp [ -1.277, +0.987] W/T/L=22/ 6/22
+  vs gated_no_eps           [insects ] dRew= -0.168pp [ -0.574, +0.238] W/T/L=27/ 4/39
+  vs gated_no_eps           [gasdrift] dRew= +0.938pp [ +0.167, +1.708] W/T/L=15/ 2/ 7
+  vs gated_no_eps           [MACRO-4 ] dRew= +0.068pp [ -0.316, +0.452]
+  vs gated_int_sketch       [covtype ] dRew= +0.000pp [ +0.000, +0.000] W/T/L= 0/60/ 0
+  vs gated_int_sketch       [rialto  ] dRew= +0.000pp [ +0.000, +0.000] W/T/L= 0/50/ 0
+  vs gated_int_sketch       [insects ] dRew= -0.157pp [ -0.590, +0.276] W/T/L=31/ 7/32
+  vs gated_int_sketch       [gasdrift] dRew= -0.469pp [ -1.359, +0.422] W/T/L= 8/ 3/13
+  vs gated_int_sketch       [MACRO-4 ] dRew= -0.156pp [ -0.404, +0.091]
+  vs gated_nocont           [covtype ] dRew= +2.733pp [ +1.845, +3.621] W/T/L=44/ 5/11
+  vs gated_nocont           [rialto  ] dRew= -0.175pp [ -1.534, +1.184] W/T/L=23/ 0/27
+  vs gated_nocont           [insects ] dRew= +0.571pp [ -0.077, +1.220] W/T/L=36/ 7/27
+  vs gated_nocont           [gasdrift] dRew= +0.479pp [ -0.402, +1.361] W/T/L=15/ 2/ 7
+  vs gated_nocont           [MACRO-4 ] dRew= +0.902pp [ +0.413, +1.392]
+  vs gated_noent            [covtype ] dRew= +0.158pp [ -0.396, +0.712] W/T/L=24/ 9/27
+  vs gated_noent            [rialto  ] dRew= +0.900pp [ -0.663, +2.463] W/T/L=26/ 2/22
+  vs gated_noent            [insects ] dRew= -0.071pp [ -0.565, +0.422] W/T/L=33/ 2/35
+  vs gated_noent            [gasdrift] dRew= +0.510pp [ -0.151, +1.172] W/T/L=16/ 3/ 5
+  vs gated_noent            [MACRO-4 ] dRew= +0.374pp [ -0.089, +0.837]
+  vs gated_off              [covtype ] dRew= +7.646pp [ +6.539, +8.753] W/T/L=58/ 1/ 1
+  vs gated_off              [rialto  ] dRew= +3.585pp [ +2.002, +5.168] W/T/L=35/ 2/13
+  vs gated_off              [insects ] dRew=+19.386pp [+17.457,+21.314] W/T/L=69/ 1/ 0
+  vs gated_off              [gasdrift] dRew=+25.719pp [+22.714,+28.723] W/T/L=24/ 0/ 0
+  vs gated_off              [MACRO-4 ] dRew=+14.084pp [+13.069,+15.099]
+  vs full_feedback_modrep   [covtype ] dRew= -4.287pp [ -5.339, -3.236] W/T/L= 1/ 2/57
+  vs full_feedback_modrep   [rialto  ] dRew=-10.940pp [-13.478, -8.402] W/T/L= 3/ 1/46
+  vs full_feedback_modrep   [insects ] dRew= -2.782pp [ -3.529, -2.036] W/T/L= 5/ 6/59
+  vs full_feedback_modrep   [gasdrift] dRew= -2.844pp [ -3.889, -1.799] W/T/L= 0/ 0/24
+  vs full_feedback_modrep   [MACRO-4 ] dRew= -5.213pp [ -5.971, -4.455]
+
+--- PRE-REGISTERED CRITERIA EVALUATION ---
+C0 Anchor & 8KB state sanity (4 streams): PASS
+C1 vs gated_lin_bandit (macro4 lo>0, >=3/4>0, gas>0, min>=-0.5pp): macro4=+1.795pp [+1.253,+2.337] (cov=+2.975, ria=+1.870, ins=+0.282, gas=+2.052) -> PASS
+C2 vs nl_ucb_shared (macro4 lo>0, each>=-1.0pp): macro4=+4.669pp [+4.050,+5.288] (cov=+0.454, ria=+5.550, ins=+8.650, gas=+4.021) -> PASS
+C3 Quad+RFF12 vs gated_nocont (macro4 & covtype lo>0): macro4=+0.902pp [+0.413,+1.392], covtype=+2.733pp [+1.845,+3.621] -> PASS
+C4 UniversalPosOnly vs gated_noent (macro4 lo>0 & rialto>0): macro4=+0.374pp [-0.089,+0.837], rialto=+0.900pp [-0.663,+2.463] -> FAIL
+OVERALL VERDICT: FAIL
