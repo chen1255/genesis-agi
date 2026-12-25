@@ -1,0 +1,77 @@
+{
+  "budget_high": 0.3,
+  "budget_low": 0.1,
+  "cost_abstain": 0.25,
+  "cost_critical": 5.0,
+  "cost_routine": 1.0,
+  "gated_lin_risk_pi": {
+    "dev_covtype_cost": 0.414958,
+    "dev_gasdrift_cost": 0.139375,
+    "dev_insects_cost": 0.449667,
+    "dev_macro_cost": 0.35,
+    "dev_rialto_cost": 0.396,
+    "eta_i": 0.014,
+    "gamma_lf": 0.96,
+    "lr_lin": 0.8
+  },
+  "gated_risk_pi": {
+    "dev_covtype_cost": 0.323042,
+    "dev_gasdrift_cost": 0.118333,
+    "dev_insects_cost": 0.449875,
+    "dev_macro_cost": 0.319113,
+    "dev_rialto_cost": 0.3852,
+    "eta_i": 0.02,
+    "lam0_nl": 2.0,
+    "lr_nl": 1.0
+  },
+  "grid_sizes": {
+    "gated_lin": 12,
+    "gated_risk": 12,
+    "lin_risk": 12,
+    "nl_risk": 12
+  },
+  "human_delay": 10,
+  "lin_risk_pi": {
+    "dev_macro_cost": 0.380908,
+    "eta_i": 0.01,
+    "gamma": 0.995,
+    "lr": 0.6
+  },
+  "nl_risk_pi_per_stream": {
+    "covtype": {
+      "dev_cost": 0.364708,
+      "eta_i": 0.008,
+      "lam0": 2.5,
+      "lr": 1.0
+    },
+    "gasdrift": {
+      "dev_cost": 0.1825,
+      "eta_i": 0.008,
+      "lam0": 2.5,
+      "lr": 1.3
+    },
+    "insects": {
+      "dev_cost": 0.671792,
+      "eta_i": 0.008,
+      "lam0": 2.5,
+      "lr": 1.0
+    },
+    "rialto": {
+      "dev_cost": 0.48675,
+      "eta_i": 0.014,
+      "lam0": 2.5,
+      "lr": 1.0
+    }
+  },
+  "nl_risk_pi_shared": {
+    "dev_macro_cost": 0.427764,
+    "eta_i": 0.008,
+    "lam0": 2.5,
+    "lr": 1.0
+  },
+  "protocol": "E016",
+  "sla_period": 1600,
+  "state_cap_bytes": 8192,
+  "token_cap": 16.0,
+  "token_init": 8.0
+}
