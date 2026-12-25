@@ -1,0 +1,51 @@
+{
+  "gated_linear": {
+    "dev_covtype_ll": 0.694055,
+    "dev_macro_ll": 0.937329,
+    "dev_rialto_ll": 1.180603,
+    "gamma_lf": 0.88,
+    "gamma_ls": 0.985,
+    "lr_lin": 1.2
+  },
+  "gated_modrep": {
+    "dev_covtype_ll": 0.656426,
+    "dev_macro_ll": 0.848221,
+    "dev_rialto_ll": 1.040015,
+    "gamma_cs": 0.99,
+    "lam_nl": 4.0,
+    "lr_nl": 1.2
+  },
+  "grid_sizes": {
+    "gated_linear": 12,
+    "gated_modrep": 12,
+    "online_linear": 12,
+    "online_nl": 12
+  },
+  "online_linear_shared": {
+    "dev_macro_ll": 0.967149,
+    "gamma": 0.99,
+    "lr": 0.5
+  },
+  "online_nl_per_stream": {
+    "covtype": {
+      "dev_ll": 0.649375,
+      "gamma": 0.97,
+      "lam_nl": 5.0,
+      "lr": 0.6
+    },
+    "rialto": {
+      "dev_ll": 1.095803,
+      "gamma": 0.995,
+      "lam_nl": 5.0,
+      "lr": 1.2
+    }
+  },
+  "online_nl_shared": {
+    "dev_macro_ll": 0.884511,
+    "gamma": 0.995,
+    "lam_nl": 5.0,
+    "lr": 1.2
+  },
+  "protocol": "E010",
+  "state_cap_bytes": 8192
+}

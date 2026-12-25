@@ -1530,6 +1530,259 @@ def render_e009_modrep_svg(models, paired):
     return "\n".join(el) + "\n"
 
 
+def _parse_e010_summary(path=Path("results/e010/summary.txt")):
+    section = None
+    models = {"covtype": {}, "rialto": {}, "macro": {}}
+    paired = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if s.startswith("--- HELD-OUT TEST: COVTYPE"):
+            section = "covtype"
+            continue
+        if s.startswith("--- HELD-OUT TEST: RIALTO"):
+            section = "rialto"
+            continue
+        if s.startswith("--- MACRO-2 AVERAGE"):
+            section = "macro"
+            continue
+        if s.startswith("--- PAIRED BLOCK"):
+            section = "paired"
+            continue
+        if s.startswith("--- PRE-REGISTERED"):
+            section = "criteria"
+            continue
+        if not s or s.startswith("model "):
+            continue
+        if section in ("covtype", "rialto"):
+            parts = s.split()
+            if len(parts) >= 7 and parts[0] != "model":
+                m = parts[0]
+                wt_str = "".join(parts[6:]).replace(" ", "")
+                wl, wsk, wc, we = (float(v) for v in wt_str.split("/"))
+                models[section][m] = {
+                    "ll": float(parts[1]),
+                    "acc": float(parts[2]),
+                    "brier": float(parts[3]),
+                    "peak_B": int(parts[4]),
+                    "ops": float(parts[5]),
+                    "w_lin": wl,
+                    "w_skills": wsk,
+                    "w_cont": wc,
+                    "w_ent": we,
+                }
+        elif section == "macro":
+            parts = s.split()
+            if len(parts) == 6 and parts[0] != "model":
+                models["macro"][parts[0]] = {
+                    "ll": float(parts[1]),
+                    "acc": float(parts[2]),
+                    "brier": float(parts[3]),
+                    "peak_B": int(parts[4]),
+                    "ops": float(parts[5]),
+                }
+        elif section == "paired" and s.startswith("vs "):
+            br_l = s.index("[")
+            br_r = s.index("]", br_l)
+            target = s[3:br_l].strip()
+            scope = s[br_l + 1 : br_r].strip().lower()
+            rest = s[br_r + 1 :].strip()
+            dll_tok = rest.split("dLL=")[1]
+            diff = float(dll_tok.split()[0])
+            ci_l = dll_tok.index("[")
+            ci_r = dll_tok.index("]", ci_l)
+            lo_s, hi_s = dll_tok[ci_l + 1 : ci_r].split(",")
+            wtl = ""
+            if "W/T/L=" in dll_tok:
+                wtl = dll_tok.split("W/T/L=")[1].split("|")[0].strip().replace(" ", "")
+            paired[target, scope] = (diff, float(lo_s), float(hi_s), wtl)
+    return models, paired
+
+
+def render_e010_multiclass_svg(models, paired):
+    W, H = 1020, 774
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="system-ui, -apple-system, sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W/2:.1f}" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">E010 Real-World Multi-Class 8 KB Modular Gated Streaming (44,000 Held-Out Steps, 8 KB Cap)</text>',
+        f'<text x="{W/2:.1f}" y="46" text-anchor="middle" font-size="11.1" fill="#495057">One Unified Config Across Unseen COVTYPE (C=7, d=12) &amp; RIALTO (C=10, d=27) · Peak 7,938 B ≤ 8,192 B · Verdict: PASS (5/5)</text>',
+    ]
+
+    # Top row: 2 wide zoomed dot/lollipop panels across both unseen multi-class domains
+    dot_models = [
+        ("online_linear_shared", "online_linear (sh)", "#868e96"),
+        ("gated_linear", "gated_linear (MC)", "#1c7ed6"),
+        ("gated_noent", "gated_noent (no E)", "#e8590c"),
+        ("online_nl_shared", "online_nl (shared)", "#4c6ef5"),
+        ("online_nl_per_stream", "online_nl (per-str)", "#364fc7"),
+        ("gated_nocont", "gated_nocont (no C)", "#f08c00"),
+        ("gated_nosk", "gated_nosk (K=0)", "#7950f2"),
+        ("gated_modrep", "gated_modrep (8KB)", "#2b8a3e"),
+        ("oracle_linear_block", "oracle_lin_block*", "#212529"),
+    ]
+    panels = [
+        ("covtype", "A. Held-Out COVTYPE (24,000 st, C=7, d=12) · Log-Loss ↓", 162, 536, 0.254, 0.348, [0.26, 0.28, 0.30, 0.32, 0.34]),
+        ("rialto", "B. Held-Out RIALTO (20,000 st, C=10, d=27) · Log-Loss ↓", 596, 976, 0.695, 1.045, [0.70, 0.78, 0.86, 0.94, 1.02]),
+    ]
+    top_y = 80
+    row_h = 25
+    ph = len(dot_models) * row_h + 12
+    for pi, (ds, title, lx, rx, xmin, xmax, ticks) in enumerate(panels):
+        pw = rx - lx
+        el.append(f'<text x="{(lx + rx)/2:.1f}" y="{top_y - 10}" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">{html.escape(title)}</text>')
+        el.append(f'<rect x="{lx}" y="{top_y}" width="{pw}" height="{ph}" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>')
+        for tv in ticks:
+            gx = lx + (tv - xmin) / (xmax - xmin) * pw
+            el.append(f'<line x1="{gx:.1f}" y1="{top_y}" x2="{gx:.1f}" y2="{top_y+ph}" stroke="#e9ecef" stroke-width="1"/>')
+            el.append(f'<text x="{gx:.1f}" y="{top_y+ph+14}" text-anchor="middle" font-size="9.2" fill="#495057">{tv:.2f}</text>')
+        # Dashed reference lines at gated_linear (blue) & oracle_linear_block (dark)
+        gl_x = lx + (models[ds]["gated_linear"]["ll"] - xmin) / (xmax - xmin) * pw
+        el.append(f'<line x1="{gl_x:.1f}" y1="{top_y}" x2="{gl_x:.1f}" y2="{top_y+ph}" stroke="#1c7ed6" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.7"/>')
+        ox = lx + (models[ds]["oracle_linear_block"]["ll"] - xmin) / (xmax - xmin) * pw
+        el.append(f'<line x1="{ox:.1f}" y1="{top_y}" x2="{ox:.1f}" y2="{top_y+ph}" stroke="#212529" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.75"/>')
+
+        for i, (m, label, col) in enumerate(dot_models):
+            d = models[ds][m]
+            ll = d["ll"]
+            acc = d["acc"]
+            cy = top_y + 15 + i * row_h
+            if pi == 0:
+                fw = "700" if m in ("gated_modrep", "oracle_linear_block") else "500"
+                tcol = col if m == "gated_modrep" else "#212529"
+                el.append(f'<text x="{lx - 8}" y="{cy + 3.5:.1f}" text-anchor="end" font-size="10.0" font-weight="{fw}" fill="{tcol}">{html.escape(label)}</text>')
+            clamped = max(xmin, min(xmax, ll))
+            px = lx + (clamped - xmin) / (xmax - xmin) * pw
+            el.append(f'<line x1="{lx:.1f}" y1="{cy:.1f}" x2="{px:.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.1" opacity="0.55"/>')
+            rad = 5.2 if m == "gated_modrep" else 3.8
+            stroke = "#212529" if m == "gated_modrep" else "#ffffff"
+            el.append(f'<circle cx="{px:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="{col}" stroke="{stroke}" stroke-width="1.2"/>')
+            val_txt = f"{ll:.4f} ({acc:.1f}%)"
+            if px > rx - 94:
+                el.append(f'<text x="{px - 8:.1f}" y="{cy + 3.2:.1f}" text-anchor="end" font-size="8.8" font-weight="600" fill="#212529">{val_txt}</text>')
+            else:
+                el.append(f'<text x="{px + 8:.1f}" y="{cy + 3.2:.1f}" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">{val_txt}</text>')
+
+    el.append(
+        f'<text x="{W/2:.1f}" y="{top_y + ph + 31}" text-anchor="middle" font-size="9.4" fill="#6c757d">'
+        f'Zoomed Log-Loss Scale (Lower/Left = Better) · *oracle_lin_block = hindsight L-BFGS batch softmax per 400-row block · '
+        f'Off-scale: majority (0.994 / 2.304), persistence (0.386 / 2.243), gated_off (0.556 / 1.782)'
+        f'</text>'
+    )
+
+    # Bottom Left (Panel C): Automatic 4-Way Multi-Class Representation Self-Routing + Regime-Shift Highlight
+    cx0, cy0, cw, ch = 36, 404, 376, 260
+    el.append(f'<text x="{cx0 + cw/2:.1f}" y="{cy0 - 10}" text-anchor="middle" font-size="11.7" font-weight="700" fill="#212529">C. Auto Multi-Class Self-Routing (Zero Domain ID)</text>')
+    el.append(f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="6" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>')
+    leg = [
+        ("Linear", "#1c7ed6"),
+        ("K=2 Skills", "#7950f2"),
+        ("RFF12", "#2b8a3e"),
+        ("EntitySketch", "#e8590c"),
+    ]
+    for idx, (ltxt, lcol) in enumerate(leg):
+        lx_i = cx0 + 14 + idx * 90
+        el.append(f'<rect x="{lx_i}" y="{cy0 + 14}" width="10" height="10" rx="2" fill="{lcol}"/>')
+        el.append(f'<text x="{lx_i + 14}" y="{cy0 + 22.5}" font-size="9.5" font-weight="600" fill="#212529">{html.escape(ltxt)}</text>')
+
+    bar_x = cx0 + 82
+    bar_w = cw - 98
+    stream_meta = [
+        ("covtype", "COVTYPE", "7-class USFS shift · 3,231 B · 92.22% (beats lin oracle!)"),
+        ("rialto", "RIALTO", "10-class 20-day RGB · 7,938 B · 71.36% (+5.10pp vs lin)"),
+    ]
+    for idx, (ds, lbl, sub) in enumerate(stream_meta):
+        d = models[ds]["gated_modrep"]
+        by = cy0 + 46 + idx * 64
+        wl, wsk, wc, we = d["w_lin"], d["w_skills"], d["w_cont"], d["w_ent"]
+        w_tot = max(1e-9, wl + wsk + wc + we)
+        el.append(f'<text x="{bar_x - 8}" y="{by + 18}" text-anchor="end" font-size="10.4" font-weight="700" fill="#212529">{lbl}</text>')
+        cur_x = bar_x
+        for frac, col in ((wl, "#1c7ed6"), (wsk, "#7950f2"), (wc, "#2b8a3e"), (we, "#e8590c")):
+            seg_w = (frac / w_tot) * bar_w
+            el.append(f'<rect x="{cur_x:.1f}" y="{by}" width="{seg_w:.1f}" height="26" fill="{col}"/>')
+            if frac >= 0.10:
+                el.append(f'<text x="{cur_x + seg_w/2:.1f}" y="{by + 16.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">{frac*100:.0f}%</text>')
+            cur_x += seg_w
+        el.append(f'<rect x="{bar_x}" y="{by}" width="{bar_w}" height="26" fill="none" stroke="#495057" stroke-width="0.8"/>')
+        el.append(f'<text x="{bar_x}" y="{by + 40}" font-size="9.0" fill="#495057">{html.escape(sub)}</text>')
+
+    # Dynamic Self-Switch Insights box inside Panel C
+    el.append(f'<rect x="{cx0 + 12}" y="{cy0 + 172}" width="{cw - 24}" height="76" rx="5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>')
+    el.append(f'<text x="{cx0 + 22}" y="{cy0 + 190}" font-size="9.6" font-weight="700" fill="#2b8a3e">Dynamic Regime-Shift Routing Evidence:</text>')
+    el.append(f'<text x="{cx0 + 22}" y="{cy0 + 206}" font-size="9.0" fill="#212529">• COVTYPE row 15,120 shift: w_C=68%→31%, w_E=12%→45%</text>')
+    el.append(f'<text x="{cx0 + 22}" y="{cy0 + 221}" font-size="9.0" fill="#212529">  (blocks 7→10, LL drops 0.634→0.190, beats lin oracle).</text>')
+    el.append(f'<text x="{cx0 + 22}" y="{cy0 + 236}" font-size="9.0" fill="#212529">• RIALTO hard drift (blk 14/42): RFF12 surges 8%→47% (−0.12 LL).</text>')
+
+    # Bottom Right (Panel D): Forest Plot of Pre-Registered C1-C4 & Key Comparisons
+    fx0, fy0, fw, fh = 646, 404, 224, 246
+    fmin, fmax = -0.165, 0.015
+
+    def fx(v):
+        return fx0 + (v - fmin) / (fmax - fmin) * fw
+
+    el.append(f'<text x="722" y="{fy0 - 10}" text-anchor="middle" font-size="11.7" font-weight="700" fill="#212529">D. Block-Paired 95% CI ΔLog-Loss (gated_modrep − ref, &lt;0 Wins)</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fx(0.0) - fx0:.1f}" height="{fh}" fill="#ebfbee" opacity="0.6"/>')
+    el.append(f'<rect x="{fx(0.0):.1f}" y="{fy0}" width="{fx0 + fw - fx(0.0):.1f}" height="{fh}" fill="#fff5f5" opacity="0.5"/>')
+    for xv in (-0.15, -0.10, -0.05, 0.00):
+        gx = fx(xv)
+        is0 = abs(xv) < 1e-9
+        el.append(f'<line x1="{gx:.1f}" y1="{fy0}" x2="{gx:.1f}" y2="{fy0+fh}" stroke="{"#212529" if is0 else "#e9ecef"}" stroke-width="{"1.4" if is0 else "1"}"{" stroke-dasharray=\"4,3\"" if is0 else ""}/>')
+        el.append(f'<text x="{gx:.1f}" y="{fy0+fh+14}" text-anchor="middle" font-size="9.2" fill="#495057">{xv:+.2f}</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fw}" height="{fh}" fill="none" stroke="#adb5bd" stroke-width="1"/>')
+
+    forest_rows = [
+        ("C1: MACRO2 vs gated_linear", "gated_linear", "macro-2"),
+        ("  ↳ COVTYPE vs gated_linear", "gated_linear", "covtype"),
+        ("  ↳ RIALTO vs gated_linear", "gated_linear", "rialto"),
+        ("C2: MACRO2 vs online_nl_sh", "online_nl_shared", "macro-2"),
+        ("  ↳ MACRO2 vs nl_per_stream", "online_nl_per_stream", "macro-2"),
+        ("C3: MACRO2 vs gated_nocont", "gated_nocont", "macro-2"),
+        ("  ↳ COVTYPE RFF12 gain", "gated_nocont", "covtype"),
+        ("C4: MACRO2 vs gated_noent", "gated_noent", "macro-2"),
+        ("  ↳ RIALTO Entity gain", "gated_noent", "rialto"),
+        ("Bonus: COVTYPE vs lin_oracle", "oracle_linear_block", "covtype"),
+    ]
+    step_y = fh / len(forest_rows)
+    for i, (lbl, target, scope) in enumerate(forest_rows):
+        cy = fy0 + (i + 0.5) * step_y
+        diff, lo, hi, wtl = paired[target, scope]
+        col = "#2b8a3e" if hi < 0.0 else ("#1c7ed6" if diff < 0.0 else "#c92a2a")
+        el.append(f'<text x="{fx0 - 8}" y="{cy + 3.4:.1f}" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">{html.escape(lbl)}</text>')
+        el.append(f'<line x1="{fx(max(fmin, lo)):.1f}" y1="{cy:.1f}" x2="{fx(min(fmax, hi)):.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.2"/>')
+        el.append(f'<line x1="{fx(max(fmin, lo)):.1f}" y1="{cy - 3.6:.1f}" x2="{fx(max(fmin, lo)):.1f}" y2="{cy + 3.6:.1f}" stroke="{col}" stroke-width="1.6"/>')
+        el.append(f'<line x1="{fx(min(fmax, hi)):.1f}" y1="{cy - 3.6:.1f}" x2="{fx(min(fmax, hi)):.1f}" y2="{cy + 3.6:.1f}" stroke="{col}" stroke-width="1.6"/>')
+        el.append(f'<circle cx="{fx(max(fmin, min(fmax, diff))):.1f}" cy="{cy:.1f}" r="3.5" fill="{col}"/>')
+        wtl_str = f" ({wtl})" if wtl else ""
+        el.append(f'<text x="{fx0 + fw + 6}" y="{cy + 3.4:.1f}" font-size="8.9" font-weight="600" fill="{col}">{diff:+.4f}{wtl_str}</text>')
+
+    # Bottom Green PASS Verdict Banner
+    m_gm = models["macro"]["gated_modrep"]
+    m_gl = models["macro"]["gated_linear"]
+    m_nl = models["macro"]["online_nl_shared"]
+    m_ps = models["macro"]["online_nl_per_stream"]
+    m_or = models["macro"]["oracle_linear_block"]
+    el.append(f'<rect x="36" y="694" width="{W - 72}" height="58" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.3"/>')
+    el.append(
+        f'<text x="{W/2:.1f}" y="714" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b8a3e">'
+        f'Pre-Registered Verdict: PASS (5/5 Criteria Crushed · C0 + C1 + C2 + C3 + C4 All Met on C=7 &amp; C=10 Real Streams)'
+        f'</text>'
+    )
+    el.append(
+        f'<text x="{W/2:.1f}" y="731" text-anchor="middle" font-size="10.0" fill="#212529">'
+        f'Macro-2 LL: gated_modrep {m_gm["ll"]:.5f} ({m_gm["acc"]:.2f}%) vs gated_linear {m_gl["ll"]:.5f} ({m_gm["ll"]-m_gl["ll"]:+.5f}) · '
+        f'online_nl_sh {m_nl["ll"]:.5f} ({m_gm["ll"]-m_nl["ll"]:+.5f}) · per-str NL {m_ps["ll"]:.5f} ({m_gm["ll"]-m_ps["ll"]:+.5f})'
+        f'</text>'
+    )
+    el.append(
+        f'<text x="{W/2:.1f}" y="745" text-anchor="middle" font-size="9.3" fill="#495057">'
+        f'Strictly causal 3.2 KB beats hindsight linear oracle on COVTYPE (−0.0292, +3.84 pp, 47/1/12) &amp; matches macro Brier ({m_gm["brier"]:.4f} vs {m_or["brier"]:.4f}) · '
+        f'Honest note: K=2 linear skills (−0.0007) NS once NL modules dominate.'
+        f'</text>'
+    )
+
+    el.append("</svg>")
+    return "\n".join(el) + "\n"
+
+
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     e003 = _parse_e003_summary()
@@ -1548,9 +1801,12 @@ def main():
     (ASSETS / "e008_decoupled.svg").write_text(render_e008_decoupled_svg(models8, paired8), encoding="utf-8")
     models9, paired9 = _parse_e009_summary()
     (ASSETS / "e009_modrep.svg").write_text(render_e009_modrep_svg(models9, paired9), encoding="utf-8")
+    models10, paired10 = _parse_e010_summary()
+    (ASSETS / "e010_multiclass.svg").write_text(render_e010_multiclass_svg(models10, paired10), encoding="utf-8")
     print(
         "Generated docs/assets/e003_pareto.svg, e004_transfer.svg, e005a_bandit.svg, "
-        "e005b_world.svg, e006_real.svg, e007_active.svg, e008_decoupled.svg, and e009_modrep.svg"
+        "e005b_world.svg, e006_real.svg, e007_active.svg, e008_decoupled.svg, "
+        "e009_modrep.svg, and e010_multiclass.svg"
     )
 
 

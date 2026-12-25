@@ -1,0 +1,89 @@
+E010 Real-World Multi-Class 8 KB Modular Gated Streaming Summary
+================================================================
+State Cap: 8192 B | Streams: covtype(C=7,d=12) + rialto(C=10,d=27) | RFF12 + EntitySketch(M=64) + K=2
+DEV online_linear_shared : lr=0.5 gamma=0.99 (macro2=0.967149)
+DEV gated_linear (MC)    : lr=1.2 g_f=0.88 g_s=0.985 (macro2=0.937329)
+DEV online_nl_shared     : lr=1.2 gamma=0.995 lam=5.0 (macro2=0.884511)
+DEV gated_modrep (unif.) : lr_nl=1.2 g_cs=0.99 lam_nl=4.0 (macro2=0.848221)
+
+--- HELD-OUT TEST: COVTYPE (60x400=24000 steps, C=7, d=12) ---
+model                    logloss   acc(%)    brier  peakB  ops/st        w_L/w_Sk/w_C/w_E
+majority                 0.99424   70.000  0.47282     38    14.0  1.00/ 0.00/ 0.00/ 0.00
+persistence              0.38604   89.792  0.16249    203    16.0  1.00/ 0.00/ 0.00/ 0.00
+online_linear_shared     0.33454   88.646  0.17260    385  1188.0  1.00/ 0.00/ 0.00/ 0.00
+gated_linear             0.29457   91.167  0.13791   1335  3269.0  0.76/ 0.24/ 0.00/ 0.00
+online_nl_shared         0.27545   91.567  0.13307   1202  3144.0  1.00/ 0.00/ 0.00/ 0.00
+online_nl_per_stream     0.27493   91.513  0.13354   1202  3144.0  1.00/ 0.00/ 0.00/ 0.00
+gated_off                0.55604   91.617  0.14795    401  1188.0  1.00/ 0.00/ 0.00/ 0.00
+gated_nocont             0.27887   91.571  0.13248   2173  5127.2  0.36/ 0.18/ 0.00/ 0.45
+gated_noent              0.26619   92.096  0.12521   2393  7679.5  0.25/ 0.16/ 0.59/ 0.00
+gated_nosk               0.26510   92.192  0.12503   2851  8823.5  0.26/ 0.00/ 0.53/ 0.22
+gated_modrep             0.26417   92.221  0.12462   3231  9544.0  0.21/ 0.14/ 0.45/ 0.20
+oracle_linear_block      0.29341   88.383  0.17240      0     0.0  1.00/ 0.00/ 0.00/ 0.00
+
+--- HELD-OUT TEST: RIALTO (50x400=20000 steps, C=10, d=27) ---
+model                    logloss   acc(%)    brier  peakB  ops/st        w_L/w_Sk/w_C/w_E
+majority                 2.30434    1.090  0.90034     50    20.0  1.00/ 0.00/ 0.00/ 0.00
+persistence              2.24326   10.675  0.89316    407    22.0  1.00/ 0.00/ 0.00/ 0.00
+online_linear_shared     1.00711   66.440  0.42500   1072  3576.0  1.00/ 0.00/ 0.00/ 0.00
+gated_linear             0.98014   66.260  0.41710   3912  9737.1  0.88/ 0.12/ 0.00/ 0.00
+online_nl_shared         0.89226   69.745  0.38571   2210  7668.0  1.00/ 0.00/ 0.00/ 0.00
+online_nl_per_stream     0.89226   69.745  0.38571   2210  7668.0  1.00/ 0.00/ 0.00/ 0.00
+gated_off                1.78190   57.085  0.60570   1088  3576.0  1.00/ 0.00/ 0.00/ 0.00
+gated_nocont             0.85817   71.515  0.36756   5530 15412.8  0.15/ 0.04/ 0.00/ 0.81
+gated_noent              0.98180   65.805  0.42272   6320 19687.8  0.51/ 0.07/ 0.43/ 0.00
+gated_nosk               0.84995   71.250  0.36765   6802 23207.3  0.13/ 0.00/ 0.09/ 0.78
+gated_modrep             0.84948   71.360  0.36809   7938 25407.6  0.11/ 0.03/ 0.08/ 0.78
+oracle_linear_block      0.71782   80.600  0.31906      0     0.0  1.00/ 0.00/ 0.00/ 0.00
+
+--- MACRO-2 AVERAGE ACROSS BOTH REAL MULTI-CLASS DOMAINS (covtype + rialto) ---
+model                  macro2_ll macro2_acc%  macro2_br  max_B  avg_ops
+majority                 1.64929      35.545    0.68658     50     17.0
+persistence              1.31465      50.233    0.52782    407     19.0
+online_linear_shared     0.67082      77.543    0.29880   1072   2382.0
+gated_linear             0.63735      78.713    0.27750   3912   6503.1
+online_nl_shared         0.58385      80.656    0.25939   2210   5406.0
+online_nl_per_stream     0.58360      80.629    0.25962   2210   5406.0
+gated_off                1.16897      74.351    0.37683   1088   2382.0
+gated_nocont             0.56852      81.543    0.25002   5530  10270.0
+gated_noent              0.62400      78.950    0.27397   6320  13683.7
+gated_nosk               0.55753      81.721    0.24634   6802  16015.4
+gated_modrep             0.55682      81.790    0.24635   7938  17475.8
+oracle_linear_block      0.50562      84.492    0.24573      0      0.0
+
+--- PAIRED BLOCK COMPARISONS (gated_modrep - baseline; negative dLL / positive dAcc favors gated_modrep) ---
+  vs online_linear_shared   [covtype] dLL=-0.07037 [-0.08149,-0.05925] W/T/L=58/ 0/ 2 | dAcc=+3.575pp [+3.016,+4.134] W/T/L=58/ 1/ 1
+  vs online_linear_shared   [rialto ] dLL=-0.15764 [-0.17995,-0.13532] W/T/L=50/ 0/ 0 | dAcc=+4.920pp [+3.821,+6.019] W/T/L=48/ 1/ 1
+  vs online_linear_shared   [MACRO-2] dLL=-0.11400 [-0.12647,-0.10154]
+  vs gated_linear           [covtype] dLL=-0.03040 [-0.03593,-0.02487] W/T/L=56/ 0/ 4 | dAcc=+1.054pp [+0.797,+1.311] W/T/L=52/ 3/ 5
+  vs gated_linear           [rialto ] dLL=-0.13066 [-0.15736,-0.10396] W/T/L=48/ 0/ 2 | dAcc=+5.100pp [+3.826,+6.374] W/T/L=43/ 2/ 5
+  vs gated_linear           [MACRO-2] dLL=-0.08053 [-0.09416,-0.06690]
+  vs online_nl_shared       [covtype] dLL=-0.01128 [-0.01624,-0.00632] W/T/L=42/ 0/18 | dAcc=+0.654pp [+0.389,+0.920] W/T/L=38/ 7/15
+  vs online_nl_shared       [rialto ] dLL=-0.04278 [-0.05518,-0.03037] W/T/L=42/ 0/ 8 | dAcc=+1.615pp [+0.978,+2.252] W/T/L=36/ 1/13
+  vs online_nl_shared       [MACRO-2] dLL=-0.02703 [-0.03371,-0.02035]
+  vs online_nl_per_stream   [covtype] dLL=-0.01077 [-0.01534,-0.00619] W/T/L=47/ 0/13 | dAcc=+0.708pp [+0.490,+0.927] W/T/L=41/10/ 9
+  vs online_nl_per_stream   [rialto ] dLL=-0.04278 [-0.05518,-0.03037] W/T/L=42/ 0/ 8 | dAcc=+1.615pp [+0.978,+2.252] W/T/L=36/ 1/13
+  vs online_nl_per_stream   [MACRO-2] dLL=-0.02677 [-0.03338,-0.02016]
+  vs gated_nocont           [covtype] dLL=-0.01470 [-0.01778,-0.01162] W/T/L=54/ 0/ 6 | dAcc=+0.650pp [+0.431,+0.869] W/T/L=42/ 8/10
+  vs gated_nocont           [rialto ] dLL=-0.00869 [-0.01614,-0.00124] W/T/L=12/ 0/38 | dAcc=-0.155pp [-0.309,-0.001] W/T/L= 8/22/20
+  vs gated_nocont           [MACRO-2] dLL=-0.01170 [-0.01573,-0.00767]
+  vs gated_noent            [covtype] dLL=-0.00203 [-0.00362,-0.00043] W/T/L=38/ 0/22 | dAcc=+0.125pp [+0.003,+0.247] W/T/L=30/12/18
+  vs gated_noent            [rialto ] dLL=-0.13232 [-0.15321,-0.11144] W/T/L=50/ 0/ 0 | dAcc=+5.555pp [+4.333,+6.777] W/T/L=49/ 0/ 1
+  vs gated_noent            [MACRO-2] dLL=-0.06717 [-0.07765,-0.05670]
+  vs gated_nosk             [covtype] dLL=-0.00093 [-0.00226,+0.00039] W/T/L=25/ 0/35 | dAcc=+0.029pp [-0.073,+0.131] W/T/L=25/11/24
+  vs gated_nosk             [rialto ] dLL=-0.00047 [-0.00230,+0.00136] W/T/L= 9/ 0/41 | dAcc=+0.110pp [-0.021,+0.241] W/T/L=19/19/12
+  vs gated_nosk             [MACRO-2] dLL=-0.00070 [-0.00183,+0.00043]
+  vs gated_off              [covtype] dLL=-0.29187 [-0.39536,-0.18838] W/T/L=60/ 0/ 0 | dAcc=+0.604pp [+0.040,+1.168] W/T/L=30/ 8/22
+  vs gated_off              [rialto ] dLL=-0.93243 [-1.16103,-0.70382] W/T/L=50/ 0/ 0 | dAcc=+14.275pp [+11.797,+16.753] W/T/L=50/ 0/ 0
+  vs gated_off              [MACRO-2] dLL=-0.61215 [-0.73762,-0.48668]
+  vs oracle_linear_block    [covtype] dLL=-0.02924 [-0.05871,+0.00022] W/T/L=44/ 0/16 | dAcc=+3.837pp [+2.441,+5.234] W/T/L=47/ 1/12
+  vs oracle_linear_block    [rialto ] dLL=+0.13166 [+0.06165,+0.20167] W/T/L=18/ 0/32 | dAcc=-9.240pp [-12.210,-6.270] W/T/L= 9/ 0/41
+  vs oracle_linear_block    [MACRO-2] dLL=+0.05121 [+0.01323,+0.08919]
+
+--- PRE-REGISTERED CRITERIA EVALUATION ---
+C0 Anchor & 8KB state sanity (2 streams): PASS
+C1 vs gated_linear (macro2 CI hi<0, both<0): macro2=-0.08053 [-0.09416,-0.06690] (cov=-0.03040, ria=-0.13066) -> PASS
+C2 vs online_nl_shared (macro2 CI hi<0, each<=+0.005): macro2=-0.02703 [-0.03371,-0.02035] (cov=-0.01128, ria=-0.04278) -> PASS
+C3 RFF12 vs gated_nocont (macro2 & covtype CI hi<0): macro2=-0.01170 [-0.01573,-0.00767], covtype=-0.01470 [-0.01778,-0.01162] -> PASS
+C4 EntitySketch vs gated_noent (macro2 & rialto CI hi<0): macro2=-0.06717 [-0.07765,-0.05670], rialto=-0.13232 [-0.15321,-0.11144] -> PASS
+OVERALL VERDICT: PASS

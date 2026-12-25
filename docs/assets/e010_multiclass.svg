@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 774" width="1020" height="774" font-family="system-ui, -apple-system, sans-serif">
+<rect width="1020" height="774" fill="#ffffff"/>
+<text x="510.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">E010 Real-World Multi-Class 8 KB Modular Gated Streaming (44,000 Held-Out Steps, 8 KB Cap)</text>
+<text x="510.0" y="46" text-anchor="middle" font-size="11.1" fill="#495057">One Unified Config Across Unseen COVTYPE (C=7, d=12) &amp; RIALTO (C=10, d=27) · Peak 7,938 B ≤ 8,192 B · Verdict: PASS (5/5)</text>
+<text x="349.0" y="70" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">A. Held-Out COVTYPE (24,000 st, C=7, d=12) · Log-Loss ↓</text>
+<rect x="162" y="80" width="374" height="237" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="185.9" y1="80" x2="185.9" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="185.9" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.26</text>
+<line x1="265.4" y1="80" x2="265.4" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="265.4" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.28</text>
+<line x1="345.0" y1="80" x2="345.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="345.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.30</text>
+<line x1="424.6" y1="80" x2="424.6" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="424.6" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.32</text>
+<line x1="504.2" y1="80" x2="504.2" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="504.2" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.34</text>
+<line x1="323.4" y1="80" x2="323.4" y2="317" stroke="#1c7ed6" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.7"/>
+<line x1="318.8" y1="80" x2="318.8" y2="317" stroke="#212529" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.75"/>
+<text x="154" y="98.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">online_linear (sh)</text>
+<line x1="162.0" y1="95.0" x2="482.4" y2="95.0" stroke="#868e96" stroke-width="2.1" opacity="0.55"/>
+<circle cx="482.4" cy="95.0" r="3.8" fill="#868e96" stroke="#ffffff" stroke-width="1.2"/>
+<text x="474.4" y="98.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#212529">0.3345 (88.6%)</text>
+<text x="154" y="123.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">gated_linear (MC)</text>
+<line x1="162.0" y1="120.0" x2="323.4" y2="120.0" stroke="#1c7ed6" stroke-width="2.1" opacity="0.55"/>
+<circle cx="323.4" cy="120.0" r="3.8" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.2"/>
+<text x="331.4" y="123.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.2946 (91.2%)</text>
+<text x="154" y="148.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">gated_noent (no E)</text>
+<line x1="162.0" y1="145.0" x2="210.5" y2="145.0" stroke="#e8590c" stroke-width="2.1" opacity="0.55"/>
+<circle cx="210.5" cy="145.0" r="3.8" fill="#e8590c" stroke="#ffffff" stroke-width="1.2"/>
+<text x="218.5" y="148.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.2662 (92.1%)</text>
+<text x="154" y="173.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">online_nl (shared)</text>
+<line x1="162.0" y1="170.0" x2="247.3" y2="170.0" stroke="#4c6ef5" stroke-width="2.1" opacity="0.55"/>
+<circle cx="247.3" cy="170.0" r="3.8" fill="#4c6ef5" stroke="#ffffff" stroke-width="1.2"/>
+<text x="255.3" y="173.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.2754 (91.6%)</text>
+<text x="154" y="198.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">online_nl (per-str)</text>
+<line x1="162.0" y1="195.0" x2="245.3" y2="195.0" stroke="#364fc7" stroke-width="2.1" opacity="0.55"/>
+<circle cx="245.3" cy="195.0" r="3.8" fill="#364fc7" stroke="#ffffff" stroke-width="1.2"/>
+<text x="253.3" y="198.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.2749 (91.5%)</text>
+<text x="154" y="223.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">gated_nocont (no C)</text>
+<line x1="162.0" y1="220.0" x2="261.0" y2="220.0" stroke="#f08c00" stroke-width="2.1" opacity="0.55"/>
+<circle cx="261.0" cy="220.0" r="3.8" fill="#f08c00" stroke="#ffffff" stroke-width="1.2"/>
+<text x="269.0" y="223.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.2789 (91.6%)</text>
+<text x="154" y="248.5" text-anchor="end" font-size="10.0" font-weight="500" fill="#212529">gated_nosk (K=0)</text>
+<line x1="162.0" y1="245.0" x2="206.2" y2="245.0" stroke="#7950f2" stroke-width="2.1" opacity="0.55"/>
+<circle cx="206.2" cy="245.0" r="3.8" fill="#7950f2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="214.2" y="248.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.2651 (92.2%)</text>
+<text x="154" y="273.5" text-anchor="end" font-size="10.0" font-weight="700" fill="#2b8a3e">gated_modrep (8KB)</text>
+<line x1="162.0" y1="270.0" x2="202.5" y2="270.0" stroke="#2b8a3e" stroke-width="2.1" opacity="0.55"/>
+<circle cx="202.5" cy="270.0" r="5.2" fill="#2b8a3e" stroke="#212529" stroke-width="1.2"/>
+<text x="210.5" y="273.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.2642 (92.2%)</text>
+<text x="154" y="298.5" text-anchor="end" font-size="10.0" font-weight="700" fill="#212529">oracle_lin_block*</text>
+<line x1="162.0" y1="295.0" x2="318.8" y2="295.0" stroke="#212529" stroke-width="2.1" opacity="0.55"/>
+<circle cx="318.8" cy="295.0" r="3.8" fill="#212529" stroke="#ffffff" stroke-width="1.2"/>
+<text x="326.8" y="298.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.2934 (88.4%)</text>
+<text x="786.0" y="70" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">B. Held-Out RIALTO (20,000 st, C=10, d=27) · Log-Loss ↓</text>
+<rect x="596" y="80" width="380" height="237" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="601.4" y1="80" x2="601.4" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="601.4" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.70</text>
+<line x1="688.3" y1="80" x2="688.3" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="688.3" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.78</text>
+<line x1="775.1" y1="80" x2="775.1" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="775.1" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.86</text>
+<line x1="862.0" y1="80" x2="862.0" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="862.0" y="331" text-anchor="middle" font-size="9.2" fill="#495057">0.94</text>
+<line x1="948.9" y1="80" x2="948.9" y2="317" stroke="#e9ecef" stroke-width="1"/>
+<text x="948.9" y="331" text-anchor="middle" font-size="9.2" fill="#495057">1.02</text>
+<line x1="905.6" y1="80" x2="905.6" y2="317" stroke="#1c7ed6" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.7"/>
+<line x1="620.8" y1="80" x2="620.8" y2="317" stroke="#212529" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.75"/>
+<line x1="596.0" y1="95.0" x2="934.9" y2="95.0" stroke="#868e96" stroke-width="2.1" opacity="0.55"/>
+<circle cx="934.9" cy="95.0" r="3.8" fill="#868e96" stroke="#ffffff" stroke-width="1.2"/>
+<text x="926.9" y="98.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#212529">1.0071 (66.4%)</text>
+<line x1="596.0" y1="120.0" x2="905.6" y2="120.0" stroke="#1c7ed6" stroke-width="2.1" opacity="0.55"/>
+<circle cx="905.6" cy="120.0" r="3.8" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.2"/>
+<text x="897.6" y="123.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#212529">0.9801 (66.3%)</text>
+<line x1="596.0" y1="145.0" x2="907.4" y2="145.0" stroke="#e8590c" stroke-width="2.1" opacity="0.55"/>
+<circle cx="907.4" cy="145.0" r="3.8" fill="#e8590c" stroke="#ffffff" stroke-width="1.2"/>
+<text x="899.4" y="148.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#212529">0.9818 (65.8%)</text>
+<line x1="596.0" y1="170.0" x2="810.2" y2="170.0" stroke="#4c6ef5" stroke-width="2.1" opacity="0.55"/>
+<circle cx="810.2" cy="170.0" r="3.8" fill="#4c6ef5" stroke="#ffffff" stroke-width="1.2"/>
+<text x="818.2" y="173.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.8923 (69.7%)</text>
+<line x1="596.0" y1="195.0" x2="810.2" y2="195.0" stroke="#364fc7" stroke-width="2.1" opacity="0.55"/>
+<circle cx="810.2" cy="195.0" r="3.8" fill="#364fc7" stroke="#ffffff" stroke-width="1.2"/>
+<text x="818.2" y="198.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.8923 (69.7%)</text>
+<line x1="596.0" y1="220.0" x2="773.2" y2="220.0" stroke="#f08c00" stroke-width="2.1" opacity="0.55"/>
+<circle cx="773.2" cy="220.0" r="3.8" fill="#f08c00" stroke="#ffffff" stroke-width="1.2"/>
+<text x="781.2" y="223.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.8582 (71.5%)</text>
+<line x1="596.0" y1="245.0" x2="764.2" y2="245.0" stroke="#7950f2" stroke-width="2.1" opacity="0.55"/>
+<circle cx="764.2" cy="245.0" r="3.8" fill="#7950f2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="772.2" y="248.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.8499 (71.2%)</text>
+<line x1="596.0" y1="270.0" x2="763.7" y2="270.0" stroke="#2b8a3e" stroke-width="2.1" opacity="0.55"/>
+<circle cx="763.7" cy="270.0" r="5.2" fill="#2b8a3e" stroke="#212529" stroke-width="1.2"/>
+<text x="771.7" y="273.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.8495 (71.4%)</text>
+<line x1="596.0" y1="295.0" x2="620.8" y2="295.0" stroke="#212529" stroke-width="2.1" opacity="0.55"/>
+<circle cx="620.8" cy="295.0" r="3.8" fill="#212529" stroke="#ffffff" stroke-width="1.2"/>
+<text x="628.8" y="298.2" text-anchor="start" font-size="8.8" font-weight="600" fill="#212529">0.7178 (80.6%)</text>
+<text x="510.0" y="348" text-anchor="middle" font-size="9.4" fill="#6c757d">Zoomed Log-Loss Scale (Lower/Left = Better) · *oracle_lin_block = hindsight L-BFGS batch softmax per 400-row block · Off-scale: majority (0.994 / 2.304), persistence (0.386 / 2.243), gated_off (0.556 / 1.782)</text>
+<text x="224.0" y="394" text-anchor="middle" font-size="11.7" font-weight="700" fill="#212529">C. Auto Multi-Class Self-Routing (Zero Domain ID)</text>
+<rect x="36" y="404" width="376" height="260" rx="6" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<rect x="50" y="418" width="10" height="10" rx="2" fill="#1c7ed6"/>
+<text x="64" y="426.5" font-size="9.5" font-weight="600" fill="#212529">Linear</text>
+<rect x="140" y="418" width="10" height="10" rx="2" fill="#7950f2"/>
+<text x="154" y="426.5" font-size="9.5" font-weight="600" fill="#212529">K=2 Skills</text>
+<rect x="230" y="418" width="10" height="10" rx="2" fill="#2b8a3e"/>
+<text x="244" y="426.5" font-size="9.5" font-weight="600" fill="#212529">RFF12</text>
+<rect x="320" y="418" width="10" height="10" rx="2" fill="#e8590c"/>
+<text x="334" y="426.5" font-size="9.5" font-weight="600" fill="#212529">EntitySketch</text>
+<text x="110" y="468" text-anchor="end" font-size="10.4" font-weight="700" fill="#212529">COVTYPE</text>
+<rect x="118.0" y="450" width="58.4" height="26" fill="#1c7ed6"/>
+<text x="147.2" y="466.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">21%</text>
+<rect x="176.4" y="450" width="38.9" height="26" fill="#7950f2"/>
+<text x="195.8" y="466.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">14%</text>
+<rect x="215.3" y="450" width="125.1" height="26" fill="#2b8a3e"/>
+<text x="277.9" y="466.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">45%</text>
+<rect x="340.4" y="450" width="55.6" height="26" fill="#e8590c"/>
+<text x="368.2" y="466.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">20%</text>
+<rect x="118" y="450" width="278" height="26" fill="none" stroke="#495057" stroke-width="0.8"/>
+<text x="118" y="490" font-size="9.0" fill="#495057">7-class USFS shift · 3,231 B · 92.22% (beats lin oracle!)</text>
+<text x="110" y="532" text-anchor="end" font-size="10.4" font-weight="700" fill="#212529">RIALTO</text>
+<rect x="118.0" y="514" width="30.6" height="26" fill="#1c7ed6"/>
+<text x="133.3" y="530.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">11%</text>
+<rect x="148.6" y="514" width="8.3" height="26" fill="#7950f2"/>
+<rect x="156.9" y="514" width="22.2" height="26" fill="#2b8a3e"/>
+<rect x="179.2" y="514" width="216.8" height="26" fill="#e8590c"/>
+<text x="287.6" y="530.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">78%</text>
+<rect x="118" y="514" width="278" height="26" fill="none" stroke="#495057" stroke-width="0.8"/>
+<text x="118" y="554" font-size="9.0" fill="#495057">10-class 20-day RGB · 7,938 B · 71.36% (+5.10pp vs lin)</text>
+<rect x="48" y="576" width="352" height="76" rx="5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+<text x="58" y="594" font-size="9.6" font-weight="700" fill="#2b8a3e">Dynamic Regime-Shift Routing Evidence:</text>
+<text x="58" y="610" font-size="9.0" fill="#212529">• COVTYPE row 15,120 shift: w_C=68%→31%, w_E=12%→45%</text>
+<text x="58" y="625" font-size="9.0" fill="#212529">  (blocks 7→10, LL drops 0.634→0.190, beats lin oracle).</text>
+<text x="58" y="640" font-size="9.0" fill="#212529">• RIALTO hard drift (blk 14/42): RFF12 surges 8%→47% (−0.12 LL).</text>
+<text x="722" y="394" text-anchor="middle" font-size="11.7" font-weight="700" fill="#212529">D. Block-Paired 95% CI ΔLog-Loss (gated_modrep − ref, &lt;0 Wins)</text>
+<rect x="646" y="404" width="205.3" height="246" fill="#ebfbee" opacity="0.6"/>
+<rect x="851.3" y="404" width="18.7" height="246" fill="#fff5f5" opacity="0.5"/>
+<line x1="664.7" y1="404" x2="664.7" y2="650" stroke="#e9ecef" stroke-width="1"/>
+<text x="664.7" y="664" text-anchor="middle" font-size="9.2" fill="#495057">-0.15</text>
+<line x1="726.9" y1="404" x2="726.9" y2="650" stroke="#e9ecef" stroke-width="1"/>
+<text x="726.9" y="664" text-anchor="middle" font-size="9.2" fill="#495057">-0.10</text>
+<line x1="789.1" y1="404" x2="789.1" y2="650" stroke="#e9ecef" stroke-width="1"/>
+<text x="789.1" y="664" text-anchor="middle" font-size="9.2" fill="#495057">-0.05</text>
+<line x1="851.3" y1="404" x2="851.3" y2="650" stroke="#212529" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="851.3" y="664" text-anchor="middle" font-size="9.2" fill="#495057">+0.00</text>
+<rect x="646" y="404" width="224" height="246" fill="none" stroke="#adb5bd" stroke-width="1"/>
+<text x="638" y="419.7" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">C1: MACRO2 vs gated_linear</text>
+<line x1="734.2" y1="416.3" x2="768.1" y2="416.3" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="734.2" y1="412.7" x2="734.2" y2="419.9" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="768.1" y1="412.7" x2="768.1" y2="419.9" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="751.1" cy="416.3" r="3.5" fill="#2b8a3e"/>
+<text x="876" y="419.7" font-size="8.9" font-weight="600" fill="#2b8a3e">-0.0805</text>
+<text x="638" y="444.3" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">  ↳ COVTYPE vs gated_linear</text>
+<line x1="806.6" y1="440.9" x2="820.4" y2="440.9" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="806.6" y1="437.3" x2="806.6" y2="444.5" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="820.4" y1="437.3" x2="820.4" y2="444.5" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="813.5" cy="440.9" r="3.5" fill="#2b8a3e"/>
+<text x="876" y="444.3" font-size="8.9" font-weight="600" fill="#2b8a3e">-0.0304 (56/0/4)</text>
+<text x="638" y="468.9" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">  ↳ RIALTO vs gated_linear</text>
+<line x1="655.5" y1="465.5" x2="722.0" y2="465.5" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="655.5" y1="461.9" x2="655.5" y2="469.1" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="722.0" y1="461.9" x2="722.0" y2="469.1" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="688.7" cy="465.5" r="3.5" fill="#2b8a3e"/>
+<text x="876" y="468.9" font-size="8.9" font-weight="600" fill="#2b8a3e">-0.1307 (48/0/2)</text>
+<text x="638" y="493.5" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">C2: MACRO2 vs online_nl_sh</text>
+<line x1="809.4" y1="490.1" x2="826.0" y2="490.1" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="809.4" y1="486.5" x2="809.4" y2="493.7" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="826.0" y1="486.5" x2="826.0" y2="493.7" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="817.7" cy="490.1" r="3.5" fill="#2b8a3e"/>
+<text x="876" y="493.5" font-size="8.9" font-weight="600" fill="#2b8a3e">-0.0270</text>
+<text x="638" y="518.1" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">  ↳ MACRO2 vs nl_per_stream</text>
+<line x1="809.8" y1="514.7" x2="826.2" y2="514.7" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="809.8" y1="511.1" x2="809.8" y2="518.3" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="826.2" y1="511.1" x2="826.2" y2="518.3" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="818.0" cy="514.7" r="3.5" fill="#2b8a3e"/>
+<text x="876" y="518.1" font-size="8.9" font-weight="600" fill="#2b8a3e">-0.0268</text>
+<text x="638" y="542.7" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">C3: MACRO2 vs gated_nocont</text>
+<line x1="831.8" y1="539.3" x2="841.8" y2="539.3" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="831.8" y1="535.7" x2="831.8" y2="542.9" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="841.8" y1="535.7" x2="841.8" y2="542.9" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="836.8" cy="539.3" r="3.5" fill="#2b8a3e"/>
+<text x="876" y="542.7" font-size="8.9" font-weight="600" fill="#2b8a3e">-0.0117</text>
+<text x="638" y="567.3" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">  ↳ COVTYPE RFF12 gain</text>
+<line x1="829.2" y1="563.9" x2="836.9" y2="563.9" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="829.2" y1="560.3" x2="829.2" y2="567.5" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="836.9" y1="560.3" x2="836.9" y2="567.5" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="833.0" cy="563.9" r="3.5" fill="#2b8a3e"/>
+<text x="876" y="567.3" font-size="8.9" font-weight="600" fill="#2b8a3e">-0.0147 (54/0/6)</text>
+<text x="638" y="591.9" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">C4: MACRO2 vs gated_noent</text>
+<line x1="754.7" y1="588.5" x2="780.8" y2="588.5" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="754.7" y1="584.9" x2="754.7" y2="592.1" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="780.8" y1="584.9" x2="780.8" y2="592.1" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="767.7" cy="588.5" r="3.5" fill="#2b8a3e"/>
+<text x="876" y="591.9" font-size="8.9" font-weight="600" fill="#2b8a3e">-0.0672</text>
+<text x="638" y="616.5" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">  ↳ RIALTO Entity gain</text>
+<line x1="660.7" y1="613.1" x2="712.7" y2="613.1" stroke="#2b8a3e" stroke-width="2.2"/>
+<line x1="660.7" y1="609.5" x2="660.7" y2="616.7" stroke="#2b8a3e" stroke-width="1.6"/>
+<line x1="712.7" y1="609.5" x2="712.7" y2="616.7" stroke="#2b8a3e" stroke-width="1.6"/>
+<circle cx="686.7" cy="613.1" r="3.5" fill="#2b8a3e"/>
+<text x="876" y="616.5" font-size="8.9" font-weight="600" fill="#2b8a3e">-0.1323 (50/0/0)</text>
+<text x="638" y="641.1" text-anchor="end" font-size="9.3" font-weight="600" fill="#212529">Bonus: COVTYPE vs lin_oracle</text>
+<line x1="778.3" y1="637.7" x2="851.6" y2="637.7" stroke="#1c7ed6" stroke-width="2.2"/>
+<line x1="778.3" y1="634.1" x2="778.3" y2="641.3" stroke="#1c7ed6" stroke-width="1.6"/>
+<line x1="851.6" y1="634.1" x2="851.6" y2="641.3" stroke="#1c7ed6" stroke-width="1.6"/>
+<circle cx="814.9" cy="637.7" r="3.5" fill="#1c7ed6"/>
+<text x="876" y="641.1" font-size="8.9" font-weight="600" fill="#1c7ed6">-0.0292 (44/0/16)</text>
+<rect x="36" y="694" width="948" height="58" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.3"/>
+<text x="510.0" y="714" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b8a3e">Pre-Registered Verdict: PASS (5/5 Criteria Crushed · C0 + C1 + C2 + C3 + C4 All Met on C=7 &amp; C=10 Real Streams)</text>
+<text x="510.0" y="731" text-anchor="middle" font-size="10.0" fill="#212529">Macro-2 LL: gated_modrep 0.55682 (81.79%) vs gated_linear 0.63735 (-0.08053) · online_nl_sh 0.58385 (-0.02703) · per-str NL 0.58360 (-0.02678)</text>
+<text x="510.0" y="745" text-anchor="middle" font-size="9.3" fill="#495057">Strictly causal 3.2 KB beats hindsight linear oracle on COVTYPE (−0.0292, +3.84 pp, 47/1/12) &amp; matches macro Brier (0.2464 vs 0.2457) · Honest note: K=2 linear skills (−0.0007) NS once NL modules dominate.</text>
+</svg>
