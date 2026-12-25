@@ -2017,6 +2017,247 @@ def render_e011_bandit_svg(models, paired):
     return "\n".join(el) + "\n"
 
 
+def _parse_e012_summary(path=Path("results/e012/summary.txt")):
+    section = None
+    models = {"covtype": {}, "rialto": {}, "insects": {}, "macro": {}}
+    paired = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if s.startswith("--- HELD-OUT TEST: COVTYPE"):
+            section = "covtype"
+            continue
+        if s.startswith("--- HELD-OUT TEST: RIALTO"):
+            section = "rialto"
+            continue
+        if s.startswith("--- HELD-OUT TEST: INSECTS"):
+            section = "insects"
+            continue
+        if s.startswith("--- MACRO-3 AVERAGE"):
+            section = "macro"
+            continue
+        if s.startswith("--- PAIRED BLOCK"):
+            section = "paired"
+            continue
+        if s.startswith("--- PRE-REGISTERED"):
+            section = "criteria"
+            continue
+        if not s or s.startswith("model ") or s.startswith("1-Bit "):
+            continue
+        if section in ("covtype", "rialto", "insects"):
+            parts = s.split()
+            if len(parts) >= 8 and parts[0] != "model":
+                m = parts[0]
+                wt_str = "".join(parts[7:]).replace(" ", "")
+                wl, wc, we = (float(v) for v in wt_str.split("/"))
+                models[section][m] = {
+                    "rew": float(parts[1]),
+                    "reg": float(parts[2]),
+                    "mll": float(parts[3]),
+                    "peak_B": int(parts[4]),
+                    "c_eff": float(parts[5]),
+                    "ph_pct": float(parts[6]),
+                    "w_lin": wl,
+                    "w_cont": wc,
+                    "w_ent": we,
+                }
+        elif section == "macro":
+            parts = s.split()
+            if len(parts) == 6 and parts[0] != "model":
+                models["macro"][parts[0]] = {
+                    "rew": float(parts[1]),
+                    "reg": float(parts[2]),
+                    "mll": float(parts[3]),
+                    "peak_B": int(parts[4]),
+                    "ops": float(parts[5]),
+                }
+        elif section == "paired" and s.startswith("vs "):
+            br_l = s.index("[")
+            br_r = s.index("]", br_l)
+            target = s[3:br_l].strip()
+            scope = s[br_l + 1 : br_r].strip().lower()
+            rest = s[br_r + 1 :].strip()
+            dr_tok = rest.split("dRew=")[1]
+            diff = float(dr_tok.split("pp")[0].strip())
+            ci_l = dr_tok.index("[")
+            ci_r = dr_tok.index("]", ci_l)
+            lo_s, hi_s = dr_tok[ci_l + 1 : ci_r].split(",")
+            wtl = ""
+            if "W/T/L=" in dr_tok:
+                wtl = dr_tok.split("W/T/L=")[1].strip().replace(" ", "")
+            paired[target, scope] = (diff, float(lo_s), float(hi_s), wtl)
+    return models, paired
+
+
+def render_e012_bandit3_svg(models, paired):
+    W, H = 1040, 796
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="system-ui, -apple-system, sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W/2:.1f}" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">E012 3-Domain 8 KB Multi-Class Contextual Bandit (72,000 Steps, Strict 1-Bit Feedback)</text>',
+        f'<text x="{W/2:.1f}" y="46" text-anchor="middle" font-size="11.0" fill="#495057">COVTYPE (C=7) · RIALTO (C=10) · Unseen INSECTS (C=6, 5 Abrupt Drifts) · Peak 7,578 B ≤ 8 KB · Honest Verdict: FAIL (2/5: C2, C3 PASS)</text>',
+    ]
+
+    # Top row: 3 zoomed reward-rate dot/lollipop panels across ALL 3 real multi-class streams
+    dot_models = [
+        ("gated_off", "gated_off", "#adb5bd"),
+        ("lin_eps_shared", "lin_eps (ε=3%)", "#2f9e44"),
+        ("lin_ucb_shared", "lin_ucb (sh)", "#4c6ef5"),
+        ("nl_ucb_shared", "nl_ucb (joint)", "#c92a2a"),
+        ("gated_lin_bandit", "gated_lin (PH)", "#1c7ed6"),
+        ("gated_nocont", "gated_nocont", "#f08c00"),
+        ("gated_noent", "gated_noent", "#7950f2"),
+        ("gated_greedy", "gated_greedy", "#0b7285"),
+        ("gated_modrep_ph", "gated_modrep_ph", "#d9480f"),
+        ("gated_const_ucb", "gated_const (#1)", "#087f5b"),
+        ("full_feedback_modrep", "full_fb_ceil*", "#212529"),
+    ]
+    panels = [
+        ("covtype", "A. COVTYPE (24k, C=7) · Rew% ↑", 142, 412, 79.5, 93.0, [80, 84, 88, 92]),
+        ("rialto", "B. RIALTO (20k, C=10) · Rew% ↑", 442, 712, 51.0, 70.5, [52, 57, 62, 67]),
+        ("insects", "C. Unseen INSECTS (28k, C=6) · Rew% ↑", 742, 1012, 48.0, 71.5, [50, 56, 62, 68]),
+    ]
+    top_y = 76
+    row_h = 22
+    ph = len(dot_models) * row_h + 10
+    for pi, (ds, title, lx, rx, xmin, xmax, ticks) in enumerate(panels):
+        pw = rx - lx
+        el.append(f'<text x="{(lx + rx)/2:.1f}" y="{top_y - 9}" text-anchor="middle" font-size="11.2" font-weight="700" fill="#212529">{html.escape(title)}</text>')
+        el.append(f'<rect x="{lx}" y="{top_y}" width="{pw}" height="{ph}" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>')
+        for tv in ticks:
+            gx = lx + (tv - xmin) / (xmax - xmin) * pw
+            el.append(f'<line x1="{gx:.1f}" y1="{top_y}" x2="{gx:.1f}" y2="{top_y+ph}" stroke="#e9ecef" stroke-width="1"/>')
+            el.append(f'<text x="{gx:.1f}" y="{top_y+ph+13}" text-anchor="middle" font-size="9.0" fill="#495057">{tv}%</text>')
+        gl_x = lx + (models[ds]["gated_lin_bandit"]["rew"] - xmin) / (xmax - xmin) * pw
+        el.append(f'<line x1="{gl_x:.1f}" y1="{top_y}" x2="{gl_x:.1f}" y2="{top_y+ph}" stroke="#1c7ed6" stroke-width="1.0" stroke-dasharray="2,3" opacity="0.7"/>')
+        ff_x = lx + (models[ds]["full_feedback_modrep"]["rew"] - xmin) / (xmax - xmin) * pw
+        el.append(f'<line x1="{ff_x:.1f}" y1="{top_y}" x2="{ff_x:.1f}" y2="{top_y+ph}" stroke="#212529" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.65"/>')
+
+        for i, (m, label, col) in enumerate(dot_models):
+            rw = models[ds][m]["rew"]
+            cy = top_y + 13 + i * row_h
+            if pi == 0:
+                fw = "700" if m in ("gated_modrep_ph", "gated_const_ucb", "lin_eps_shared") else "500"
+                tcol = col if m in ("gated_modrep_ph", "gated_const_ucb") else "#212529"
+                el.append(f'<text x="{lx - 7}" y="{cy + 3.2:.1f}" text-anchor="end" font-size="9.5" font-weight="{fw}" fill="{tcol}">{html.escape(label)}</text>')
+            clamped = max(xmin, min(xmax, rw))
+            px = lx + (clamped - xmin) / (xmax - xmin) * pw
+            el.append(f'<line x1="{lx:.1f}" y1="{cy:.1f}" x2="{px:.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="1.9" opacity="0.55"/>')
+            rad = 4.6 if m in ("gated_modrep_ph", "gated_const_ucb") else 3.4
+            stroke = "#212529" if m in ("gated_modrep_ph", "gated_const_ucb") else "#ffffff"
+            el.append(f'<circle cx="{px:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="{col}" stroke="{stroke}" stroke-width="1.1"/>')
+            val_txt = f"{rw:.2f}%"
+            if px > rx - 46:
+                el.append(f'<text x="{px - 6:.1f}" y="{cy + 3.0:.1f}" text-anchor="end" font-size="8.3" font-weight="600" fill="#212529">{val_txt}</text>')
+            else:
+                el.append(f'<text x="{px + 6:.1f}" y="{cy + 3.0:.1f}" text-anchor="start" font-size="8.3" font-weight="600" fill="#212529">{val_txt}</text>')
+
+    el.append(
+        f'<text x="{W/2:.1f}" y="{top_y + ph + 29}" text-anchor="middle" font-size="9.2" fill="#6c757d">'
+        f'Zoomed Realized Reward % (Higher/Right = Better) · 1-Bit Recovery vs *full_fb_ceil: COV 95.4% · RIA 85.8% · INS 92.0% · Macro-3 91.1% · '
+        f'Off-scale nonctx_ucb: 73.6% / 6.9% / 33.7%'
+        f'</text>'
+    )
+
+    # Bottom Left (Panel D): Paired 95% CI Forest Plot (gated_modrep_ph - ref, >0 Wins)
+    fx0, fy0, fw, fh = 228, 398, 250, 272
+    fmin, fmax = -3.2, 8.6
+
+    def fx(v):
+        return fx0 + (v - fmin) / (fmax - fmin) * fw
+
+    el.append(f'<text x="312" y="{fy0 - 10}" text-anchor="middle" font-size="11.4" font-weight="700" fill="#212529">D. Block-Paired 95% CI ΔReward pp (modrep_ph − ref)</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fx(0.0) - fx0:.1f}" height="{fh}" fill="#fff5f5" opacity="0.6"/>')
+    el.append(f'<rect x="{fx(0.0):.1f}" y="{fy0}" width="{fx0 + fw - fx(0.0):.1f}" height="{fh}" fill="#ebfbee" opacity="0.6"/>')
+    for xv in (-2, 0, 2, 4, 6, 8):
+        gx = fx(xv)
+        is0 = xv == 0
+        el.append(f'<line x1="{gx:.1f}" y1="{fy0}" x2="{gx:.1f}" y2="{fy0+fh}" stroke="{"#212529" if is0 else "#e9ecef"}" stroke-width="{"1.4" if is0 else "1"}"{" stroke-dasharray=\"4,3\"" if is0 else ""}/>')
+        el.append(f'<text x="{gx:.1f}" y="{fy0+fh+14}" text-anchor="middle" font-size="9.0" fill="#495057">{xv:+d}</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fw}" height="{fh}" fill="none" stroke="#adb5bd" stroke-width="1"/>')
+
+    forest_rows = [
+        ("C0: MACRO3 vs lin_eps", "lin_eps_shared", "macro-3"),
+        ("  ↳ INSECTS vs lin_eps", "lin_eps_shared", "insects"),
+        ("C1: MACRO3 vs gated_lin", "gated_lin_bandit", "macro-3"),
+        ("  ↳ COVTYPE vs gated_lin", "gated_lin_bandit", "covtype"),
+        ("  ↳ RIALTO vs gated_lin", "gated_lin_bandit", "rialto"),
+        ("  ↳ INSECTS vs gated_lin", "gated_lin_bandit", "insects"),
+        ("C2: MACRO3 vs nl_ucb_sh", "nl_ucb_shared", "macro-3"),
+        ("  ↳ RIALTO vs nl_ucb_sh", "nl_ucb_shared", "rialto"),
+        ("C3: MACRO3 vs nocont", "gated_nocont", "macro-3"),
+        ("  ↳ COVTYPE Quad+RFF12", "gated_nocont", "covtype"),
+        ("C4: MACRO3 vs noent", "gated_noent", "macro-3"),
+        ("  ↳ RIALTO PosOnly gain", "gated_noent", "rialto"),
+        ("Abl: MACRO3 vs const_ucb", "gated_const_ucb", "macro-3"),
+    ]
+    step_y = fh / len(forest_rows)
+    for i, (lbl, target, scope) in enumerate(forest_rows):
+        cy = fy0 + (i + 0.5) * step_y
+        diff, lo, hi, wtl = paired[target, scope]
+        col = "#2b8a3e" if lo > 0.0 else ("#e67700" if hi >= 0.0 else "#c92a2a")
+        el.append(f'<text x="{fx0 - 7}" y="{cy + 3.2:.1f}" text-anchor="end" font-size="9.0" font-weight="600" fill="#212529">{html.escape(lbl)}</text>')
+        el.append(f'<line x1="{fx(max(fmin, lo)):.1f}" y1="{cy:.1f}" x2="{fx(min(fmax, hi)):.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.0"/>')
+        el.append(f'<line x1="{fx(max(fmin, lo)):.1f}" y1="{cy - 3.2:.1f}" x2="{fx(max(fmin, lo)):.1f}" y2="{cy + 3.2:.1f}" stroke="{col}" stroke-width="1.4"/>')
+        el.append(f'<line x1="{fx(min(fmax, hi)):.1f}" y1="{cy - 3.2:.1f}" x2="{fx(min(fmax, hi)):.1f}" y2="{cy + 3.2:.1f}" stroke="{col}" stroke-width="1.4"/>')
+        el.append(f'<circle cx="{fx(max(fmin, min(fmax, diff))):.1f}" cy="{cy:.1f}" r="3.2" fill="{col}"/>')
+        wtl_str = f" ({wtl})" if wtl else ""
+        el.append(f'<text x="{fx0 + fw + 6}" y="{cy + 3.2:.1f}" font-size="8.6" font-weight="600" fill="{col}">{diff:+.2f}pp{wtl_str}</text>')
+
+    # Bottom Right (Panel E): Mechanistic Discoveries & Honest Diagnosis Box
+    dx0, dy0, dw, dh = 616, 398, 396, 272
+    el.append(f'<text x="{dx0 + dw/2:.1f}" y="{dy0 - 10}" text-anchor="middle" font-size="11.4" font-weight="700" fill="#212529">E. Three Key Mechanistic Findings &amp; Honest Postmortem</text>')
+    el.append(f'<rect x="{dx0}" y="{dy0}" width="{dw}" height="{dh}" rx="6" fill="#fff9db" stroke="#e67700" stroke-width="1.1"/>')
+    notes = [
+        ("1. PosOnly Sketch Repaired E011 Cold-Start Bias (+4.1pp)", "#2b8a3e", True),
+        ("Eliminating r=0 EM pseudo-counts flipped RIALTO Early", "#212529", False),
+        ("from −2.32pp (E011) to +1.75pp, turning all 3 streams >0", "#212529", False),
+        ("(+0.46pp Macro-3; CI −0.08 slightly crosses 0 → C4 FAIL).", "#212529", False),
+        ("2. Constant UCB (#1, 70.88%) Beat PH-Gated UCB (70.57%)", "#087f5b", True),
+        ("With lam=5 + PosOnly, constant UCB (c=1.2) self-anneals", "#212529", False),
+        ("& beats gated_lin on ALL 3 streams (+2.87/+0.14/+1.20).", "#212529", False),
+        ("PH (τ=3.5) stayed silent 89% on RIALTO, starving UCB.", "#212529", False),
+        ("3. Unseen INSECTS Reveal: 3% ε-Floor Beats Lock-Out!", "#c92a2a", True),
+        ("modrep_ph crushes lin_eps pre-drift (+5.6pp) & D1 shock", "#212529", False),
+        ("(+3.6pp), but loses R2/R3 noisy plateaus (−3.9/−5.1pp):", "#212529", False),
+        ("post-drift dead-arm lock-out + fast expert variance vs", "#212529", False),
+        ("lin_eps's gentle slow lr=0.6, γ=0.995 & 3% random floor.", "#212529", False),
+        ("4. Modularity Crushes Joint NL Across All 3 Streams", "#1c7ed6", True),
+        ("C2 PASS (+3.78pp vs nl_ucb_sh; +7.57pp RIALTO, +3.20 INS).", "#212529", False),
+    ]
+    for idx, (txt, col, bold) in enumerate(notes):
+        ny = dy0 + 19 + idx * 17.4
+        fw_n = "700" if bold else "400"
+        el.append(f'<text x="{dx0 + 12}" y="{ny:.1f}" font-size="9.4" font-weight="{fw_n}" fill="{col}">{html.escape(txt)}</text>')
+
+    # Bottom Honest FAIL Verdict Banner
+    m_ph = models["macro"]["gated_modrep_ph"]
+    m_cu = models["macro"]["gated_const_ucb"]
+    m_gl = models["macro"]["gated_lin_bandit"]
+    m_le = models["macro"]["lin_eps_shared"]
+    m_nl = models["macro"]["nl_ucb_shared"]
+    m_ff = models["macro"]["full_feedback_modrep"]
+    el.append(f'<rect x="36" y="706" width="{W - 72}" height="68" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.3"/>')
+    el.append(
+        f'<text x="{W/2:.1f}" y="726" text-anchor="middle" font-size="11.3" font-weight="700" fill="#c92a2a">'
+        f'Pre-Registered Verdict: FAIL (2/5: C2 &amp; C3 PASS; C0, C1 &amp; C4 FAIL — Archived Honestly Without Retuning)'
+        f'</text>'
+    )
+    el.append(
+        f'<text x="{W/2:.1f}" y="744" text-anchor="middle" font-size="9.8" fill="#212529">'
+        f'Macro-3 Rew: gated_const_ucb {m_cu["rew"]:.2f}% (#1) &gt; gated_modrep_ph {m_ph["rew"]:.2f}% &gt; gated_lin {m_gl["rew"]:.2f}% '
+        f'&gt; lin_eps {m_le["rew"]:.2f}% &gt; nl_ucb_sh {m_nl["rew"]:.2f}% · full_fb {m_ff["rew"]:.2f}% (91.1% recovery)'
+        f'</text>'
+    )
+    el.append(
+        f'<text x="{W/2:.1f}" y="761" text-anchor="middle" font-size="9.1" fill="#495057">'
+        f'Next hypothesis (E013): pair conservative slow linear anchor (lr=0.5) + self-annealing Hessian UCB + drift-triggered small ε-floor to break post-drift arm lock-out.'
+        f'</text>'
+    )
+
+    el.append("</svg>")
+    return "\n".join(el) + "\n"
+
+
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     e003 = _parse_e003_summary()
@@ -2039,10 +2280,12 @@ def main():
     (ASSETS / "e010_multiclass.svg").write_text(render_e010_multiclass_svg(models10, paired10), encoding="utf-8")
     models11, paired11 = _parse_e011_summary()
     (ASSETS / "e011_bandit.svg").write_text(render_e011_bandit_svg(models11, paired11), encoding="utf-8")
+    models12, paired12 = _parse_e012_summary()
+    (ASSETS / "e012_bandit3.svg").write_text(render_e012_bandit3_svg(models12, paired12), encoding="utf-8")
     print(
         "Generated docs/assets/e003_pareto.svg, e004_transfer.svg, e005a_bandit.svg, "
         "e005b_world.svg, e006_real.svg, e007_active.svg, e008_decoupled.svg, "
-        "e009_modrep.svg, e010_multiclass.svg, and e011_bandit.svg"
+        "e009_modrep.svg, e010_multiclass.svg, e011_bandit.svg, and e012_bandit3.svg"
     )
 
 

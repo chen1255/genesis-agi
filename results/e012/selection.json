@@ -1,0 +1,67 @@
+{
+  "gated_lin_bandit": {
+    "c_ucb": 1.2,
+    "dev_covtype_rew": 0.671,
+    "dev_insects_rew": 0.600333,
+    "dev_macro_rew": 0.584644,
+    "dev_rialto_rew": 0.4826,
+    "gamma_lf": 0.92,
+    "lr_lin": 1.2
+  },
+  "gated_modrep_ph": {
+    "c_ucb": 1.2,
+    "dev_covtype_rew": 0.722167,
+    "dev_insects_rew": 0.604833,
+    "dev_macro_rew": 0.604067,
+    "dev_rialto_rew": 0.4852,
+    "lam_nl": 5.0,
+    "lr_nl": 1.0
+  },
+  "grid_sizes": {
+    "gated_lin": 12,
+    "gated_modrep": 12,
+    "lin_eps": 12,
+    "lin_ucb": 12,
+    "nl_ucb": 12
+  },
+  "lin_eps_shared": {
+    "dev_macro_rew": 0.543611,
+    "eps": 0.03,
+    "gamma": 0.995,
+    "lr": 0.6
+  },
+  "lin_ucb_shared": {
+    "c_ucb": 0.0,
+    "dev_macro_rew": 0.577933,
+    "gamma": 0.995,
+    "lr": 0.8
+  },
+  "nl_ucb_per_stream": {
+    "covtype": {
+      "c_ucb": 0.0,
+      "dev_rew": 0.695,
+      "lam_nl": 3.0,
+      "lr": 1.0
+    },
+    "insects": {
+      "c_ucb": 0.7,
+      "dev_rew": 0.552833,
+      "lam_nl": 5.0,
+      "lr": 1.0
+    },
+    "rialto": {
+      "c_ucb": 0.7,
+      "dev_rew": 0.4516,
+      "lam_nl": 5.0,
+      "lr": 1.0
+    }
+  },
+  "nl_ucb_shared": {
+    "c_ucb": 0.7,
+    "dev_macro_rew": 0.564644,
+    "lam_nl": 5.0,
+    "lr": 1.0
+  },
+  "protocol": "E012",
+  "state_cap_bytes": 8192
+}
