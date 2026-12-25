@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 868" width="1080" height="868" font-family="system-ui, -apple-system, sans-serif">
+<rect width="1080" height="868" fill="#ffffff"/>
+<text x="540.0" y="27" text-anchor="middle" font-size="15.2" font-weight="700" fill="#212529">E017 4-Domain 8 KB Fallible-Human Learning-to-Defer (η: 2%↔50%) &amp; EM Anti-Poisoning</text>
+<text x="540.0" y="46" text-anchor="middle" font-size="10.4" fill="#495057">81,600 Held-Out Steps · 18 B Self-Verified Monitor + Bayes Fallible L2D + Forward-Channel EM · #1 Causal 0.34494 · Verdict: PASS (3rd Straight 5/5)</text>
+<text x="243.0" y="66" text-anchor="middle" font-size="10.8" font-weight="700" fill="#212529">A. COVTYPE (24k, C=7)</text>
+<rect x="138" y="74" width="210" height="259.5" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="162.5" y1="74" x2="162.5" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="162.5" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.20</text>
+<line x1="218.5" y1="74" x2="218.5" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="218.5" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.28</text>
+<line x1="274.5" y1="74" x2="274.5" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="274.5" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.36</text>
+<line x1="330.5" y1="74" x2="330.5" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="330.5" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.44</text>
+<line x1="259.9" y1="74" x2="259.9" y2="333.5" stroke="#d9480f" stroke-width="1.0" stroke-dasharray="2,3" opacity="0.7"/>
+<line x1="144.9" y1="74" x2="144.9" y2="333.5" stroke="#212529" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.65"/>
+<text x="132" y="91.0" text-anchor="end" font-size="9.1" font-weight="500" fill="#212529">periodic_25</text>
+<line x1="138.0" y1="88.0" x2="338.1" y2="88.0" stroke="#868e96" stroke-width="1.8" opacity="0.55"/>
+<circle cx="338.1" cy="88.0" r="3.2" fill="#868e96" stroke="#ffffff" stroke-width="1.1"/>
+<text x="332.1" y="90.9" text-anchor="end" font-size="8.0" font-weight="600" fill="#212529">0.4509</text>
+<text x="132" y="113.5" text-anchor="end" font-size="9.1" font-weight="500" fill="#212529">nl_l2d (joint)</text>
+<line x1="138.0" y1="110.5" x2="214.7" y2="110.5" stroke="#c92a2a" stroke-width="1.8" opacity="0.55"/>
+<circle cx="214.7" cy="110.5" r="3.2" fill="#c92a2a" stroke="#ffffff" stroke-width="1.1"/>
+<text x="220.7" y="113.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.2746</text>
+<text x="132" y="136.0" text-anchor="end" font-size="9.1" font-weight="500" fill="#212529">E016 naive (η≡0)</text>
+<line x1="138.0" y1="133.0" x2="259.9" y2="133.0" stroke="#d9480f" stroke-width="1.8" opacity="0.55"/>
+<circle cx="259.9" cy="133.0" r="3.2" fill="#d9480f" stroke="#ffffff" stroke-width="1.1"/>
+<text x="265.9" y="135.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3391</text>
+<text x="132" y="158.5" text-anchor="end" font-size="9.1" font-weight="500" fill="#212529">lin_l2d_pi</text>
+<line x1="138.0" y1="155.5" x2="275.4" y2="155.5" stroke="#495057" stroke-width="1.8" opacity="0.55"/>
+<circle cx="275.4" cy="155.5" r="3.2" fill="#495057" stroke="#ffffff" stroke-width="1.1"/>
+<text x="281.4" y="158.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3613</text>
+<text x="132" y="181.0" text-anchor="end" font-size="9.1" font-weight="500" fill="#212529">denoise_only</text>
+<line x1="138.0" y1="178.0" x2="236.9" y2="178.0" stroke="#e8590c" stroke-width="1.8" opacity="0.55"/>
+<circle cx="236.9" cy="178.0" r="3.2" fill="#e8590c" stroke="#ffffff" stroke-width="1.1"/>
+<text x="242.9" y="180.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3063</text>
+<text x="132" y="203.5" text-anchor="end" font-size="9.1" font-weight="500" fill="#212529">gated_lin (dim)</text>
+<line x1="138.0" y1="200.5" x2="233.8" y2="200.5" stroke="#1c7ed6" stroke-width="1.8" opacity="0.55"/>
+<circle cx="233.8" cy="200.5" r="3.2" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.1"/>
+<text x="239.8" y="203.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3019</text>
+<text x="132" y="226.0" text-anchor="end" font-size="9.1" font-weight="500" fill="#212529">defer_only (no EM)</text>
+<line x1="138.0" y1="223.0" x2="217.6" y2="223.0" stroke="#e67700" stroke-width="1.8" opacity="0.55"/>
+<circle cx="217.6" cy="223.0" r="3.2" fill="#e67700" stroke="#ffffff" stroke-width="1.1"/>
+<text x="223.6" y="225.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.2788</text>
+<text x="132" y="248.5" text-anchor="end" font-size="9.1" font-weight="500" fill="#212529">fixed_chow (λ≡0)</text>
+<line x1="138.0" y1="245.5" x2="199.2" y2="245.5" stroke="#ae3ec9" stroke-width="1.8" opacity="0.55"/>
+<circle cx="199.2" cy="245.5" r="3.2" fill="#ae3ec9" stroke="#ffffff" stroke-width="1.1"/>
+<text x="205.2" y="248.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.2524</text>
+<text x="132" y="271.0" text-anchor="end" font-size="9.1" font-weight="500" fill="#212529">fixed_eta* (η≡.26)</text>
+<line x1="138.0" y1="268.0" x2="209.5" y2="268.0" stroke="#7950f2" stroke-width="1.8" opacity="0.55"/>
+<circle cx="209.5" cy="268.0" r="3.2" fill="#7950f2" stroke="#ffffff" stroke-width="1.1"/>
+<text x="215.5" y="270.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.2672</text>
+<text x="132" y="293.5" text-anchor="end" font-size="9.1" font-weight="700" fill="#2b8a3e">gated_l2d_pi (#1)</text>
+<line x1="138.0" y1="290.5" x2="198.6" y2="290.5" stroke="#2b8a3e" stroke-width="1.8" opacity="0.55"/>
+<circle cx="198.6" cy="290.5" r="4.5" fill="#2b8a3e" stroke="#212529" stroke-width="1.1"/>
+<text x="204.6" y="293.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.2516</text>
+<text x="132" y="316.0" text-anchor="end" font-size="9.1" font-weight="500" fill="#212529">oracle_clean*</text>
+<line x1="138.0" y1="313.0" x2="144.9" y2="313.0" stroke="#212529" stroke-width="1.8" opacity="0.55"/>
+<circle cx="144.9" cy="313.0" r="3.2" fill="#212529" stroke="#ffffff" stroke-width="1.1"/>
+<text x="150.9" y="315.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.1749</text>
+<text x="477.0" y="66" text-anchor="middle" font-size="10.8" font-weight="700" fill="#212529">B. RIALTO (20k, C=10)</text>
+<rect x="372" y="74" width="210" height="259.5" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="386.6" y1="74" x2="386.6" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="386.6" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.30</text>
+<line x1="444.9" y1="74" x2="444.9" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="444.9" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.38</text>
+<line x1="503.2" y1="74" x2="503.2" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="503.2" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.46</text>
+<line x1="561.6" y1="74" x2="561.6" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="561.6" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.54</text>
+<line x1="504.0" y1="74" x2="504.0" y2="333.5" stroke="#d9480f" stroke-width="1.0" stroke-dasharray="2,3" opacity="0.7"/>
+<line x1="379.6" y1="74" x2="379.6" y2="333.5" stroke="#212529" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.65"/>
+<line x1="372.0" y1="88.0" x2="572.4" y2="88.0" stroke="#868e96" stroke-width="1.8" opacity="0.55"/>
+<circle cx="572.4" cy="88.0" r="3.2" fill="#868e96" stroke="#ffffff" stroke-width="1.1"/>
+<text x="566.4" y="90.9" text-anchor="end" font-size="8.0" font-weight="600" fill="#212529">0.5548</text>
+<line x1="372.0" y1="110.5" x2="518.5" y2="110.5" stroke="#c92a2a" stroke-width="1.8" opacity="0.55"/>
+<circle cx="518.5" cy="110.5" r="3.2" fill="#c92a2a" stroke="#ffffff" stroke-width="1.1"/>
+<text x="524.5" y="113.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4809</text>
+<line x1="372.0" y1="133.0" x2="504.0" y2="133.0" stroke="#d9480f" stroke-width="1.8" opacity="0.55"/>
+<circle cx="504.0" cy="133.0" r="3.2" fill="#d9480f" stroke="#ffffff" stroke-width="1.1"/>
+<text x="510.0" y="135.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4610</text>
+<line x1="372.0" y1="155.5" x2="500.8" y2="155.5" stroke="#495057" stroke-width="1.8" opacity="0.55"/>
+<circle cx="500.8" cy="155.5" r="3.2" fill="#495057" stroke="#ffffff" stroke-width="1.1"/>
+<text x="506.8" y="158.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4567</text>
+<line x1="372.0" y1="178.0" x2="483.7" y2="178.0" stroke="#e8590c" stroke-width="1.8" opacity="0.55"/>
+<circle cx="483.7" cy="178.0" r="3.2" fill="#e8590c" stroke="#ffffff" stroke-width="1.1"/>
+<text x="489.7" y="180.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4332</text>
+<line x1="372.0" y1="200.5" x2="477.3" y2="200.5" stroke="#1c7ed6" stroke-width="1.8" opacity="0.55"/>
+<circle cx="477.3" cy="200.5" r="3.2" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.1"/>
+<text x="483.3" y="203.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4244</text>
+<line x1="372.0" y1="223.0" x2="470.4" y2="223.0" stroke="#e67700" stroke-width="1.8" opacity="0.55"/>
+<circle cx="470.4" cy="223.0" r="3.2" fill="#e67700" stroke="#ffffff" stroke-width="1.1"/>
+<text x="476.4" y="225.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4150</text>
+<line x1="372.0" y1="245.5" x2="473.0" y2="245.5" stroke="#ae3ec9" stroke-width="1.8" opacity="0.55"/>
+<circle cx="473.0" cy="245.5" r="3.2" fill="#ae3ec9" stroke="#ffffff" stroke-width="1.1"/>
+<text x="479.0" y="248.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4185</text>
+<line x1="372.0" y1="268.0" x2="451.4" y2="268.0" stroke="#7950f2" stroke-width="1.8" opacity="0.55"/>
+<circle cx="451.4" cy="268.0" r="3.2" fill="#7950f2" stroke="#ffffff" stroke-width="1.1"/>
+<text x="457.4" y="270.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3889</text>
+<line x1="372.0" y1="290.5" x2="456.4" y2="290.5" stroke="#2b8a3e" stroke-width="1.8" opacity="0.55"/>
+<circle cx="456.4" cy="290.5" r="4.5" fill="#2b8a3e" stroke="#212529" stroke-width="1.1"/>
+<text x="462.4" y="293.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3958</text>
+<line x1="372.0" y1="313.0" x2="379.6" y2="313.0" stroke="#212529" stroke-width="1.8" opacity="0.55"/>
+<circle cx="379.6" cy="313.0" r="3.2" fill="#212529" stroke="#ffffff" stroke-width="1.1"/>
+<text x="385.6" y="315.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.2904</text>
+<text x="711.0" y="66" text-anchor="middle" font-size="10.8" font-weight="700" fill="#212529">C. INSECTS (28k, C=6)</text>
+<rect x="606" y="74" width="210" height="259.5" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="622.2" y1="74" x2="622.2" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="622.2" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.35</text>
+<line x1="682.5" y1="74" x2="682.5" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="682.5" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.48</text>
+<line x1="742.8" y1="74" x2="742.8" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="742.8" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.61</text>
+<line x1="803.0" y1="74" x2="803.0" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="803.0" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.74</text>
+<line x1="690.9" y1="74" x2="690.9" y2="333.5" stroke="#d9480f" stroke-width="1.0" stroke-dasharray="2,3" opacity="0.7"/>
+<line x1="611.8" y1="74" x2="611.8" y2="333.5" stroke="#212529" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.65"/>
+<line x1="606.0" y1="88.0" x2="808.0" y2="88.0" stroke="#868e96" stroke-width="1.8" opacity="0.55"/>
+<circle cx="808.0" cy="88.0" r="3.2" fill="#868e96" stroke="#ffffff" stroke-width="1.1"/>
+<text x="802.0" y="90.9" text-anchor="end" font-size="8.0" font-weight="600" fill="#212529">0.7507</text>
+<line x1="606.0" y1="110.5" x2="777.7" y2="110.5" stroke="#c92a2a" stroke-width="1.8" opacity="0.55"/>
+<circle cx="777.7" cy="110.5" r="3.2" fill="#c92a2a" stroke="#ffffff" stroke-width="1.1"/>
+<text x="771.7" y="113.4" text-anchor="end" font-size="8.0" font-weight="600" fill="#212529">0.6854</text>
+<line x1="606.0" y1="133.0" x2="690.9" y2="133.0" stroke="#d9480f" stroke-width="1.8" opacity="0.55"/>
+<circle cx="690.9" cy="133.0" r="3.2" fill="#d9480f" stroke="#ffffff" stroke-width="1.1"/>
+<text x="696.9" y="135.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4982</text>
+<line x1="606.0" y1="155.5" x2="682.2" y2="155.5" stroke="#495057" stroke-width="1.8" opacity="0.55"/>
+<circle cx="682.2" cy="155.5" r="3.2" fill="#495057" stroke="#ffffff" stroke-width="1.1"/>
+<text x="688.2" y="158.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4793</text>
+<line x1="606.0" y1="178.0" x2="690.5" y2="178.0" stroke="#e8590c" stroke-width="1.8" opacity="0.55"/>
+<circle cx="690.5" cy="178.0" r="3.2" fill="#e8590c" stroke="#ffffff" stroke-width="1.1"/>
+<text x="696.5" y="180.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4972</text>
+<line x1="606.0" y1="200.5" x2="672.9" y2="200.5" stroke="#1c7ed6" stroke-width="1.8" opacity="0.55"/>
+<circle cx="672.9" cy="200.5" r="3.2" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.1"/>
+<text x="678.9" y="203.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4593</text>
+<line x1="606.0" y1="223.0" x2="685.9" y2="223.0" stroke="#e67700" stroke-width="1.8" opacity="0.55"/>
+<circle cx="685.9" cy="223.0" r="3.2" fill="#e67700" stroke="#ffffff" stroke-width="1.1"/>
+<text x="691.9" y="225.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4874</text>
+<line x1="606.0" y1="245.5" x2="693.6" y2="245.5" stroke="#ae3ec9" stroke-width="1.8" opacity="0.55"/>
+<circle cx="693.6" cy="245.5" r="3.2" fill="#ae3ec9" stroke="#ffffff" stroke-width="1.1"/>
+<text x="699.6" y="248.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.5041</text>
+<line x1="606.0" y1="268.0" x2="672.9" y2="268.0" stroke="#7950f2" stroke-width="1.8" opacity="0.55"/>
+<circle cx="672.9" cy="268.0" r="3.2" fill="#7950f2" stroke="#ffffff" stroke-width="1.1"/>
+<text x="678.9" y="270.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4594</text>
+<line x1="606.0" y1="290.5" x2="674.0" y2="290.5" stroke="#2b8a3e" stroke-width="1.8" opacity="0.55"/>
+<circle cx="674.0" cy="290.5" r="4.5" fill="#2b8a3e" stroke="#212529" stroke-width="1.1"/>
+<text x="680.0" y="293.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.4617</text>
+<line x1="606.0" y1="313.0" x2="611.8" y2="313.0" stroke="#212529" stroke-width="1.8" opacity="0.55"/>
+<circle cx="611.8" cy="313.0" r="3.2" fill="#212529" stroke="#ffffff" stroke-width="1.1"/>
+<text x="617.8" y="315.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3275</text>
+<text x="947.0" y="66" text-anchor="middle" font-size="10.8" font-weight="700" fill="#212529">D. GASDRIFT (9.6k, C=6)</text>
+<rect x="840" y="74" width="214" height="259.5" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="856.8" y1="74" x2="856.8" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="856.8" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.18</text>
+<line x1="914.5" y1="74" x2="914.5" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="914.5" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.30</text>
+<line x1="972.2" y1="74" x2="972.2" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="972.2" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.42</text>
+<line x1="1030.0" y1="74" x2="1030.0" y2="333.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="1030.0" y="346.5" text-anchor="middle" font-size="8.5" fill="#495057">0.54</text>
+<line x1="935.4" y1="74" x2="935.4" y2="333.5" stroke="#d9480f" stroke-width="1.0" stroke-dasharray="2,3" opacity="0.7"/>
+<line x1="845.5" y1="74" x2="845.5" y2="333.5" stroke="#212529" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.65"/>
+<line x1="840.0" y1="88.0" x2="1046.5" y2="88.0" stroke="#868e96" stroke-width="1.8" opacity="0.55"/>
+<circle cx="1046.5" cy="88.0" r="3.2" fill="#868e96" stroke="#ffffff" stroke-width="1.1"/>
+<text x="1040.5" y="90.9" text-anchor="end" font-size="8.0" font-weight="600" fill="#212529">0.5745</text>
+<line x1="840.0" y1="110.5" x2="955.5" y2="110.5" stroke="#c92a2a" stroke-width="1.8" opacity="0.55"/>
+<circle cx="955.5" cy="110.5" r="3.2" fill="#c92a2a" stroke="#ffffff" stroke-width="1.1"/>
+<text x="961.5" y="113.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3852</text>
+<line x1="840.0" y1="133.0" x2="935.4" y2="133.0" stroke="#d9480f" stroke-width="1.8" opacity="0.55"/>
+<circle cx="935.4" cy="133.0" r="3.2" fill="#d9480f" stroke="#ffffff" stroke-width="1.1"/>
+<text x="941.4" y="135.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3435</text>
+<line x1="840.0" y1="155.5" x2="935.8" y2="155.5" stroke="#495057" stroke-width="1.8" opacity="0.55"/>
+<circle cx="935.8" cy="155.5" r="3.2" fill="#495057" stroke="#ffffff" stroke-width="1.1"/>
+<text x="941.8" y="158.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3442</text>
+<line x1="840.0" y1="178.0" x2="932.0" y2="178.0" stroke="#e8590c" stroke-width="1.8" opacity="0.55"/>
+<circle cx="932.0" cy="178.0" r="3.2" fill="#e8590c" stroke="#ffffff" stroke-width="1.1"/>
+<text x="938.0" y="180.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3364</text>
+<line x1="840.0" y1="200.5" x2="916.1" y2="200.5" stroke="#1c7ed6" stroke-width="1.8" opacity="0.55"/>
+<circle cx="916.1" cy="200.5" r="3.2" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.1"/>
+<text x="922.1" y="203.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3032</text>
+<line x1="840.0" y1="223.0" x2="915.9" y2="223.0" stroke="#e67700" stroke-width="1.8" opacity="0.55"/>
+<circle cx="915.9" cy="223.0" r="3.2" fill="#e67700" stroke="#ffffff" stroke-width="1.1"/>
+<text x="921.9" y="225.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3028</text>
+<line x1="840.0" y1="245.5" x2="917.1" y2="245.5" stroke="#ae3ec9" stroke-width="1.8" opacity="0.55"/>
+<circle cx="917.1" cy="245.5" r="3.2" fill="#ae3ec9" stroke="#ffffff" stroke-width="1.1"/>
+<text x="923.1" y="248.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3053</text>
+<line x1="840.0" y1="268.0" x2="917.4" y2="268.0" stroke="#7950f2" stroke-width="1.8" opacity="0.55"/>
+<circle cx="917.4" cy="268.0" r="3.2" fill="#7950f2" stroke="#ffffff" stroke-width="1.1"/>
+<text x="923.4" y="270.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.3060</text>
+<line x1="840.0" y1="290.5" x2="900.4" y2="290.5" stroke="#2b8a3e" stroke-width="1.8" opacity="0.55"/>
+<circle cx="900.4" cy="290.5" r="4.5" fill="#2b8a3e" stroke="#212529" stroke-width="1.1"/>
+<text x="906.4" y="293.4" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.2707</text>
+<line x1="840.0" y1="313.0" x2="845.5" y2="313.0" stroke="#212529" stroke-width="1.8" opacity="0.55"/>
+<circle cx="845.5" cy="313.0" r="3.2" fill="#212529" stroke="#ffffff" stroke-width="1.1"/>
+<text x="851.5" y="315.9" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">0.1565</text>
+<text x="540.0" y="361.5" text-anchor="middle" font-size="8.9" fill="#6c757d">Zoomed Fallible-Human Total Cost (Lower/Left = Better) · Dashed orange = E016 naive (η≡0) · Dashed black = *oracle_clean (η≡0% infallible human) · Off-scale never_abstain: 0.321 / 0.525 / 0.746 / 0.413</text>
+<text x="316" y="395" text-anchor="middle" font-size="11.3" font-weight="700" fill="#212529">E. Block-Paired 95% CI ΔCost (gated_l2d_pi − ref, &lt;0 Wins)</text>
+<rect x="224" y="404" width="236.6" height="334" fill="#ebfbee" opacity="0.65"/>
+<rect x="460.6" y="404" width="19.4" height="334" fill="#fff5f5" opacity="0.55"/>
+<line x1="248.7" y1="404" x2="248.7" y2="738" stroke="#e9ecef" stroke-width="1"/>
+<text x="248.7" y="752" text-anchor="middle" font-size="8.8" fill="#495057">-0.24</text>
+<line x1="319.3" y1="404" x2="319.3" y2="738" stroke="#e9ecef" stroke-width="1"/>
+<text x="319.3" y="752" text-anchor="middle" font-size="8.8" fill="#495057">-0.16</text>
+<line x1="390.0" y1="404" x2="390.0" y2="738" stroke="#e9ecef" stroke-width="1"/>
+<text x="390.0" y="752" text-anchor="middle" font-size="8.8" fill="#495057">-0.08</text>
+<line x1="460.6" y1="404" x2="460.6" y2="738" stroke="#212529" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="460.6" y="752" text-anchor="middle" font-size="8.8" fill="#495057">+0.00</text>
+<rect x="224" y="404" width="256" height="334" fill="none" stroke="#adb5bd" stroke-width="1"/>
+<text x="217" y="418.2" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C0: MACRO4 vs periodic_25</text>
+<line x1="232.4" y1="415.1" x2="269.0" y2="415.1" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="232.4" y1="412.1" x2="232.4" y2="418.1" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="269.0" y1="412.1" x2="269.0" y2="418.1" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="250.7" cy="415.1" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="418.2" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.2378</text>
+<text x="217" y="440.5" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C0: MACRO4 vs lin_l2d_pi</text>
+<line x1="390.2" y1="437.4" x2="415.4" y2="437.4" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="390.2" y1="434.4" x2="390.2" y2="440.4" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="415.4" y1="434.4" x2="415.4" y2="440.4" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="402.8" cy="437.4" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="440.5" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0654</text>
+<text x="217" y="462.8" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C1: MACRO4 vs gated_lin</text>
+<line x1="425.3" y1="459.7" x2="447.7" y2="459.7" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="425.3" y1="456.7" x2="425.3" y2="462.7" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="447.7" y1="456.7" x2="447.7" y2="462.7" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="436.5" cy="459.7" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="462.8" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0273</text>
+<text x="217" y="485.0" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C1: MACRO4 vs nl_l2d_sh</text>
+<line x1="350.1" y1="481.9" x2="374.1" y2="481.9" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="350.1" y1="478.9" x2="350.1" y2="484.9" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="374.1" y1="478.9" x2="374.1" y2="484.9" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="362.1" cy="481.9" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="485.0" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.1115</text>
+<text x="217" y="507.3" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C2a: MACRO4 vs E016 naive</text>
+<line x1="388.6" y1="504.2" x2="416.9" y2="504.2" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="388.6" y1="501.2" x2="388.6" y2="507.2" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="416.9" y1="501.2" x2="416.9" y2="507.2" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="402.7" cy="504.2" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="507.3" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0655</text>
+<text x="217" y="529.6" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">  ↳ COVTYPE vs E016 naive</text>
+<line x1="353.3" y1="526.5" x2="413.5" y2="526.5" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="353.3" y1="523.5" x2="353.3" y2="529.5" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="413.5" y1="523.5" x2="413.5" y2="529.5" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="383.4" cy="526.5" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="529.6" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0875 (41/1/18)</text>
+<text x="217" y="551.8" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">  ↳ GASDRIFT vs E016 naive</text>
+<line x1="365.7" y1="548.7" x2="426.9" y2="548.7" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="365.7" y1="545.7" x2="365.7" y2="551.7" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="426.9" y1="545.7" x2="426.9" y2="551.7" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="396.3" cy="548.7" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="551.8" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0728 (19/0/5)</text>
+<text x="217" y="574.1" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C2b: MACRO4 vs defer_only</text>
+<line x1="428.6" y1="571.0" x2="446.5" y2="571.0" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="428.6" y1="568.0" x2="428.6" y2="574.0" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="446.5" y1="568.0" x2="446.5" y2="574.0" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="437.6" cy="571.0" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="574.1" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0261</text>
+<text x="217" y="596.4" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C2c: MACRO4 vs denoise_only</text>
+<line x1="404.9" y1="593.3" x2="431.0" y2="593.3" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="404.9" y1="590.3" x2="404.9" y2="596.3" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="431.0" y1="590.3" x2="431.0" y2="596.3" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="417.9" cy="593.3" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="596.4" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0483</text>
+<text x="217" y="618.6" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C3a: MACRO4 vs fixed_chow</text>
+<line x1="429.5" y1="615.5" x2="447.3" y2="615.5" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="429.5" y1="612.5" x2="429.5" y2="618.5" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="447.3" y1="612.5" x2="447.3" y2="618.5" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="438.4" cy="615.5" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="618.6" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0251</text>
+<text x="217" y="640.9" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C3b: MACRO4 vs fixed_eta*</text>
+<line x1="443.1" y1="637.8" x2="459.6" y2="637.8" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="443.1" y1="634.8" x2="443.1" y2="640.8" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="459.6" y1="634.8" x2="459.6" y2="640.8" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="451.4" cy="637.8" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="640.9" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0104</text>
+<text x="217" y="663.2" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">  ↳ GASDRIFT vs fixed_eta*</text>
+<line x1="411.8" y1="660.1" x2="446.9" y2="660.1" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="411.8" y1="657.1" x2="411.8" y2="663.1" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="446.9" y1="657.1" x2="446.9" y2="663.1" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="429.4" cy="660.1" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="663.2" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0353 (20/0/4)</text>
+<text x="217" y="685.4" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C4a: MACRO4 vs nocont</text>
+<line x1="433.5" y1="682.3" x2="454.2" y2="682.3" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="433.5" y1="679.3" x2="433.5" y2="685.3" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="454.2" y1="679.3" x2="454.2" y2="685.3" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="443.8" cy="682.3" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="685.4" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0190</text>
+<text x="217" y="707.7" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">C4b: MACRO4 vs noent</text>
+<line x1="444.2" y1="704.6" x2="457.8" y2="704.6" stroke="#2b8a3e" stroke-width="2.0"/>
+<line x1="444.2" y1="701.6" x2="444.2" y2="707.6" stroke="#2b8a3e" stroke-width="1.4"/>
+<line x1="457.8" y1="701.6" x2="457.8" y2="707.6" stroke="#2b8a3e" stroke-width="1.4"/>
+<circle cx="451.0" cy="704.6" r="3.1" fill="#2b8a3e"/>
+<text x="486" y="707.7" font-size="8.3" font-weight="600" fill="#2b8a3e">-0.0109</text>
+<text x="217" y="730.0" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">Abl: MACRO4 vs uncal (T=1)</text>
+<line x1="448.9" y1="726.9" x2="462.9" y2="726.9" stroke="#e67700" stroke-width="2.0"/>
+<line x1="448.9" y1="723.9" x2="448.9" y2="729.9" stroke="#e67700" stroke-width="1.4"/>
+<line x1="462.9" y1="723.9" x2="462.9" y2="729.9" stroke="#e67700" stroke-width="1.4"/>
+<circle cx="455.9" cy="726.9" r="3.1" fill="#e67700"/>
+<text x="486" y="730.0" font-size="8.3" font-weight="600" fill="#e67700">-0.0053</text>
+<text x="840.0" y="395" text-anchor="middle" font-size="11.3" font-weight="700" fill="#212529">F. Expert (2%) ↔ Fatigued (50%) Shift Tracking &amp; Dual Proof</text>
+<rect x="626" y="404" width="428" height="334" rx="6" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.1"/>
+<text x="638" y="422.0" font-size="9.0" font-weight="700" fill="#2b8a3e">1. Crushes E016 Naive-Human Champion on ALL 4 Domains (C2)</text>
+<text x="638" y="439.8" font-size="9.0" font-weight="400" fill="#212529">E016 (η≡0) collapses on Fatigued shift (0.246 → 0.586 cost);</text>
+<text x="638" y="457.6" font-size="9.0" font-weight="400" fill="#212529">gated_l2d_pi slashes M4 −0.0655 (8.0× SE, −15.96%): cov −.088,</text>
+<text x="638" y="475.4" font-size="9.0" font-weight="400" fill="#212529">ria −.065, ins −.037, gas −.073 (Fatigued 0.586 → 0.441!).</text>
+<text x="638" y="493.2" font-size="9.0" font-weight="700" fill="#087f5b">2. Both Bayes L2D &amp; Forward-Channel EM Independently Sig!</text>
+<text x="638" y="511.0" font-size="9.0" font-weight="400" fill="#212529">• EM anti-poisoning (vs defer_only): M4 −0.0261 (5.1× SE, 4/4 &lt;0)</text>
+<text x="638" y="528.8" font-size="9.0" font-weight="400" fill="#212529">• Bayes fallible defer (vs denoise_only): M4 −0.0483 (6.4× SE, 4/4!)</text>
+<text x="638" y="546.6" font-size="9.0" font-weight="700" fill="#1c7ed6">3. Zero-Clean-Label Shift Tracking Beats Static Oracle-Mean!</text>
+<text x="638" y="564.4" font-size="9.0" font-weight="400" fill="#212529">18-B SelfVerifiedHumanMonitor separates η̂ 0.12 ↔ 0.46 (Δ=+0.334)</text>
+<text x="638" y="582.2" font-size="9.0" font-weight="400" fill="#212529">&amp; halves deferral 20.1% → 10.9% using ONLY 1-bit reality self-check:</text>
+<text x="638" y="600.0" font-size="9.0" font-weight="400" fill="#212529">• vs fixed_chow (λ≡0): −0.0251 (stv 9.37% → 0.28%, 33× drop)</text>
+<text x="638" y="617.8" font-size="9.0" font-weight="400" fill="#212529">• vs fixed_eta* (oracle mean η≡0.26): −0.0104 [−.0198, −.0011]!</text>
+<text x="638" y="635.6" font-size="9.0" font-weight="400" fill="#212529">  (gasdrift −0.0354, 20/0/4 blocks; Fatigued 0.474 → 0.441!)</text>
+<text x="638" y="653.4" font-size="9.0" font-weight="700" fill="#2b8a3e">4. Full Sweep + Honest Calibration Audit (Peak 7,810 B)</text>
+<text x="638" y="671.2" font-size="9.0" font-weight="400" fill="#212529">C0 beats periodic_25 −40.8% (200/0/4!); C1 beats gated_lin −.0273</text>
+<text x="638" y="689.0" font-size="9.0" font-weight="400" fill="#212529">&amp; nl_sh −.1116; C4 nocont −.0190 &amp; noent −.0109 (ria −.0450).</text>
+<text x="638" y="706.8" font-size="9.0" font-weight="400" fill="#e67700">Honest note: 8-B EM TempScaler vs uncal is −0.0053 (3/4 &lt;0, CI</text>
+<text x="638" y="724.6" font-size="9.0" font-weight="400" fill="#e67700">crosses 0: [−0.0132, +0.0026]) — reported transparently.</text>
+<rect x="36" y="776" width="1008" height="72" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.4"/>
+<text x="540.0" y="796" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2b8a3e">Pre-Registered Verdict: PASS (Three-Peat 5/5: E015 → E016 → E017 · #1 Causal Across 81,600 Held-Out Steps)</text>
+<text x="540.0" y="814" text-anchor="middle" font-size="9.5" fill="#212529">Macro-4 Cost: gated_l2d_pi 0.34494 (#1, Exp 0.254 / Fat 0.441) &lt; fixed_eta* 0.35538 &lt; defer_only 0.37100 &lt; denoise_only 0.39327 &lt; E016 naive 0.41045 · oracle* 0.23732</text>
+<text x="540.0" y="832" text-anchor="middle" font-size="9.0" fill="#495057">Audit: 3,468 rows CSV→summary verified · 81,600/81,600 steps bit-exact gated_off · peak 7,810 B ≤ 8 KB · 974 µs/step.</text>
+</svg>

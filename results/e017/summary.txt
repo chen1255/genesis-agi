@@ -1,0 +1,199 @@
+E017 Real-World 4-Domain 8 KB Fallible-Human Learning-to-Defer (eta: 2%<->50%) & EM Anti-Poisoning Summary
+==============================================================================================================
+State Cap: 8192 B | Human Noise: eta in {2%,50%} /1600st (unobserved) | B=25%, D=10 | c_crit=5.0, c_rout=1.0, c_rev=0.15
+DEV lin_l2d_pi           : lr=0.6 gamma=0.995 eta_i=0.01 (macro4=0.48430)
+DEV gated_lin_l2d_pi     : lr=0.8 g_f=0.96 eta_i=0.014 (macro4=0.44024)
+DEV nl_l2d_shared        : lr=1.0 lam0=2.5 eta_i=0.02 (macro4=0.51482)
+DEV gated_l2d_pi         : lr_nl=1.3 lam0=1.5 eta_i=0.014 (macro4=0.40309)
+
+--- HELD-OUT TEST: COVTYPE (60x400=24000 steps, C=7, d=12, crit={0,6}, eta 2%<->50%) ---
+model                      cost  abE%  abF%  etaE  etaF  stv% cMiss%  peakB       w_L/w_C/w_E
+never_abstain_argmax    0.32088   0.0   0.0  0.10  0.10   0.0  23.89   3242  0.26/ 0.56/ 0.18
+periodic_25_argmax      0.45088  25.0  25.0  0.03  0.35   0.0  29.61   3242  0.43/ 0.41/ 0.16
+lin_l2d_pi              0.36133  16.7   8.6  0.16  0.47   0.9  18.97    565  1.00/ 0.00/ 0.00
+gated_lin_l2d_pi        0.30189  18.3  10.9  0.19  0.46   0.5  14.68    846  1.00/ 0.00/ 0.00
+nl_l2d_shared           0.27455  16.7   9.5  0.16  0.45   0.1  15.95   1634  1.00/ 0.00/ 0.00
+nl_l2d_per_stream       0.27455  16.7   9.5  0.16  0.45   0.1  15.95   1634  1.00/ 0.00/ 0.00
+gated_off               0.41134  16.9  10.7  0.35  0.52   0.4  22.30    565  1.00/ 0.00/ 0.00
+e016_naive_human        0.33908  21.3  22.2  0.00  0.00   3.0  16.25   3250  0.39/ 0.46/ 0.15
+gated_defer_only        0.27878  19.6  12.4  0.09  0.46   0.8  11.36   3250  0.33/ 0.52/ 0.15
+gated_denoise_only      0.30629  20.0  20.6  0.05  0.33   1.6  17.10   3250  0.29/ 0.55/ 0.16
+gated_fixed_eta         0.26720  14.8  15.8  0.26  0.26   0.1  14.78   3250  0.27/ 0.57/ 0.16
+gated_fixed_chow        0.25237  12.5   5.3  0.31  0.55   6.6  13.09   3250  0.27/ 0.55/ 0.18
+gated_uncal_l2d         0.24236  19.0   7.9  0.11  0.47   0.6  12.27   3242  0.26/ 0.56/ 0.18
+gated_nocont            0.28561  18.5   9.2  0.13  0.50   0.5  14.60   1688  0.56/ 0.00/ 0.44
+gated_noent             0.24870  18.5   8.6  0.09  0.47   0.4  13.27   2408  0.33/ 0.67/ 0.00
+gated_l2d_pi            0.25161  18.1   9.2  0.10  0.44   0.6  13.19   3250  0.26/ 0.55/ 0.18
+oracle_clean_human      0.17490  20.1  19.7  0.00  0.00   1.4   7.81   3250  0.25/ 0.57/ 0.18
+
+--- HELD-OUT TEST: RIALTO (50x400=20000 steps, C=10, d=27, crit={0,9}, eta 2%<->50%) ---
+model                      cost  abE%  abF%  etaE  etaF  stv% cMiss%  peakB       w_L/w_C/w_E
+never_abstain_argmax    0.52495   0.0   0.0  0.10  0.10   0.0  12.15   7802  0.32/ 0.18/ 0.50
+periodic_25_argmax      0.55485  25.0  25.0  0.08  0.27   0.0  18.57   7802  0.42/ 0.18/ 0.40
+lin_l2d_pi              0.45669  17.9  12.2  0.30  0.51   0.5   8.38   1312  1.00/ 0.00/ 0.00
+gated_lin_l2d_pi        0.42445  17.9  13.3  0.22  0.51   0.2   6.93   2160  1.00/ 0.00/ 0.00
+nl_l2d_shared           0.48087  20.8  19.2  0.20  0.40   0.0   9.20   3260  1.00/ 0.00/ 0.00
+nl_l2d_per_stream       0.48087  20.8  19.2  0.20  0.40   0.0   9.20   3260  1.00/ 0.00/ 0.00
+gated_off               0.47986  21.1  18.3  0.20  0.41   0.1  11.38   1312  1.00/ 0.00/ 0.00
+e016_naive_human        0.46098  21.6  24.9  0.00  0.00   0.2   9.07   7810  0.36/ 0.19/ 0.46
+gated_defer_only        0.41500  20.7  18.7  0.07  0.37   0.2   6.62   7810  0.29/ 0.20/ 0.50
+gated_denoise_only      0.43320  21.0  23.5  0.11  0.43   0.1   9.22   7810  0.23/ 0.23/ 0.54
+gated_fixed_eta         0.38889  16.6  18.9  0.26  0.26   0.0   6.90   7810  0.24/ 0.21/ 0.55
+gated_fixed_chow        0.41850  16.5  12.8  0.31  0.50  13.2   6.75   7810  0.25/ 0.22/ 0.53
+gated_uncal_l2d         0.40603  24.2  16.3  0.08  0.48   0.2   6.95   7802  0.23/ 0.20/ 0.57
+gated_nocont            0.40612  17.1  14.4  0.20  0.46   0.2   6.95   3782  0.35/ 0.00/ 0.65
+gated_noent             0.44082  20.4  14.0  0.19  0.45   0.2   9.60   6188  0.63/ 0.37/ 0.00
+gated_l2d_pi            0.39581  18.8  13.9  0.21  0.46   0.1   6.33   7810  0.26/ 0.21/ 0.53
+oracle_clean_human      0.29042  19.7  19.8  0.00  0.00   0.1   3.38   7810  0.19/ 0.19/ 0.61
+
+--- HELD-OUT TEST: INSECTS (70x400=28000 steps, C=6, d=33, crit={0,5}, eta 2%<->50%) ---
+model                      cost  abE%  abF%  etaE  etaF  stv% cMiss%  peakB       w_L/w_C/w_E
+never_abstain_argmax    0.74561   0.0   0.0  0.10  0.10   0.0  35.83   5626  0.76/ 0.24/ 0.00
+periodic_25_argmax      0.75068  25.0  25.0  0.05  0.40   0.0  33.42   5626  0.84/ 0.16/ 0.00
+lin_l2d_pi              0.47928  22.6  12.1  0.11  0.48   0.6  12.56   1052  1.00/ 0.00/ 0.00
+gated_lin_l2d_pi        0.45935  22.7  12.2  0.07  0.46   0.2  12.33   1672  1.00/ 0.00/ 0.00
+nl_l2d_shared           0.68536  21.2  13.6  0.16  0.47   0.3  21.84   2356  1.00/ 0.00/ 0.00
+nl_l2d_per_stream       0.68718  19.8  13.7  0.18  0.45   0.5  21.96   2356  1.00/ 0.00/ 0.00
+gated_off               0.87794  18.6  11.2  0.31  0.55   0.5  30.69   1052  1.00/ 0.00/ 0.00
+e016_naive_human        0.49824  22.4  24.2  0.00  0.00   0.4  13.91   5634  0.82/ 0.18/ 0.00
+gated_defer_only        0.48745  21.6  16.5  0.08  0.38   0.7  11.92   5634  0.81/ 0.19/ 0.00
+gated_denoise_only      0.49719  22.0  24.5  0.06  0.32   0.2  15.39   5634  0.78/ 0.22/ 0.00
+gated_fixed_eta         0.45942  21.0  23.5  0.26  0.26   0.0  12.65   5634  0.77/ 0.23/ 0.00
+gated_fixed_chow        0.50407  13.7   6.4  0.32  0.52  12.9  13.34   5634  0.78/ 0.22/ 0.00
+gated_uncal_l2d         0.46795  21.1  10.5  0.10  0.46   0.2  13.95   5626  0.78/ 0.22/ 0.00
+gated_nocont            0.45603  21.9  12.1  0.11  0.46   0.3  11.73   2782  1.00/ 0.00/ 0.00
+gated_noent             0.45643  21.3  11.6  0.09  0.47   0.3  11.80   4524  0.77/ 0.23/ 0.00
+gated_l2d_pi            0.46167  20.3  12.8  0.11  0.44   0.3  12.25   5634  0.78/ 0.22/ 0.00
+oracle_clean_human      0.32748  22.0  23.5  0.00  0.00   0.3   7.62   5634  0.79/ 0.21/ 0.00
+
+--- HELD-OUT TEST: GASDRIFT (24x400=9600 steps, C=6, d=32, crit={0,5}, eta 2%<->50%) ---
+model                      cost  abE%  abF%  etaE  etaF  stv% cMiss%  peakB       w_L/w_C/w_E
+never_abstain_argmax    0.41292   0.0   0.0  0.10  0.10   0.0  16.86   5492  0.55/ 0.45/ 0.00
+periodic_25_argmax      0.57448  25.0  25.0  0.04  0.39   0.0  22.22   5492  0.69/ 0.31/ 0.00
+lin_l2d_pi              0.34422  22.4   9.2  0.08  0.51   0.2  10.30   1026  1.00/ 0.00/ 0.00
+gated_lin_l2d_pi        0.30320  22.3   7.8  0.11  0.51   0.2   8.01   1628  1.00/ 0.00/ 0.00
+nl_l2d_shared           0.38518  23.3  10.6  0.11  0.47   0.0  12.07   2312  1.00/ 0.00/ 0.00
+nl_l2d_per_stream       0.38518  23.3  10.6  0.11  0.47   0.0  12.07   2312  1.00/ 0.00/ 0.00
+gated_off               0.86367  24.2  11.5  0.13  0.49   0.4  28.60   1026  1.00/ 0.00/ 0.00
+e016_naive_human        0.34348  24.7  24.8  0.00  0.00   0.5  10.33   5500  0.67/ 0.33/ 0.00
+gated_defer_only        0.30279  24.5  13.7  0.05  0.44   0.2   7.10   5500  0.65/ 0.35/ 0.00
+gated_denoise_only      0.33638  24.3  24.3  0.06  0.40   0.3  11.29   5500  0.53/ 0.47/ 0.00
+gated_fixed_eta         0.30601  16.6  22.5  0.26  0.26   0.0   9.18   5500  0.47/ 0.53/ 0.00
+gated_fixed_chow        0.30534  14.8   2.2  0.24  0.61   4.9   7.83   5500  0.56/ 0.44/ 0.00
+gated_uncal_l2d         0.28461  24.1  12.1  0.06  0.44   0.2   7.13   5492  0.56/ 0.44/ 0.00
+gated_nocont            0.30797  21.6   9.2  0.10  0.47   0.1   8.61   2720  1.00/ 0.00/ 0.00
+gated_noent             0.27721  23.1  10.1  0.07  0.44   0.2   7.34   4408  0.53/ 0.47/ 0.00
+gated_l2d_pi            0.27066  23.1   7.8  0.08  0.48   0.1   6.65   5500  0.55/ 0.45/ 0.00
+oracle_clean_human      0.15648  24.6  24.3  0.00  0.00   0.3   3.67   5500  0.54/ 0.46/ 0.00
+
+--- MACRO-4 AVERAGE ACROSS ALL 4 REAL PHYSICAL DOMAINS (covtype + rialto + insects + gasdrift) ---
+model                  macro4_cost   cExp   cFat  abE%  abF%  etaE  etaF  stv% cMiss%  max_B
+never_abstain_argmax       0.50109  0.483  0.521   0.0   0.0  0.10  0.10   0.0  22.18   7802
+periodic_25_argmax         0.58272  0.402  0.776  25.0  25.0  0.05  0.35   0.0  25.95   7802
+lin_l2d_pi                 0.41038  0.305  0.523  19.9  10.5  0.16  0.49   0.6  12.55   1312
+gated_lin_l2d_pi           0.37222  0.267  0.484  20.3  11.0  0.15  0.48   0.3  10.49   2160
+nl_l2d_shared              0.45649  0.352  0.567  20.5  13.2  0.16  0.45   0.1  14.76   3260
+nl_l2d_per_stream          0.45695  0.348  0.572  20.2  13.2  0.17  0.44   0.2  14.80   3260
+gated_off                  0.65820  0.536  0.787  20.2  12.9  0.24  0.49   0.3  23.24   1312
+e016_naive_human           0.41045  0.246  0.586  22.5  24.0  0.00  0.00   1.0  12.39   7810
+gated_defer_only           0.37100  0.249  0.501  21.6  15.3  0.07  0.41   0.5   9.25   7810
+gated_denoise_only         0.39327  0.242  0.555  21.9  23.2  0.07  0.37   0.6  13.25   7810
+gated_fixed_eta            0.35538  0.244  0.474  17.3  20.2  0.26  0.26   0.0  10.88   7810
+gated_fixed_chow           0.37007  0.303  0.442  14.4   6.6  0.30  0.54   9.4  10.25   7810
+gated_uncal_l2d            0.35024  0.249  0.458  22.1  11.7  0.09  0.47   0.3  10.07   7802
+gated_nocont               0.36393  0.267  0.467  19.8  11.2  0.14  0.47   0.3  10.47   3782
+gated_noent                0.35579  0.259  0.459  20.8  11.1  0.11  0.46   0.3  10.51   6188
+gated_l2d_pi               0.34494  0.254  0.441  20.1  10.9  0.12  0.46   0.3   9.60   7810
+oracle_clean_human         0.23732  0.225  0.251  21.6  21.8  0.00  0.00   0.5   5.62   7810
+
+Fallible-Human L2D (2%<->50%) Savings: vs never_abstain=31.16% | vs periodic_25=40.81% | vs E016 naive_human=15.96% | tracked eta: Expert=0.12 vs Fatigued=0.46
+
+--- PAIRED BLOCK COMPARISONS (gated_l2d_pi - baseline; NEGATIVE dCost favors gated_l2d_pi) ---
+  vs never_abstain_argmax   [covtype ] dCost=-0.06926 [-0.09820,-0.04033] W/T/L=44/ 0/16
+  vs never_abstain_argmax   [rialto  ] dCost=-0.12914 [-0.16284,-0.09544] W/T/L=41/ 0/ 9
+  vs never_abstain_argmax   [insects ] dCost=-0.28394 [-0.33978,-0.22810] W/T/L=61/ 0/ 9
+  vs never_abstain_argmax   [gasdrift] dCost=-0.14226 [-0.20194,-0.08258] W/T/L=22/ 1/ 1
+  vs never_abstain_argmax   [MACRO-4 ] dCost=-0.15615 [-0.17941,-0.13290]
+  vs periodic_25_argmax     [covtype ] dCost=-0.19926 [-0.23682,-0.16171] W/T/L=60/ 0/ 0
+  vs periodic_25_argmax     [rialto  ] dCost=-0.15904 [-0.19991,-0.11817] W/T/L=46/ 0/ 4
+  vs periodic_25_argmax     [insects ] dCost=-0.28901 [-0.32759,-0.25043] W/T/L=70/ 0/ 0
+  vs periodic_25_argmax     [gasdrift] dCost=-0.30382 [-0.35196,-0.25568] W/T/L=24/ 0/ 0
+  vs periodic_25_argmax     [MACRO-4 ] dCost=-0.23778 [-0.25853,-0.21704]
+  vs lin_l2d_pi             [covtype ] dCost=-0.10972 [-0.13797,-0.08147] W/T/L=54/ 0/ 6
+  vs lin_l2d_pi             [rialto  ] dCost=-0.06088 [-0.08920,-0.03256] W/T/L=34/ 1/15
+  vs lin_l2d_pi             [insects ] dCost=-0.01761 [-0.03255,-0.00268] W/T/L=51/ 0/19
+  vs lin_l2d_pi             [gasdrift] dCost=-0.07357 [-0.11123,-0.03590] W/T/L=22/ 0/ 2
+  vs lin_l2d_pi             [MACRO-4 ] dCost=-0.06545 [-0.07968,-0.05121]
+  vs gated_lin_l2d_pi       [covtype ] dCost=-0.05028 [-0.06822,-0.03233] W/T/L=47/ 0/13
+  vs gated_lin_l2d_pi       [rialto  ] dCost=-0.02863 [-0.04408,-0.01319] W/T/L=31/ 0/19
+  vs gated_lin_l2d_pi       [insects ] dCost=+0.00232 [-0.01056,+0.01520] W/T/L=36/ 0/34
+  vs gated_lin_l2d_pi       [gasdrift] dCost=-0.03255 [-0.07560,+0.01051] W/T/L=15/ 0/ 9
+  vs gated_lin_l2d_pi       [MACRO-4 ] dCost=-0.02728 [-0.03998,-0.01459]
+  vs nl_l2d_shared          [covtype ] dCost=-0.02294 [-0.03952,-0.00635] W/T/L=40/ 0/20
+  vs nl_l2d_shared          [rialto  ] dCost=-0.08506 [-0.10458,-0.06554] W/T/L=44/ 0/ 6
+  vs nl_l2d_shared          [insects ] dCost=-0.22369 [-0.25205,-0.19532] W/T/L=69/ 0/ 1
+  vs nl_l2d_shared          [gasdrift] dCost=-0.11453 [-0.15295,-0.07610] W/T/L=23/ 0/ 1
+  vs nl_l2d_shared          [MACRO-4 ] dCost=-0.11155 [-0.12510,-0.09800]
+  vs nl_l2d_per_stream      [covtype ] dCost=-0.02294 [-0.03952,-0.00635] W/T/L=40/ 0/20
+  vs nl_l2d_per_stream      [rialto  ] dCost=-0.08506 [-0.10458,-0.06554] W/T/L=44/ 0/ 6
+  vs nl_l2d_per_stream      [insects ] dCost=-0.22551 [-0.25799,-0.19304] W/T/L=69/ 0/ 1
+  vs nl_l2d_per_stream      [gasdrift] dCost=-0.11453 [-0.15295,-0.07610] W/T/L=23/ 0/ 1
+  vs nl_l2d_per_stream      [MACRO-4 ] dCost=-0.11201 [-0.12612,-0.09790]
+  vs e016_naive_human       [covtype ] dCost=-0.08747 [-0.12158,-0.05335] W/T/L=41/ 1/18
+  vs e016_naive_human       [rialto  ] dCost=-0.06517 [-0.10207,-0.02828] W/T/L=34/ 0/16
+  vs e016_naive_human       [insects ] dCost=-0.03657 [-0.05661,-0.01654] W/T/L=45/ 0/25
+  vs e016_naive_human       [gasdrift] dCost=-0.07282 [-0.10750,-0.03815] W/T/L=19/ 0/ 5
+  vs e016_naive_human       [MACRO-4 ] dCost=-0.06551 [-0.08157,-0.04945]
+  vs gated_defer_only       [covtype ] dCost=-0.02717 [-0.04396,-0.01038] W/T/L=40/ 0/20
+  vs gated_defer_only       [rialto  ] dCost=-0.01918 [-0.04355,+0.00518] W/T/L=33/ 0/17
+  vs gated_defer_only       [insects ] dCost=-0.02578 [-0.04161,-0.00995] W/T/L=46/ 0/24
+  vs gated_defer_only       [gasdrift] dCost=-0.03214 [-0.05469,-0.00958] W/T/L=19/ 0/ 5
+  vs gated_defer_only       [MACRO-4 ] dCost=-0.02607 [-0.03618,-0.01596]
+  vs gated_denoise_only     [covtype ] dCost=-0.05468 [-0.08233,-0.02704] W/T/L=36/ 0/24
+  vs gated_denoise_only     [rialto  ] dCost=-0.03739 [-0.06753,-0.00726] W/T/L=34/ 0/16
+  vs gated_denoise_only     [insects ] dCost=-0.03552 [-0.05535,-0.01570] W/T/L=47/ 0/23
+  vs gated_denoise_only     [gasdrift] dCost=-0.06572 [-0.10358,-0.02787] W/T/L=20/ 0/ 4
+  vs gated_denoise_only     [MACRO-4 ] dCost=-0.04833 [-0.06312,-0.03354]
+  vs gated_fixed_eta        [covtype ] dCost=-0.01559 [-0.03644,+0.00526] W/T/L=33/ 0/27
+  vs gated_fixed_eta        [rialto  ] dCost=+0.00692 [-0.01189,+0.02574] W/T/L=22/ 1/27
+  vs gated_fixed_eta        [insects ] dCost=+0.00225 [-0.01231,+0.01680] W/T/L=32/ 0/38
+  vs gated_fixed_eta        [gasdrift] dCost=-0.03535 [-0.05527,-0.01544] W/T/L=20/ 0/ 4
+  vs gated_fixed_eta        [MACRO-4 ] dCost=-0.01044 [-0.01979,-0.00110]
+  vs gated_fixed_chow       [covtype ] dCost=-0.00076 [-0.01585,+0.01434] W/T/L=31/ 0/29
+  vs gated_fixed_chow       [rialto  ] dCost=-0.02268 [-0.03737,-0.00800] W/T/L=30/ 0/20
+  vs gated_fixed_chow       [insects ] dCost=-0.04240 [-0.06188,-0.02292] W/T/L=51/ 0/19
+  vs gated_fixed_chow       [gasdrift] dCost=-0.03468 [-0.06311,-0.00625] W/T/L=15/ 0/ 9
+  vs gated_fixed_chow       [MACRO-4 ] dCost=-0.02513 [-0.03523,-0.01503]
+  vs gated_uncal_l2d        [covtype ] dCost=+0.00925 [-0.00362,+0.02211] W/T/L=21/ 0/39
+  vs gated_uncal_l2d        [rialto  ] dCost=-0.01022 [-0.03102,+0.01058] W/T/L=26/ 0/24
+  vs gated_uncal_l2d        [insects ] dCost=-0.00628 [-0.02015,+0.00760] W/T/L=37/ 0/33
+  vs gated_uncal_l2d        [gasdrift] dCost=-0.01396 [-0.02847,+0.00056] W/T/L=15/ 0/ 9
+  vs gated_uncal_l2d        [MACRO-4 ] dCost=-0.00530 [-0.01321,+0.00261]
+  vs gated_nocont           [covtype ] dCost=-0.03400 [-0.04921,-0.01879] W/T/L=42/ 0/18
+  vs gated_nocont           [rialto  ] dCost=-0.01031 [-0.02741,+0.00680] W/T/L=26/ 1/23
+  vs gated_nocont           [insects ] dCost=+0.00564 [-0.00704,+0.01832] W/T/L=30/ 1/39
+  vs gated_nocont           [gasdrift] dCost=-0.03732 [-0.07628,+0.00164] W/T/L=16/ 0/ 8
+  vs gated_nocont           [MACRO-4 ] dCost=-0.01900 [-0.03073,-0.00726]
+  vs gated_noent            [covtype ] dCost=+0.00291 [-0.01056,+0.01639] W/T/L=26/ 1/33
+  vs gated_noent            [rialto  ] dCost=-0.04501 [-0.06714,-0.02289] W/T/L=39/ 1/10
+  vs gated_noent            [insects ] dCost=+0.00524 [-0.00495,+0.01543] W/T/L=31/ 6/33
+  vs gated_noent            [gasdrift] dCost=-0.00656 [-0.02018,+0.00706] W/T/L=12/ 2/10
+  vs gated_noent            [MACRO-4 ] dCost=-0.01085 [-0.01860,-0.00311]
+  vs gated_off              [covtype ] dCost=-0.15973 [-0.18464,-0.13482] W/T/L=59/ 0/ 1
+  vs gated_off              [rialto  ] dCost=-0.08405 [-0.11190,-0.05620] W/T/L=37/ 0/13
+  vs gated_off              [insects ] dCost=-0.41627 [-0.45769,-0.37485] W/T/L=70/ 0/ 0
+  vs gated_off              [gasdrift] dCost=-0.59302 [-0.65665,-0.52939] W/T/L=24/ 0/ 0
+  vs gated_off              [MACRO-4 ] dCost=-0.31327 [-0.33442,-0.29211]
+  vs oracle_clean_human     [covtype ] dCost=+0.07671 [+0.05319,+0.10023] W/T/L= 9/ 0/51
+  vs oracle_clean_human     [rialto  ] dCost=+0.10539 [+0.07641,+0.13438] W/T/L= 3/ 0/47
+  vs oracle_clean_human     [insects ] dCost=+0.13419 [+0.10362,+0.16476] W/T/L= 7/ 0/63
+  vs oracle_clean_human     [gasdrift] dCost=+0.11418 [+0.06598,+0.16237] W/T/L= 4/ 0/20
+  vs oracle_clean_human     [MACRO-4 ] dCost=+0.10762 [+0.09057,+0.12467]
+
+--- PRE-REGISTERED CRITERIA EVALUATION ---
+C0 8KB cap (7810B), hard B=25% (OK) & 3 anchors (4 streams): PASS
+C1 vs gated_lin_l2d_pi & nl_l2d_shared: lin M4=-0.02728[hi=-0.01459] (-0.0503/-0.0286/+0.0023/-0.0325); nl M4=-0.11155[hi=-0.09800] -> PASS
+C2 Fallible L2D & EM Anti-Poisoning: vs E016 naive=-0.06551[hi=-0.04945]; vs defer_only=-0.02607[hi=-0.01596]; vs denoise_only=-0.04833[hi=-0.03354] -> PASS
+C3 Online Shift Tracking & PI Dual: vs fixed_chow=-0.02513[hi=-0.01503] (stv 0.28% vs 9.37%); eta_sep=+0.334 (ab 20.1%->10.9%); vs fixed_eta=-0.01044[-0.01979,-0.00110] -> PASS
+C4 Dual NL Ablations (nocont M4&cov hi<0 AND noent M4&ria hi<0): nocont M4=-0.01900[hi=-0.00726] cov=-0.03400[hi=-0.01879]; noent M4=-0.01085[hi=-0.00311] ria=-0.04501[hi=-0.02289] -> PASS
+OVERALL VERDICT: PASS
