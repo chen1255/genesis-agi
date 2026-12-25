@@ -1,0 +1,59 @@
+{
+  "gated_lin_bandit": {
+    "c_ucb": 0.9,
+    "dev_covtype_rew": 0.678667,
+    "dev_macro_rew": 0.573733,
+    "dev_rialto_rew": 0.4688,
+    "gamma_lf": 0.96,
+    "lr_lin": 0.8
+  },
+  "gated_modrep_bandit": {
+    "c_ucb": 0.9,
+    "dev_covtype_rew": 0.6805,
+    "dev_macro_rew": 0.59155,
+    "dev_rialto_rew": 0.5026,
+    "lam_nl": 3.0,
+    "lr_nl": 1.4
+  },
+  "grid_sizes": {
+    "gated_lin": 12,
+    "gated_modrep": 12,
+    "lin_eps": 12,
+    "lin_ucb": 12,
+    "nl_ucb": 12
+  },
+  "lin_eps_shared": {
+    "dev_macro_rew": 0.543267,
+    "eps": 0.03,
+    "gamma": 0.985,
+    "lr": 1.0
+  },
+  "lin_ucb_shared": {
+    "c_ucb": 0.9,
+    "dev_macro_rew": 0.574133,
+    "gamma": 0.985,
+    "lr": 0.8
+  },
+  "nl_ucb_per_stream": {
+    "covtype": {
+      "c_ucb": 0.5,
+      "dev_rew": 0.689667,
+      "lam_nl": 3.0,
+      "lr": 1.0
+    },
+    "rialto": {
+      "c_ucb": 0.9,
+      "dev_rew": 0.484,
+      "lam_nl": 3.0,
+      "lr": 1.4
+    }
+  },
+  "nl_ucb_shared": {
+    "c_ucb": 0.9,
+    "dev_macro_rew": 0.576917,
+    "lam_nl": 3.0,
+    "lr": 1.4
+  },
+  "protocol": "E011",
+  "state_cap_bytes": 6144
+}

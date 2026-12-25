@@ -1,0 +1,98 @@
+E011 Real-World Multi-Class 6 KB Contextual Bandit Summary (1-Bit Partial Feedback)
+===================================================================================
+State Cap: 6144 B | Streams: covtype(C=7,d=12) + rialto(C=10,d=27) | RFF12 + BanditEntitySketchEM(M=64)
+DEV lin_eps_shared       : lr=1.0 gamma=0.985 eps=0.03 (macro2=54.33%)
+DEV lin_ucb_shared       : lr=0.8 gamma=0.985 c=0.9 (macro2=57.41%)
+DEV gated_lin_bandit     : lr=0.8 g_f=0.96 c=0.9 (macro2=57.37%)
+DEV nl_ucb_shared        : lr=1.4 lam=3.0 c=0.9 (macro2=57.69%)
+DEV gated_modrep_bandit  : lr_nl=1.4 lam=3.0 c=0.9 (macro2=59.16%)
+
+--- HELD-OUT TEST: COVTYPE (60x400=24000 steps, C=7, d=12, 1-bit feedback) ---
+model                  reward(%)   regret      mLL    brier  peakB  ops/st       w_L/w_C/w_E
+noncontextual_ucb         73.596  0.26404  0.49951  0.16216     72    42.0  1.00/ 0.00/ 0.00
+lin_eps_shared            81.863  0.18138  0.38527  0.09801    393  1461.0  1.00/ 0.00/ 0.00
+lin_ucb_shared            83.175  0.16825  0.31610  0.08829    393  1461.0  1.00/ 0.00/ 0.00
+gated_lin_bandit          84.417  0.15583  0.25021  0.07404    670  2868.0  1.00/ 0.00/ 0.00
+nl_ucb_shared             83.633  0.16367  0.32033  0.08919   1202  3690.0  1.00/ 0.00/ 0.00
+nl_ucb_per_stream         83.954  0.16046  0.25562  0.07503   1202  3690.0  1.00/ 0.00/ 0.00
+gated_off                 80.688  0.19312  0.55493  0.12719    389  1461.0  1.00/ 0.00/ 0.00
+gated_greedy              86.733  0.13267  0.23762  0.06956   2566 10480.0  0.36/ 0.44/ 0.19
+gated_nocont              85.075  0.14925  0.25068  0.07409   1508  5024.0  0.64/ 0.00/ 0.36
+gated_noent               86.150  0.13850  0.23844  0.06985   1728  8324.0  0.47/ 0.53/ 0.00
+gated_modrep_bandit       86.088  0.13912  0.23521  0.06883   2566 10480.0  0.36/ 0.44/ 0.20
+full_feedback_modrep      91.804  0.08196  0.22786  0.06168   2566 10480.0  0.29/ 0.52/ 0.20
+
+--- HELD-OUT TEST: RIALTO (50x400=20000 steps, C=10, d=27, 1-bit feedback) ---
+model                  reward(%)   regret      mLL    brier  peakB  ops/st       w_L/w_C/w_E
+noncontextual_ucb          6.910  0.93090  0.26902  0.06769     96    60.0  1.00/ 0.00/ 0.00
+lin_eps_shared            55.420  0.44580  0.46764  0.13650   1080  4416.0  1.00/ 0.00/ 0.00
+lin_ucb_shared            55.995  0.44005  0.41936  0.12680   1080  4416.0  1.00/ 0.00/ 0.00
+gated_lin_bandit          59.985  0.40015  0.39578  0.12247   1924  8676.0  1.00/ 0.00/ 0.00
+nl_ucb_shared             53.350  0.46650  0.48050  0.14872   2210  8898.0  1.00/ 0.00/ 0.00
+nl_ucb_per_stream         53.350  0.46650  0.48050  0.14872   2210  8898.0  1.00/ 0.00/ 0.00
+gated_off                 55.080  0.44920  0.57459  0.16246   1076  4416.0  1.00/ 0.00/ 0.00
+gated_greedy              59.805  0.40195  0.38244  0.11882   5950 27598.0  0.50/ 0.22/ 0.29
+gated_nocont              58.990  0.41010  0.39595  0.12377   3542 15206.0  0.62/ 0.00/ 0.38
+gated_noent               60.315  0.39685  0.38861  0.12096   4332 21068.0  0.72/ 0.28/ 0.00
+gated_modrep_bandit       59.670  0.40330  0.38458  0.11952   5950 27598.0  0.49/ 0.21/ 0.29
+full_feedback_modrep      69.890  0.30110  0.39662  0.12333   5950 27598.0  0.29/ 0.17/ 0.54
+
+--- MACRO-2 AVERAGE ACROSS BOTH REAL MULTI-CLASS BANDIT DOMAINS (covtype + rialto) ---
+model                  macro2_rew% macro2_reg macro2_mLL  max_B  avg_ops
+noncontextual_ucb           40.253    0.59747    0.38427     96     51.0
+lin_eps_shared              68.641    0.31359    0.42646   1080   2938.5
+lin_ucb_shared              69.585    0.30415    0.36773   1080   2938.5
+gated_lin_bandit            72.201    0.27799    0.32300   1924   5772.0
+nl_ucb_shared               68.492    0.31508    0.40042   2210   6294.0
+nl_ucb_per_stream           68.652    0.31348    0.36806   2210   6294.0
+gated_off                   67.884    0.32116    0.56476   1076   2938.5
+gated_greedy                73.269    0.26731    0.31003   5950  19039.0
+gated_nocont                72.032    0.27968    0.32331   3542  10115.0
+gated_noent                 73.233    0.26767    0.31352   4332  14696.0
+gated_modrep_bandit         72.879    0.27121    0.30990   5950  19039.0
+full_feedback_modrep        80.847    0.19153    0.31224   5950  19039.0
+
+1-Bit Partial-Feedback Recovery vs Full-Label Ceiling: covtype=93.77% | rialto=85.38% | macro2=89.57%
+
+--- PAIRED BLOCK COMPARISONS (gated_modrep_bandit - baseline; positive dRew favors gated_modrep_bandit) ---
+  vs noncontextual_ucb      [covtype] dRew=+12.492pp [+10.524,+14.459] W/T/L=59/ 0/ 1
+  vs noncontextual_ucb      [rialto ] dRew=+52.760pp [+45.388,+60.132] W/T/L=50/ 0/ 0
+  vs noncontextual_ucb      [MACRO-2] dRew=+32.626pp [+28.811,+36.441]
+  vs lin_eps_shared         [covtype] dRew= +4.225pp [ +3.347, +5.103] W/T/L=54/ 0/ 6
+  vs lin_eps_shared         [rialto ] dRew= +4.250pp [ +3.003, +5.497] W/T/L=44/ 0/ 6
+  vs lin_eps_shared         [MACRO-2] dRew= +4.238pp [ +3.475, +5.000]
+  vs lin_ucb_shared         [covtype] dRew= +2.913pp [ +1.791, +4.034] W/T/L=45/ 3/12
+  vs lin_ucb_shared         [rialto ] dRew= +3.675pp [ +2.097, +5.253] W/T/L=38/ 1/11
+  vs lin_ucb_shared         [MACRO-2] dRew= +3.294pp [ +2.325, +4.262]
+  vs gated_lin_bandit       [covtype] dRew= +1.671pp [ +0.831, +2.511] W/T/L=46/ 4/10
+  vs gated_lin_bandit       [rialto ] dRew= -0.315pp [ -1.377, +0.747] W/T/L=22/ 0/28
+  vs gated_lin_bandit       [MACRO-2] dRew= +0.678pp [ +0.001, +1.355]
+  vs nl_ucb_shared          [covtype] dRew= +2.454pp [ +1.439, +3.469] W/T/L=45/ 3/12
+  vs nl_ucb_shared          [rialto ] dRew= +6.320pp [ +4.389, +8.251] W/T/L=41/ 1/ 8
+  vs nl_ucb_shared          [MACRO-2] dRew= +4.387pp [ +3.296, +5.478]
+  vs nl_ucb_per_stream      [covtype] dRew= +2.133pp [ +1.207, +3.060] W/T/L=39/ 6/15
+  vs nl_ucb_per_stream      [rialto ] dRew= +6.320pp [ +4.389, +8.251] W/T/L=41/ 1/ 8
+  vs nl_ucb_per_stream      [MACRO-2] dRew= +4.227pp [ +3.156, +5.298]
+  vs gated_greedy           [covtype] dRew= -0.646pp [ -1.003, -0.289] W/T/L=13/ 8/39
+  vs gated_greedy           [rialto ] dRew= -0.135pp [ -1.447, +1.177] W/T/L=25/ 1/24
+  vs gated_greedy           [MACRO-2] dRew= -0.390pp [ -1.070, +0.289]
+  vs gated_nocont           [covtype] dRew= +1.013pp [ +0.310, +1.715] W/T/L=35/ 8/17
+  vs gated_nocont           [rialto ] dRew= +0.680pp [ -0.643, +2.003] W/T/L=20/ 3/27
+  vs gated_nocont           [MACRO-2] dRew= +0.846pp [ +0.097, +1.595]
+  vs gated_noent            [covtype] dRew= -0.062pp [ -0.502, +0.377] W/T/L=24/ 6/30
+  vs gated_noent            [rialto ] dRew= -0.645pp [ -1.915, +0.625] W/T/L=21/ 6/23
+  vs gated_noent            [MACRO-2] dRew= -0.354pp [ -1.026, +0.318]
+  vs gated_off              [covtype] dRew= +5.400pp [ +4.329, +6.471] W/T/L=55/ 1/ 4
+  vs gated_off              [rialto ] dRew= +4.590pp [ +2.854, +6.326] W/T/L=40/ 0/10
+  vs gated_off              [MACRO-2] dRew= +4.995pp [ +3.975, +6.015]
+  vs full_feedback_modrep   [covtype] dRew= -5.717pp [ -6.642, -4.792] W/T/L= 1/ 2/57
+  vs full_feedback_modrep   [rialto ] dRew=-10.220pp [-12.423, -8.017] W/T/L= 1/ 1/48
+  vs full_feedback_modrep   [MACRO-2] dRew= -7.968pp [ -9.163, -6.774]
+
+--- PRE-REGISTERED CRITERIA EVALUATION ---
+C0 Anchor & 6KB state sanity (2 streams): PASS
+C1 vs gated_lin_bandit (macro2 CI lo>0, both>0): macro2=+0.678pp [+0.001,+1.355] (cov=+1.671pp, ria=-0.315pp) -> FAIL
+C2 vs nl_ucb_shared (macro2 CI lo>0, each>=-1.0pp): macro2=+4.387pp [+3.296,+5.478] (cov=+2.454pp, ria=+6.320pp) -> PASS
+C3 RFF12 vs gated_nocont (macro2 & covtype CI lo>0): macro2=+0.846pp [+0.097,+1.595], covtype=+1.013pp [+0.310,+1.715] -> PASS
+C4 EntitySketch vs gated_noent (macro2 & rialto CI lo>0): macro2=-0.354pp [-1.026,+0.318], rialto=-0.645pp [-1.915,+0.625] -> FAIL
+OVERALL VERDICT: FAIL

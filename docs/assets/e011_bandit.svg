@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 778" width="1020" height="778" font-family="system-ui, -apple-system, sans-serif">
+<rect width="1020" height="778" fill="#ffffff"/>
+<text x="510.0" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">E011 Real-World Multi-Class 6 KB Contextual Bandit (44,000 Steps, Strict 1-Bit Feedback)</text>
+<text x="510.0" y="46" text-anchor="middle" font-size="11.1" fill="#495057">COVTYPE (C=7 arms) &amp; RIALTO (C=10 arms) · Peak 5,950 B ≤ 6,144 B · Honest Verdict: FAIL (3/5: C0, C2, C3 PASS; C1 &amp; C4 FAIL)</text>
+<text x="349.0" y="68" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">A. COVTYPE Bandit (24,000 st, C=7) · Reward % ↑</text>
+<rect x="162" y="78" width="374" height="242" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="175.6" y1="78" x2="175.6" y2="320" stroke="#e9ecef" stroke-width="1"/>
+<text x="175.6" y="334" text-anchor="middle" font-size="9.2" fill="#495057">80%</text>
+<line x1="257.5" y1="78" x2="257.5" y2="320" stroke="#e9ecef" stroke-width="1"/>
+<text x="257.5" y="334" text-anchor="middle" font-size="9.2" fill="#495057">83%</text>
+<line x1="339.4" y1="78" x2="339.4" y2="320" stroke="#e9ecef" stroke-width="1"/>
+<text x="339.4" y="334" text-anchor="middle" font-size="9.2" fill="#495057">86%</text>
+<line x1="421.3" y1="78" x2="421.3" y2="320" stroke="#e9ecef" stroke-width="1"/>
+<text x="421.3" y="334" text-anchor="middle" font-size="9.2" fill="#495057">89%</text>
+<line x1="503.2" y1="78" x2="503.2" y2="320" stroke="#e9ecef" stroke-width="1"/>
+<text x="503.2" y="334" text-anchor="middle" font-size="9.2" fill="#495057">92%</text>
+<line x1="296.2" y1="78" x2="296.2" y2="320" stroke="#1c7ed6" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.7"/>
+<line x1="497.9" y1="78" x2="497.9" y2="320" stroke="#2b8a3e" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.75"/>
+<text x="154" y="95.4" text-anchor="end" font-size="9.8" font-weight="500" fill="#212529">gated_off (gate=F)</text>
+<line x1="162.0" y1="92.0" x2="194.4" y2="92.0" stroke="#adb5bd" stroke-width="2.0" opacity="0.55"/>
+<circle cx="194.4" cy="92.0" r="3.6" fill="#adb5bd" stroke="#ffffff" stroke-width="1.2"/>
+<text x="201.4" y="95.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">80.69%</text>
+<text x="154" y="118.4" text-anchor="end" font-size="9.8" font-weight="500" fill="#212529">lin_eps (ε-greedy)</text>
+<line x1="162.0" y1="115.0" x2="226.5" y2="115.0" stroke="#868e96" stroke-width="2.0" opacity="0.55"/>
+<circle cx="226.5" cy="115.0" r="3.6" fill="#868e96" stroke="#ffffff" stroke-width="1.2"/>
+<text x="233.5" y="118.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">81.86%</text>
+<text x="154" y="141.4" text-anchor="end" font-size="9.8" font-weight="500" fill="#212529">lin_ucb (shared)</text>
+<line x1="162.0" y1="138.0" x2="262.3" y2="138.0" stroke="#4c6ef5" stroke-width="2.0" opacity="0.55"/>
+<circle cx="262.3" cy="138.0" r="3.6" fill="#4c6ef5" stroke="#ffffff" stroke-width="1.2"/>
+<text x="269.3" y="141.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">83.17%</text>
+<text x="154" y="164.4" text-anchor="end" font-size="9.8" font-weight="500" fill="#212529">nl_ucb (joint sh)</text>
+<line x1="162.0" y1="161.0" x2="274.8" y2="161.0" stroke="#c92a2a" stroke-width="2.0" opacity="0.55"/>
+<circle cx="274.8" cy="161.0" r="3.6" fill="#c92a2a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="281.8" y="164.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">83.63%</text>
+<text x="154" y="187.4" text-anchor="end" font-size="9.8" font-weight="500" fill="#212529">gated_lin_bandit</text>
+<line x1="162.0" y1="184.0" x2="296.2" y2="184.0" stroke="#1c7ed6" stroke-width="2.0" opacity="0.55"/>
+<circle cx="296.2" cy="184.0" r="3.6" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.2"/>
+<text x="303.2" y="187.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">84.42%</text>
+<text x="154" y="210.4" text-anchor="end" font-size="9.8" font-weight="500" fill="#212529">gated_nocont (no C)</text>
+<line x1="162.0" y1="207.0" x2="314.2" y2="207.0" stroke="#f08c00" stroke-width="2.0" opacity="0.55"/>
+<circle cx="314.2" cy="207.0" r="3.6" fill="#f08c00" stroke="#ffffff" stroke-width="1.2"/>
+<text x="321.2" y="210.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">85.08%</text>
+<text x="154" y="233.4" text-anchor="end" font-size="9.8" font-weight="700" fill="#d9480f">gated_modrep (6KB)</text>
+<line x1="162.0" y1="230.0" x2="341.8" y2="230.0" stroke="#d9480f" stroke-width="2.0" opacity="0.55"/>
+<circle cx="341.8" cy="230.0" r="5.0" fill="#d9480f" stroke="#212529" stroke-width="1.2"/>
+<text x="348.8" y="233.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">86.09%</text>
+<text x="154" y="256.4" text-anchor="end" font-size="9.8" font-weight="500" fill="#212529">gated_noent (no E)</text>
+<line x1="162.0" y1="253.0" x2="343.5" y2="253.0" stroke="#7950f2" stroke-width="2.0" opacity="0.55"/>
+<circle cx="343.5" cy="253.0" r="3.6" fill="#7950f2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="350.5" y="256.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">86.15%</text>
+<text x="154" y="279.4" text-anchor="end" font-size="9.8" font-weight="700" fill="#0b7285">gated_greedy (#1!)</text>
+<line x1="162.0" y1="276.0" x2="359.5" y2="276.0" stroke="#0b7285" stroke-width="2.0" opacity="0.55"/>
+<circle cx="359.5" cy="276.0" r="5.0" fill="#0b7285" stroke="#212529" stroke-width="1.2"/>
+<text x="366.5" y="279.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">86.73%</text>
+<text x="154" y="302.4" text-anchor="end" font-size="9.8" font-weight="700" fill="#212529">full_feedback_ceil*</text>
+<line x1="162.0" y1="299.0" x2="497.9" y2="299.0" stroke="#2b8a3e" stroke-width="2.0" opacity="0.55"/>
+<circle cx="497.9" cy="299.0" r="3.6" fill="#2b8a3e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="490.9" y="302.2" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">91.80%</text>
+<text x="786.0" y="68" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">B. RIALTO Bandit (20,000 st, C=10) · Reward % ↑</text>
+<rect x="596" y="78" width="380" height="242" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+<line x1="596.0" y1="78" x2="596.0" y2="320" stroke="#e9ecef" stroke-width="1"/>
+<text x="596.0" y="334" text-anchor="middle" font-size="9.2" fill="#495057">52%</text>
+<line x1="673.9" y1="78" x2="673.9" y2="320" stroke="#e9ecef" stroke-width="1"/>
+<text x="673.9" y="334" text-anchor="middle" font-size="9.2" fill="#495057">56%</text>
+<line x1="751.9" y1="78" x2="751.9" y2="320" stroke="#e9ecef" stroke-width="1"/>
+<text x="751.9" y="334" text-anchor="middle" font-size="9.2" fill="#495057">60%</text>
+<line x1="829.8" y1="78" x2="829.8" y2="320" stroke="#e9ecef" stroke-width="1"/>
+<text x="829.8" y="334" text-anchor="middle" font-size="9.2" fill="#495057">64%</text>
+<line x1="907.8" y1="78" x2="907.8" y2="320" stroke="#e9ecef" stroke-width="1"/>
+<text x="907.8" y="334" text-anchor="middle" font-size="9.2" fill="#495057">68%</text>
+<line x1="751.6" y1="78" x2="751.6" y2="320" stroke="#1c7ed6" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.7"/>
+<line x1="944.6" y1="78" x2="944.6" y2="320" stroke="#2b8a3e" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.75"/>
+<line x1="596.0" y1="92.0" x2="656.0" y2="92.0" stroke="#adb5bd" stroke-width="2.0" opacity="0.55"/>
+<circle cx="656.0" cy="92.0" r="3.6" fill="#adb5bd" stroke="#ffffff" stroke-width="1.2"/>
+<text x="663.0" y="95.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">55.08%</text>
+<line x1="596.0" y1="115.0" x2="662.6" y2="115.0" stroke="#868e96" stroke-width="2.0" opacity="0.55"/>
+<circle cx="662.6" cy="115.0" r="3.6" fill="#868e96" stroke="#ffffff" stroke-width="1.2"/>
+<text x="669.6" y="118.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">55.42%</text>
+<line x1="596.0" y1="138.0" x2="673.9" y2="138.0" stroke="#4c6ef5" stroke-width="2.0" opacity="0.55"/>
+<circle cx="673.9" cy="138.0" r="3.6" fill="#4c6ef5" stroke="#ffffff" stroke-width="1.2"/>
+<text x="680.9" y="141.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">55.99%</text>
+<line x1="596.0" y1="161.0" x2="622.3" y2="161.0" stroke="#c92a2a" stroke-width="2.0" opacity="0.55"/>
+<circle cx="622.3" cy="161.0" r="3.6" fill="#c92a2a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="629.3" y="164.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">53.35%</text>
+<line x1="596.0" y1="184.0" x2="751.6" y2="184.0" stroke="#1c7ed6" stroke-width="2.0" opacity="0.55"/>
+<circle cx="751.6" cy="184.0" r="3.6" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.2"/>
+<text x="758.6" y="187.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">59.98%</text>
+<line x1="596.0" y1="207.0" x2="732.2" y2="207.0" stroke="#f08c00" stroke-width="2.0" opacity="0.55"/>
+<circle cx="732.2" cy="207.0" r="3.6" fill="#f08c00" stroke="#ffffff" stroke-width="1.2"/>
+<text x="739.2" y="210.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">58.99%</text>
+<line x1="596.0" y1="230.0" x2="745.5" y2="230.0" stroke="#d9480f" stroke-width="2.0" opacity="0.55"/>
+<circle cx="745.5" cy="230.0" r="5.0" fill="#d9480f" stroke="#212529" stroke-width="1.2"/>
+<text x="752.5" y="233.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">59.67%</text>
+<line x1="596.0" y1="253.0" x2="758.0" y2="253.0" stroke="#7950f2" stroke-width="2.0" opacity="0.55"/>
+<circle cx="758.0" cy="253.0" r="3.6" fill="#7950f2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="765.0" y="256.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">60.31%</text>
+<line x1="596.0" y1="276.0" x2="748.1" y2="276.0" stroke="#0b7285" stroke-width="2.0" opacity="0.55"/>
+<circle cx="748.1" cy="276.0" r="5.0" fill="#0b7285" stroke="#212529" stroke-width="1.2"/>
+<text x="755.1" y="279.2" text-anchor="start" font-size="8.6" font-weight="600" fill="#212529">59.80%</text>
+<line x1="596.0" y1="299.0" x2="944.6" y2="299.0" stroke="#2b8a3e" stroke-width="2.0" opacity="0.55"/>
+<circle cx="944.6" cy="299.0" r="3.6" fill="#2b8a3e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="937.6" y="302.2" text-anchor="end" font-size="8.6" font-weight="600" fill="#212529">69.89%</text>
+<text x="510.0" y="350" text-anchor="middle" font-size="9.3" fill="#6c757d">Zoomed Realized Reward Scale (Higher/Right = Better) · *full_feedback_ceil observes true y_t every step (89.6% recovery from 1-bit feedback!) · Off-scale noncontextual_ucb: 73.60% / 6.91%</text>
+<text x="308" y="388" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">C. Block-Paired 95% CI ΔReward pp (cand − ref, &gt;0 Wins)</text>
+<rect x="228" y="398" width="60.3" height="254" fill="#fff5f5" opacity="0.6"/>
+<rect x="288.3" y="398" width="189.7" height="254" fill="#ebfbee" opacity="0.6"/>
+<line x1="245.2" y1="398" x2="245.2" y2="652" stroke="#e9ecef" stroke-width="1"/>
+<text x="245.2" y="666" text-anchor="middle" font-size="9.2" fill="#495057">-2</text>
+<line x1="288.3" y1="398" x2="288.3" y2="652" stroke="#212529" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="288.3" y="666" text-anchor="middle" font-size="9.2" fill="#495057">+0</text>
+<line x1="331.4" y1="398" x2="331.4" y2="652" stroke="#e9ecef" stroke-width="1"/>
+<text x="331.4" y="666" text-anchor="middle" font-size="9.2" fill="#495057">+2</text>
+<line x1="374.6" y1="398" x2="374.6" y2="652" stroke="#e9ecef" stroke-width="1"/>
+<text x="374.6" y="666" text-anchor="middle" font-size="9.2" fill="#495057">+4</text>
+<line x1="417.7" y1="398" x2="417.7" y2="652" stroke="#e9ecef" stroke-width="1"/>
+<text x="417.7" y="666" text-anchor="middle" font-size="9.2" fill="#495057">+6</text>
+<line x1="460.8" y1="398" x2="460.8" y2="652" stroke="#e9ecef" stroke-width="1"/>
+<text x="460.8" y="666" text-anchor="middle" font-size="9.2" fill="#495057">+8</text>
+<rect x="228" y="398" width="250" height="254" fill="none" stroke="#adb5bd" stroke-width="1"/>
+<text x="220" y="412.9" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">C0: MACRO2 vs lin_eps_sh</text>
+<line x1="363.2" y1="409.5" x2="396.1" y2="409.5" stroke="#2b8a3e" stroke-width="2.1"/>
+<line x1="363.2" y1="406.1" x2="363.2" y2="412.9" stroke="#2b8a3e" stroke-width="1.5"/>
+<line x1="396.1" y1="406.1" x2="396.1" y2="412.9" stroke="#2b8a3e" stroke-width="1.5"/>
+<circle cx="379.7" cy="409.5" r="3.4" fill="#2b8a3e"/>
+<text x="484" y="412.9" font-size="8.8" font-weight="600" fill="#2b8a3e">+4.24pp</text>
+<text x="220" y="436.0" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">C0: MACRO2 vs lin_ucb_sh</text>
+<line x1="338.5" y1="432.6" x2="380.2" y2="432.6" stroke="#2b8a3e" stroke-width="2.1"/>
+<line x1="338.5" y1="429.2" x2="338.5" y2="436.0" stroke="#2b8a3e" stroke-width="1.5"/>
+<line x1="380.2" y1="429.2" x2="380.2" y2="436.0" stroke="#2b8a3e" stroke-width="1.5"/>
+<circle cx="359.3" cy="432.6" r="3.4" fill="#2b8a3e"/>
+<text x="484" y="436.0" font-size="8.8" font-weight="600" fill="#2b8a3e">+3.29pp</text>
+<text x="220" y="459.1" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">C1: MACRO2 vs gated_lin</text>
+<line x1="288.4" y1="455.7" x2="317.5" y2="455.7" stroke="#2b8a3e" stroke-width="2.1"/>
+<line x1="288.4" y1="452.3" x2="288.4" y2="459.1" stroke="#2b8a3e" stroke-width="1.5"/>
+<line x1="317.5" y1="452.3" x2="317.5" y2="459.1" stroke="#2b8a3e" stroke-width="1.5"/>
+<circle cx="303.0" cy="455.7" r="3.4" fill="#2b8a3e"/>
+<text x="484" y="459.1" font-size="8.8" font-weight="600" fill="#2b8a3e">+0.68pp</text>
+<text x="220" y="482.2" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">  ↳ COVTYPE vs gated_lin</text>
+<line x1="306.3" y1="478.8" x2="342.5" y2="478.8" stroke="#2b8a3e" stroke-width="2.1"/>
+<line x1="306.3" y1="475.4" x2="306.3" y2="482.2" stroke="#2b8a3e" stroke-width="1.5"/>
+<line x1="342.5" y1="475.4" x2="342.5" y2="482.2" stroke="#2b8a3e" stroke-width="1.5"/>
+<circle cx="324.4" cy="478.8" r="3.4" fill="#2b8a3e"/>
+<text x="484" y="482.2" font-size="8.8" font-weight="600" fill="#2b8a3e">+1.67pp (46/4/10)</text>
+<text x="220" y="505.3" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">  ↳ RIALTO vs gated_lin</text>
+<line x1="258.7" y1="501.9" x2="304.4" y2="501.9" stroke="#e67700" stroke-width="2.1"/>
+<line x1="258.7" y1="498.5" x2="258.7" y2="505.3" stroke="#e67700" stroke-width="1.5"/>
+<line x1="304.4" y1="498.5" x2="304.4" y2="505.3" stroke="#e67700" stroke-width="1.5"/>
+<circle cx="281.6" cy="501.9" r="3.4" fill="#e67700"/>
+<text x="484" y="505.3" font-size="8.8" font-weight="600" fill="#e67700">-0.32pp (22/0/28)</text>
+<text x="220" y="528.4" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">C2: MACRO2 vs nl_ucb_sh</text>
+<line x1="359.4" y1="525.0" x2="406.4" y2="525.0" stroke="#2b8a3e" stroke-width="2.1"/>
+<line x1="359.4" y1="521.6" x2="359.4" y2="528.4" stroke="#2b8a3e" stroke-width="1.5"/>
+<line x1="406.4" y1="521.6" x2="406.4" y2="528.4" stroke="#2b8a3e" stroke-width="1.5"/>
+<circle cx="382.9" cy="525.0" r="3.4" fill="#2b8a3e"/>
+<text x="484" y="528.4" font-size="8.8" font-weight="600" fill="#2b8a3e">+4.39pp</text>
+<text x="220" y="551.5" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">  ↳ RIALTO vs nl_ucb_sh</text>
+<line x1="382.9" y1="548.1" x2="466.2" y2="548.1" stroke="#2b8a3e" stroke-width="2.1"/>
+<line x1="382.9" y1="544.7" x2="382.9" y2="551.5" stroke="#2b8a3e" stroke-width="1.5"/>
+<line x1="466.2" y1="544.7" x2="466.2" y2="551.5" stroke="#2b8a3e" stroke-width="1.5"/>
+<circle cx="424.6" cy="548.1" r="3.4" fill="#2b8a3e"/>
+<text x="484" y="551.5" font-size="8.8" font-weight="600" fill="#2b8a3e">+6.32pp (41/1/8)</text>
+<text x="220" y="574.6" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">C3: MACRO2 vs nocont</text>
+<line x1="290.4" y1="571.2" x2="322.7" y2="571.2" stroke="#2b8a3e" stroke-width="2.1"/>
+<line x1="290.4" y1="567.8" x2="290.4" y2="574.6" stroke="#2b8a3e" stroke-width="1.5"/>
+<line x1="322.7" y1="567.8" x2="322.7" y2="574.6" stroke="#2b8a3e" stroke-width="1.5"/>
+<circle cx="306.6" cy="571.2" r="3.4" fill="#2b8a3e"/>
+<text x="484" y="574.6" font-size="8.8" font-weight="600" fill="#2b8a3e">+0.85pp</text>
+<text x="220" y="597.7" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">C4: MACRO2 vs noent</text>
+<line x1="266.2" y1="594.3" x2="295.2" y2="594.3" stroke="#e67700" stroke-width="2.1"/>
+<line x1="266.2" y1="590.9" x2="266.2" y2="597.7" stroke="#e67700" stroke-width="1.5"/>
+<line x1="295.2" y1="590.9" x2="295.2" y2="597.7" stroke="#e67700" stroke-width="1.5"/>
+<circle cx="280.7" cy="594.3" r="3.4" fill="#e67700"/>
+<text x="484" y="597.7" font-size="8.8" font-weight="600" fill="#e67700">-0.35pp</text>
+<text x="220" y="620.8" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">  ↳ RIALTO vs noent</text>
+<line x1="247.1" y1="617.4" x2="301.8" y2="617.4" stroke="#e67700" stroke-width="2.1"/>
+<line x1="247.1" y1="614.0" x2="247.1" y2="620.8" stroke="#e67700" stroke-width="1.5"/>
+<line x1="301.8" y1="614.0" x2="301.8" y2="620.8" stroke="#e67700" stroke-width="1.5"/>
+<circle cx="274.4" cy="617.4" r="3.4" fill="#e67700"/>
+<text x="484" y="620.8" font-size="8.8" font-weight="600" fill="#e67700">-0.65pp (21/6/23)</text>
+<text x="220" y="643.9" text-anchor="end" font-size="9.2" font-weight="600" fill="#212529">Abl: MACRO2 vs greedy</text>
+<line x1="265.3" y1="640.5" x2="294.6" y2="640.5" stroke="#e67700" stroke-width="2.1"/>
+<line x1="265.3" y1="637.1" x2="265.3" y2="643.9" stroke="#e67700" stroke-width="1.5"/>
+<line x1="294.6" y1="637.1" x2="294.6" y2="643.9" stroke="#e67700" stroke-width="1.5"/>
+<circle cx="279.9" cy="640.5" r="3.4" fill="#e67700"/>
+<text x="484" y="643.9" font-size="8.8" font-weight="600" fill="#e67700">-0.39pp</text>
+<text x="797.0" y="388" text-anchor="middle" font-size="11.6" font-weight="700" fill="#212529">D. Mechanistic Findings &amp; Honest Postmortem</text>
+<rect x="610" y="398" width="374" height="254" rx="6" fill="#fff9db" stroke="#e67700" stroke-width="1.1"/>
+<text x="622" y="419.0" font-size="9.7" font-weight="700" fill="#2b8a3e">1. Joint Nonlinear Bandits Collapse; Modularity Saves</text>
+<text x="622" y="437.0" font-size="9.7" font-weight="400" fill="#212529">nl_ucb_shared collapses to 53.35% on 10-arm RIALTO</text>
+<text x="622" y="455.0" font-size="9.7" font-weight="400" fill="#212529">(−2.65pp below linear!). Modular gating gains +4.39pp</text>
+<text x="622" y="473.0" font-size="9.7" font-weight="400" fill="#212529">(C2 PASS) &amp;amp; recovers 89.6% of full-label accuracy!</text>
+<text x="622" y="491.0" font-size="9.7" font-weight="700" fill="#c92a2a">2. Root Cause of C4 &amp;amp; C1 FAIL: Cold-Start EM Bias</text>
+<text x="622" y="509.0" font-size="9.7" font-weight="400" fill="#212529">Writing 0.5×q_mix pseudo-counts on r=0 mistakes hurts</text>
+<text x="622" y="527.0" font-size="9.7" font-weight="400" fill="#212529">RIALTO Early (blks 0–19) by −2.32pp (60.7% vs 63.0%),</text>
+<text x="622" y="545.0" font-size="9.7" font-weight="400" fill="#212529">turning +0.48pp Late (blks 20–49) once warmed up.</text>
+<text x="622" y="563.0" font-size="9.7" font-weight="400" fill="#212529">Removing Entity (gated_noent) hits 73.23% &amp;amp; wins BOTH!</text>
+<text x="622" y="581.0" font-size="9.7" font-weight="700" fill="#e67700">3. Softmax Elimination vs Constant UCB (c=0.9)</text>
+<text x="622" y="599.0" font-size="9.7" font-weight="400" fill="#212529">Short DEV picked c=0.9 → −0.65pp over-explore tax on</text>
+<text x="622" y="617.0" font-size="9.7" font-weight="400" fill="#212529">COVTYPE (gated_greedy #1 at 73.27%), though c=0.9</text>
+<text x="622" y="635.0" font-size="9.7" font-weight="400" fill="#212529">reverses to +0.82pp on Late RIALTO drift (blks 20–49).</text>
+<rect x="36" y="694" width="948" height="62" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.3"/>
+<text x="510.0" y="714" text-anchor="middle" font-size="11.4" font-weight="700" fill="#c92a2a">Pre-Registered Verdict: FAIL (3/5: C0, C2, C3 PASS; C1 &amp; C4 FAIL — Archived Honestly Without Retuning)</text>
+<text x="510.0" y="732" text-anchor="middle" font-size="9.9" fill="#212529">Macro-2 Rew: gated_greedy 73.27% (#1) ≈ gated_noent 73.23% &gt; gated_modrep 72.88% &gt; gated_lin 72.20% &gt;&gt; nl_ucb_sh 68.49% · full_fb 80.85%</text>
+<text x="510.0" y="747" text-anchor="middle" font-size="9.2" fill="#495057">Next hypothesis (E012): replace hallucinated r=0 EM pseudo-counts with exact zero-bias r=1/per-arm counts + surprise-gated adaptive UCB.</text>
+</svg>
