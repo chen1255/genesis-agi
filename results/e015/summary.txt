@@ -1,0 +1,169 @@
+E015 Real-World 4-Domain 8 KB Budget-Constrained (B=25%) & Delayed (D=10) HITL Selective Abstention Summary
+===========================================================================================================
+State Cap: 8192 B | Budget: B=0.25 (init=8, cap=16) | Delay: D=10 | c_rej=0.25, c_err=1.00 | Key-Presence Gate
+DEV lin_dual_shared      : lr=0.6 gamma=0.995 eta=0.025 (macro4=0.22703)
+DEV gated_lin_dual       : lr=0.8 g_f=0.96 eta=0.03 (macro4=0.21585)
+DEV nl_dual_shared       : lr=1.0 lam0=2.5 eta=0.02 (macro4=0.24737)
+DEV gated_dual_abst      : lr_nl=1.0 lam0=2.0 eta=0.03 (macro4=0.20415)
+
+--- HELD-OUT TEST: COVTYPE (60x400=24000 steps, C=7, d=12, B=25%, D=10) ---
+model                      cost  abst%  stv% selAcc%   brier   lam  peakB       w_L/w_C/w_E
+never_abstain_modrep    0.12067   0.00   0.0   87.93  0.0643  0.00   3134  0.24/ 0.57/ 0.19
+periodic_25_modrep      0.15221  25.00   0.0   88.04  0.0768  0.00   3134  0.21/ 0.60/ 0.19
+lin_dual_shared         0.13593  15.60   0.2   88.52  0.1078  0.12    465  1.00/ 0.00/ 0.00
+gated_lin_dual          0.12032  16.46   0.0   90.52  0.0982  0.11    746  1.00/ 0.00/ 0.00
+nl_dual_shared          0.10633  15.30   0.3   91.96  0.0880  0.09   1534  1.00/ 0.00/ 0.00
+nl_dual_per_stream      0.10633  15.30   0.3   91.96  0.0880  0.09   1534  1.00/ 0.00/ 0.00
+gated_off               0.15126  19.95   0.4   87.34  0.1047  0.20    465  1.00/ 0.00/ 0.00
+gated_fixed_chow        0.11103  18.28   8.1   92.01  0.0930  0.00   3150  0.23/ 0.58/ 0.19
+gated_raw_dual          0.10344  14.71   0.0   92.18  0.0859  0.08   3134  0.23/ 0.59/ 0.18
+gated_unmasked_ent      0.10360  14.42   0.1   92.11  0.0865  0.09   3150  0.23/ 0.58/ 0.19
+gated_nocont            0.11424  15.75   0.0   91.11  0.0950  0.10   1588  0.52/ 0.00/ 0.48
+gated_noent             0.10353  14.16   0.0   92.06  0.0868  0.09   2308  0.29/ 0.71/ 0.00
+gated_dual_abst         0.10360  14.42   0.1   92.11  0.0865  0.09   3150  0.23/ 0.58/ 0.19
+oracle_full_budgeted    0.09409  12.77   0.0   92.87  0.0808  0.06   3150  0.22/ 0.57/ 0.21
+
+--- HELD-OUT TEST: RIALTO (50x400=20000 steps, C=10, d=27, B=25%, D=10) ---
+model                      cost  abst%  stv% selAcc%   brier   lam  peakB       w_L/w_C/w_E
+never_abstain_modrep    0.43635   0.00   0.0   56.36  0.1163  0.00   7634  0.29/ 0.18/ 0.53
+periodic_25_modrep      0.31605  25.00   0.0   66.19  0.1272  0.00   7634  0.19/ 0.15/ 0.66
+lin_dual_shared         0.27654  18.21   0.3   71.76  0.1263  0.26   1152  1.00/ 0.00/ 0.00
+gated_lin_dual          0.27172  17.01   0.2   72.38  0.1228  0.26   2000  1.00/ 0.00/ 0.00
+nl_dual_shared          0.30969  19.41   0.5   67.59  0.1337  0.30   3100  1.00/ 0.00/ 0.00
+nl_dual_per_stream      0.30969  19.41   0.5   67.59  0.1337  0.30   3100  1.00/ 0.00/ 0.00
+gated_off               0.30262  18.47   0.2   68.55  0.1380  0.27   1152  1.00/ 0.00/ 0.00
+gated_fixed_chow        0.26188  17.79  30.9   73.56  0.1150  0.00   7650  0.20/ 0.14/ 0.66
+gated_raw_dual          0.26119  21.77   0.2   73.57  0.1348  0.30   7634  0.19/ 0.15/ 0.66
+gated_unmasked_ent      0.25045  16.90   0.2   74.95  0.1196  0.24   7650  0.19/ 0.14/ 0.67
+gated_nocont            0.24855  17.04   0.2   75.17  0.1179  0.24   3622  0.28/ 0.00/ 0.72
+gated_noent             0.27826  17.91   0.2   71.56  0.1224  0.27   6028  0.72/ 0.28/ 0.00
+gated_dual_abst         0.25045  16.90   0.2   74.95  0.1196  0.24   7650  0.19/ 0.14/ 0.67
+oracle_full_budgeted    0.23342  16.29   0.3   76.98  0.1112  0.23   7650  0.16/ 0.13/ 0.70
+
+--- HELD-OUT TEST: INSECTS (70x400=28000 steps, C=6, d=33, B=25%, D=10) ---
+model                      cost  abst%  stv% selAcc%   brier   lam  peakB       w_L/w_C/w_E
+never_abstain_modrep    0.29304   0.00   0.0   70.70  0.1645  0.00   5538  0.66/ 0.34/ 0.00
+periodic_25_modrep      0.27082  25.00   0.0   72.22  0.1680  0.00   5538  0.69/ 0.31/ 0.00
+lin_dual_shared         0.22853  22.18   0.1   77.76  0.1719  0.17    972  1.00/ 0.00/ 0.00
+gated_lin_dual          0.22055  21.88   0.0   78.77  0.1663  0.16   1592  1.00/ 0.00/ 0.00
+nl_dual_shared          0.29076  21.88   0.2   69.78  0.1913  0.26   2276  1.00/ 0.00/ 0.00
+nl_dual_per_stream      0.28530  21.95   0.0   70.48  0.1905  0.25   2276  1.00/ 0.00/ 0.00
+gated_off               0.36085  22.48   0.1   60.70  0.2032  0.34    972  1.00/ 0.00/ 0.00
+gated_fixed_chow        0.23747  22.10  32.9   76.61  0.1657  0.00   5554  0.70/ 0.30/ 0.00
+gated_raw_dual          0.21886  21.79   0.0   78.98  0.1680  0.15   5538  0.68/ 0.32/ 0.00
+gated_unmasked_ent      0.21852  21.72   0.0   79.02  0.1658  0.16   5554  0.67/ 0.28/ 0.06
+gated_nocont            0.22135  21.95   0.0   78.67  0.1668  0.16   2702  1.00/ 0.00/ 0.00
+gated_noent             0.21948  21.68   0.0   78.90  0.1657  0.16   4444  0.68/ 0.32/ 0.00
+gated_dual_abst         0.21948  21.68   0.0   78.90  0.1657  0.16   5554  0.68/ 0.32/ 0.00
+oracle_full_budgeted    0.22206  21.64   0.0   78.57  0.1685  0.15   5554  0.72/ 0.28/ 0.00
+
+--- HELD-OUT TEST: GASDRIFT (24x400=9600 steps, C=6, d=32, B=25%, D=10) ---
+model                      cost  abst%  stv% selAcc%   brier   lam  peakB       w_L/w_C/w_E
+never_abstain_modrep    0.18563   0.00   0.0   81.44  0.0948  0.00   5404  0.57/ 0.43/ 0.00
+periodic_25_modrep      0.18510  25.00   0.0   83.65  0.0952  0.00   5404  0.56/ 0.44/ 0.00
+lin_dual_shared         0.13065  20.51   0.1   90.01  0.1113  0.09    946  1.00/ 0.00/ 0.00
+gated_lin_dual          0.11479  19.25   0.0   91.74  0.0974  0.10   1548  1.00/ 0.00/ 0.00
+nl_dual_shared          0.16000  21.62   0.2   86.48  0.1299  0.14   2232  1.00/ 0.00/ 0.00
+nl_dual_per_stream      0.16219  21.58   0.6   86.20  0.1302  0.14   2232  1.00/ 0.00/ 0.00
+gated_off               0.32872  24.61   0.1   64.56  0.2190  0.28    946  1.00/ 0.00/ 0.00
+gated_fixed_chow        0.11758  19.66   7.7   91.48  0.0916  0.00   5420  0.55/ 0.45/ 0.00
+gated_raw_dual          0.10672  22.15   0.0   93.40  0.0974  0.15   5404  0.53/ 0.47/ 0.00
+gated_unmasked_ent      0.10779  18.91   0.0   92.54  0.0917  0.09   5420  0.48/ 0.41/ 0.10
+gated_nocont            0.11154  19.11   0.0   92.12  0.0966  0.08   2640  1.00/ 0.00/ 0.00
+gated_noent             0.10591  18.53   0.0   92.69  0.0897  0.09   4328  0.56/ 0.44/ 0.00
+gated_dual_abst         0.10591  18.53   0.0   92.69  0.0897  0.09   5420  0.56/ 0.44/ 0.00
+oracle_full_budgeted    0.10622  18.74   0.1   92.69  0.0905  0.08   5420  0.53/ 0.47/ 0.00
+
+--- MACRO-4 AVERAGE ACROSS ALL 4 REAL PHYSICAL DOMAINS (covtype + rialto + insects + gasdrift) ---
+model                  macro4_cost  abst%  stv% selAcc%   brier  max_B  avg_ops
+never_abstain_modrep       0.25892   0.00   0.0   74.11  0.1100   7634  22057.0
+periodic_25_modrep         0.23105  25.00   0.0   77.53  0.1168   7634  22057.0
+lin_dual_shared            0.19291  19.13   0.2   82.01  0.1293   1152   2745.5
+gated_lin_dual             0.18185  18.65   0.1   83.35  0.1212   2000   5491.0
+nl_dual_shared             0.21669  19.55   0.3   78.96  0.1357   3100   7343.0
+nl_dual_per_stream         0.21588  19.56   0.4   79.06  0.1356   3100   7343.0
+gated_off                  0.28586  21.38   0.2   70.28  0.1662   1152   2745.5
+gated_fixed_chow           0.18199  19.46  19.9   83.41  0.1163   7650  22057.0
+gated_raw_dual             0.17255  20.10   0.1   84.53  0.1215   7634  22057.0
+gated_unmasked_ent         0.17009  17.99   0.1   84.65  0.1159   7650  22057.0
+gated_nocont               0.17392  18.46   0.1   84.27  0.1190   3622   8338.0
+gated_noent                0.17680  18.07   0.1   83.80  0.1161   6028  19210.0
+gated_dual_abst            0.16986  17.88   0.1   84.66  0.1154   7650  22057.0
+oracle_full_budgeted       0.16395  17.36   0.1   85.28  0.1127   7650  22057.0
+
+Budgeted (25%, D=10) Cost Savings: vs never_abstain=34.40% | vs periodic_25=26.48% | gap vs budgeted_oracle=+0.00591
+
+--- PAIRED BLOCK COMPARISONS (gated_dual_abst - baseline; NEGATIVE dCost favors gated_dual_abst) ---
+  vs never_abstain_modrep   [covtype ] dCost=-0.01706 [-0.03212,-0.00200] W/T/L=29/ 1/30
+  vs never_abstain_modrep   [rialto  ] dCost=-0.18590 [-0.21033,-0.16147] W/T/L=49/ 1/ 0
+  vs never_abstain_modrep   [insects ] dCost=-0.07355 [-0.08254,-0.06456] W/T/L=65/ 0/ 5
+  vs never_abstain_modrep   [gasdrift] dCost=-0.07971 [-0.09870,-0.06073] W/T/L=24/ 0/ 0
+  vs never_abstain_modrep   [MACRO-4 ] dCost=-0.08906 [-0.09795,-0.08017]
+  vs periodic_25_modrep     [covtype ] dCost=-0.04860 [-0.05310,-0.04411] W/T/L=60/ 0/ 0
+  vs periodic_25_modrep     [rialto  ] dCost=-0.06560 [-0.07682,-0.05438] W/T/L=45/ 0/ 5
+  vs periodic_25_modrep     [insects ] dCost=-0.05134 [-0.05532,-0.04736] W/T/L=70/ 0/ 0
+  vs periodic_25_modrep     [gasdrift] dCost=-0.07919 [-0.08644,-0.07194] W/T/L=24/ 0/ 0
+  vs periodic_25_modrep     [MACRO-4 ] dCost=-0.06118 [-0.06485,-0.05752]
+  vs lin_dual_shared        [covtype ] dCost=-0.03232 [-0.03819,-0.02645] W/T/L=58/ 0/ 2
+  vs lin_dual_shared        [rialto  ] dCost=-0.02609 [-0.03317,-0.01900] W/T/L=49/ 0/ 1
+  vs lin_dual_shared        [insects ] dCost=-0.00904 [-0.01270,-0.00539] W/T/L=52/ 2/16
+  vs lin_dual_shared        [gasdrift] dCost=-0.02474 [-0.03218,-0.01730] W/T/L=22/ 0/ 2
+  vs lin_dual_shared        [MACRO-4 ] dCost=-0.02305 [-0.02614,-0.01995]
+  vs gated_lin_dual         [covtype ] dCost=-0.01672 [-0.02072,-0.01272] W/T/L=52/ 1/ 7
+  vs gated_lin_dual         [rialto  ] dCost=-0.02128 [-0.02871,-0.01384] W/T/L=40/ 0/10
+  vs gated_lin_dual         [insects ] dCost=-0.00107 [-0.00344,+0.00130] W/T/L=38/ 2/30
+  vs gated_lin_dual         [gasdrift] dCost=-0.00888 [-0.01423,-0.00353] W/T/L=17/ 1/ 6
+  vs gated_lin_dual         [MACRO-4 ] dCost=-0.01199 [-0.01455,-0.00942]
+  vs nl_dual_shared         [covtype ] dCost=-0.00273 [-0.00665,+0.00119] W/T/L=32/ 0/28
+  vs nl_dual_shared         [rialto  ] dCost=-0.05924 [-0.07108,-0.04739] W/T/L=48/ 0/ 2
+  vs nl_dual_shared         [insects ] dCost=-0.07128 [-0.07959,-0.06296] W/T/L=66/ 1/ 3
+  vs nl_dual_shared         [gasdrift] dCost=-0.05409 [-0.06477,-0.04341] W/T/L=24/ 0/ 0
+  vs nl_dual_shared         [MACRO-4 ] dCost=-0.04683 [-0.05144,-0.04223]
+  vs nl_dual_per_stream     [covtype ] dCost=-0.00273 [-0.00665,+0.00119] W/T/L=32/ 0/28
+  vs nl_dual_per_stream     [rialto  ] dCost=-0.05924 [-0.07108,-0.04739] W/T/L=48/ 0/ 2
+  vs nl_dual_per_stream     [insects ] dCost=-0.06582 [-0.07428,-0.05737] W/T/L=66/ 2/ 2
+  vs nl_dual_per_stream     [gasdrift] dCost=-0.05628 [-0.06711,-0.04544] W/T/L=24/ 0/ 0
+  vs nl_dual_per_stream     [MACRO-4 ] dCost=-0.04602 [-0.05066,-0.04138]
+  vs gated_fixed_chow       [covtype ] dCost=-0.00743 [-0.01076,-0.00410] W/T/L=42/ 2/16
+  vs gated_fixed_chow       [rialto  ] dCost=-0.01143 [-0.02006,-0.00279] W/T/L=30/ 2/18
+  vs gated_fixed_chow       [insects ] dCost=-0.01799 [-0.02201,-0.01397] W/T/L=57/ 2/11
+  vs gated_fixed_chow       [gasdrift] dCost=-0.01167 [-0.01810,-0.00523] W/T/L=17/ 0/ 7
+  vs gated_fixed_chow       [MACRO-4 ] dCost=-0.01213 [-0.01512,-0.00914]
+  vs gated_raw_dual         [covtype ] dCost=+0.00017 [-0.00251,+0.00285] W/T/L=32/ 3/25
+  vs gated_raw_dual         [rialto  ] dCost=-0.01074 [-0.01594,-0.00553] W/T/L=39/ 0/11
+  vs gated_raw_dual         [insects ] dCost=+0.00062 [-0.00157,+0.00282] W/T/L=28/ 2/40
+  vs gated_raw_dual         [gasdrift] dCost=-0.00081 [-0.00524,+0.00362] W/T/L=13/ 1/10
+  vs gated_raw_dual         [MACRO-4 ] dCost=-0.00269 [-0.00460,-0.00077]
+  vs gated_unmasked_ent     [covtype ] dCost=+0.00000 [+0.00000,+0.00000] W/T/L= 0/60/ 0
+  vs gated_unmasked_ent     [rialto  ] dCost=+0.00000 [+0.00000,+0.00000] W/T/L= 0/50/ 0
+  vs gated_unmasked_ent     [insects ] dCost=+0.00096 [-0.00151,+0.00344] W/T/L=34/ 5/31
+  vs gated_unmasked_ent     [gasdrift] dCost=-0.00188 [-0.00663,+0.00288] W/T/L=13/ 0/11
+  vs gated_unmasked_ent     [MACRO-4 ] dCost=-0.00023 [-0.00157,+0.00111]
+  vs gated_nocont           [covtype ] dCost=-0.01064 [-0.01475,-0.00652] W/T/L=48/ 0/12
+  vs gated_nocont           [rialto  ] dCost=+0.00190 [-0.00348,+0.00728] W/T/L=22/ 2/26
+  vs gated_nocont           [insects ] dCost=-0.00187 [-0.00412,+0.00038] W/T/L=36/ 4/30
+  vs gated_nocont           [gasdrift] dCost=-0.00563 [-0.01150,+0.00025] W/T/L=16/ 1/ 7
+  vs gated_nocont           [MACRO-4 ] dCost=-0.00406 [-0.00637,-0.00174]
+  vs gated_noent            [covtype ] dCost=+0.00007 [-0.00276,+0.00291] W/T/L=28/ 1/31
+  vs gated_noent            [rialto  ] dCost=-0.02781 [-0.03521,-0.02042] W/T/L=44/ 0/ 6
+  vs gated_noent            [insects ] dCost=+0.00000 [+0.00000,+0.00000] W/T/L= 0/70/ 0
+  vs gated_noent            [gasdrift] dCost=+0.00000 [+0.00000,+0.00000] W/T/L= 0/24/ 0
+  vs gated_noent            [MACRO-4 ] dCost=-0.00693 [-0.00892,-0.00495]
+  vs gated_off              [covtype ] dCost=-0.04766 [-0.05691,-0.03840] W/T/L=58/ 1/ 1
+  vs gated_off              [rialto  ] dCost=-0.05217 [-0.06575,-0.03860] W/T/L=45/ 0/ 5
+  vs gated_off              [insects ] dCost=-0.14137 [-0.15453,-0.12820] W/T/L=68/ 1/ 1
+  vs gated_off              [gasdrift] dCost=-0.22281 [-0.24641,-0.19921] W/T/L=24/ 0/ 0
+  vs gated_off              [MACRO-4 ] dCost=-0.11600 [-0.12391,-0.10810]
+  vs oracle_full_budgeted   [covtype ] dCost=+0.00951 [+0.00677,+0.01226] W/T/L= 6/ 1/53
+  vs oracle_full_budgeted   [rialto  ] dCost=+0.01702 [+0.00827,+0.02578] W/T/L=13/ 1/36
+  vs oracle_full_budgeted   [insects ] dCost=-0.00258 [-0.00559,+0.00043] W/T/L=42/ 5/23
+  vs oracle_full_budgeted   [gasdrift] dCost=-0.00031 [-0.00504,+0.00442] W/T/L=10/ 1/13
+  vs oracle_full_budgeted   [MACRO-4 ] dCost=+0.00591 [+0.00322,+0.00860]
+
+--- PRE-REGISTERED CRITERIA EVALUATION ---
+C0 8KB cap (7650B), hard 25% budget (OK) & 3 anchors (4 streams): PASS
+C1 vs gated_lin_dual (macro4 hi<0, >=3/4<0, max<=+0.003): macro4=-0.01199 [-0.01455,-0.00942] (cov=-0.01672, ria=-0.02128, ins=-0.00107, gas=-0.00888) -> PASS
+C2 vs nl_dual_shared (macro4 hi<0, each<=+0.005): macro4=-0.04683 [-0.05144,-0.04223] (cov=-0.00273, ria=-0.05924, ins=-0.07128, gas=-0.05409) -> PASS
+C3 Online Dual vs gated_fixed_chow (macro4 hi<0 & starved lower): macro4=-0.01213 [-0.01512,-0.00914], starved=0.08% vs 19.88% -> PASS
+C4 Dual NL Ablations (nocont M4&cov hi<0 AND noent M4&ria hi<0): nocont M4=-0.00406[hi=-0.00174] cov=-0.01064[hi=-0.00652]; noent M4=-0.00693[hi=-0.00495] ria=-0.02781[hi=-0.02042] -> PASS
+OVERALL VERDICT: PASS
