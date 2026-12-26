@@ -1,0 +1,91 @@
+{
+  "budget_per_human": [
+    0.1,
+    0.1,
+    0.05
+  ],
+  "cost_review_by_human": [
+    0.15,
+    0.15,
+    0.55
+  ],
+  "gated_lin_tier3_l2d": {
+    "dev_macro4_cost": 0.453329,
+    "dev_per_dataset": {
+      "covtype": 0.54485,
+      "gasdrift": 0.254417,
+      "insects": 0.509808,
+      "rialto": 0.50424
+    },
+    "eta_i": 0.008,
+    "gamma_lf": 0.96,
+    "lr_lin": 1.2
+  },
+  "gated_tier3_l2d_pi": {
+    "dev_macro4_cost": 0.399548,
+    "dev_per_dataset": {
+      "covtype": 0.440867,
+      "gasdrift": 0.183812,
+      "insects": 0.499142,
+      "rialto": 0.47437
+    },
+    "eta_i": 0.008,
+    "lam0_nl": 2.0,
+    "lr_nl": 1.0
+  },
+  "human_delay": 10,
+  "lin_tier3_l2d_pi": {
+    "dev_macro4_cost": 0.478174,
+    "dev_per_dataset": {
+      "covtype": 0.595925,
+      "gasdrift": 0.252937,
+      "insects": 0.516725,
+      "rialto": 0.54711
+    },
+    "eta_i": 0.018,
+    "gamma": 0.995,
+    "lr": 0.6
+  },
+  "m_humans": 3,
+  "nl_tier3_l2d_per_stream": {
+    "covtype": {
+      "dev_cost": 0.485583,
+      "eta_i": 0.02,
+      "lam0": 2.5,
+      "lr": 1.0
+    },
+    "gasdrift": {
+      "dev_cost": 0.254396,
+      "eta_i": 0.008,
+      "lam0": 2.5,
+      "lr": 1.0
+    },
+    "insects": {
+      "dev_cost": 0.731375,
+      "eta_i": 0.008,
+      "lam0": 2.5,
+      "lr": 1.0
+    },
+    "rialto": {
+      "dev_cost": 0.5672,
+      "eta_i": 0.02,
+      "lam0": 2.5,
+      "lr": 1.0
+    }
+  },
+  "nl_tier3_l2d_shared": {
+    "dev_macro4_cost": 0.521908,
+    "dev_per_dataset": {
+      "covtype": 0.50385,
+      "gasdrift": 0.254396,
+      "insects": 0.731375,
+      "rialto": 0.59801
+    },
+    "eta_i": 0.008,
+    "lam0": 2.5,
+    "lr": 1.0
+  },
+  "protocol": "E019",
+  "shift_period": 1600,
+  "state_cap_bytes": 8192
+}

@@ -130,6 +130,18 @@ jobs:
       - name: Ensure working tree stayed clean
         run: git diff --exit-code -- results docs/assets
 
+  verify-multiclass-19:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify E019 archived results (read-only)
+        run: python3 -m genesis.e019 --check
+      - name: Ensure working tree stayed clean
+        run: git diff --exit-code -- results docs/assets
+
 
 
 
