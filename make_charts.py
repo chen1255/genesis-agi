@@ -3513,6 +3513,261 @@ def render_e017_l2d_svg(models, paired):
     return "\n".join(el) + "\n"
 
 
+def _parse_e018_summary(path=Path("results/e018/summary.txt")):
+    section = None
+    models = {"covtype": {}, "rialto": {}, "insects": {}, "gasdrift": {}, "macro": {}}
+    paired = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if s.startswith("--- HELD-OUT TEST: COVTYPE"):
+            section = "covtype"
+            continue
+        if s.startswith("--- HELD-OUT TEST: RIALTO"):
+            section = "rialto"
+            continue
+        if s.startswith("--- HELD-OUT TEST: INSECTS"):
+            section = "insects"
+            continue
+        if s.startswith("--- HELD-OUT TEST: GASDRIFT"):
+            section = "gasdrift"
+            continue
+        if s.startswith("--- MACRO-4 AVERAGE"):
+            section = "macro"
+            continue
+        if s.startswith("--- PAIRED BLOCK"):
+            section = "paired"
+            continue
+        if s.startswith("--- PRE-REGISTERED"):
+            section = "criteria"
+            continue
+        if not s or s.startswith("model ") or s.startswith("Multi-Human "):
+            continue
+        if section in ("covtype", "rialto", "insects", "gasdrift"):
+            parts = s.split()
+            if len(parts) >= 10 and parts[0] != "model":
+                m = parts[0]
+                wt_str = "".join(parts[9:]).replace(" ", "")
+                wl, wc, we = (float(v) for v in wt_str.split("/"))
+                models[section][m] = {
+                    "cost": float(parts[1]),
+                    "def": float(parts[2]),
+                    "right": float(parts[3]),
+                    "lSpec": float(parts[4]),
+                    "lWeak": float(parts[5]),
+                    "stv": float(parts[6]),
+                    "cmiss": float(parts[7]),
+                    "peak_B": int(parts[8]),
+                    "w_lin": wl,
+                    "w_cont": wc,
+                    "w_ent": we,
+                }
+        elif section == "macro":
+            parts = s.split()
+            if len(parts) == 10 and parts[0] != "model":
+                models["macro"][parts[0]] = {
+                    "cost": float(parts[1]),
+                    "def": float(parts[2]),
+                    "right": float(parts[3]),
+                    "lSpec": float(parts[4]),
+                    "lWeak": float(parts[5]),
+                    "sep": float(parts[6]),
+                    "stv": float(parts[7]),
+                    "cmiss": float(parts[8]),
+                    "peak_B": int(parts[9]),
+                }
+        elif section == "paired" and s.startswith("vs "):
+            br_l = s.index("[")
+            br_r = s.index("]", br_l)
+            target = s[3:br_l].strip()
+            scope = s[br_l + 1 : br_r].strip().lower()
+            rest = s[br_r + 1 :].strip()
+            dc_tok = rest.split("dCost=")[1]
+            diff = float(dc_tok.split()[0])
+            ci_l = dc_tok.index("[")
+            ci_r = dc_tok.index("]", ci_l)
+            lo_s, hi_s = dc_tok[ci_l + 1 : ci_r].split(",")
+            wtl = ""
+            if "W/T/L=" in dc_tok:
+                wtl = dc_tok.split("W/T/L=")[1].strip().replace(" ", "")
+            paired[target, scope] = (diff, float(lo_s), float(hi_s), wtl)
+    return models, paired
+
+
+def render_e018_multi_l2d_svg(models, paired):
+    W, H = 1080, 868
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="system-ui, -apple-system, sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W/2:.1f}" y="27" text-anchor="middle" font-size="15.0" font-weight="700" fill="#212529">E018 4-Domain 8 KB Heterogeneous Multi-Human Specialist Routing (M=2 Swap /1600st)</text>',
+        f'<text x="{W/2:.1f}" y="46" text-anchor="middle" font-size="10.3" fill="#495057">81,600 Held-Out Steps · #1 Causal (0.33919) · Crushes E016 &amp; E017 Scalar · Honest Verdict: FAIL (4/5 PASS; C3 fixed_chow CI +0.0044)</text>',
+    ]
+
+    dot_models = [
+        ("periodic_30_rr", "periodic_30_rr", "#868e96"),
+        ("nl_multi_l2d_shared", "nl_multi (joint)", "#c92a2a"),
+        ("e016_naive_humans", "E016 naive (η≡0)", "#d9480f"),
+        ("gated_denoise_only", "denoise_only", "#e8590c"),
+        ("e017_scalar_humans", "E017 scalar (η_m)", "#f08c00"),
+        ("gated_static_comp", "static_comp (γ=1)", "#ae3ec9"),
+        ("gated_lin_multi_l2d", "gated_lin (dim)", "#1c7ed6"),
+        ("gated_defer_only", "defer_only (no EM)", "#0b7285"),
+        ("gated_fixed_chow", "fixed_chow (λ≡0)", "#7950f2"),
+        ("gated_multi_l2d_pi", "gated_multi_l2d (#1)", "#2b8a3e"),
+        ("oracle_specialist_router", "oracle_spec*", "#212529"),
+    ]
+    panels = [
+        ("covtype", "A. COVTYPE (24k, C=7)", 142, 348, 0.245, 0.455, [0.26, 0.32, 0.38, 0.44]),
+        ("rialto", "B. RIALTO (20k, C=10)", 374, 582, 0.340, 0.542, [0.36, 0.42, 0.48, 0.54]),
+        ("insects", "C. INSECTS (28k, C=6)", 608, 816, 0.370, 0.735, [0.40, 0.50, 0.60, 0.70]),
+        ("gasdrift", "D. GASDRIFT (9.6k, C=6)", 842, 1054, 0.230, 0.540, [0.25, 0.34, 0.43, 0.52]),
+    ]
+    top_y = 74
+    row_h = 22.5
+    ph = len(dot_models) * row_h + 12
+    for pi, (ds, title, lx, rx, xmin, xmax, ticks) in enumerate(panels):
+        pw = rx - lx
+        el.append(f'<text x="{(lx + rx)/2:.1f}" y="{top_y - 8}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#212529">{html.escape(title)}</text>')
+        el.append(f'<rect x="{lx}" y="{top_y}" width="{pw}" height="{ph}" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>')
+        for tv in ticks:
+            gx = lx + (tv - xmin) / (xmax - xmin) * pw
+            el.append(f'<line x1="{gx:.1f}" y1="{top_y}" x2="{gx:.1f}" y2="{top_y+ph}" stroke="#e9ecef" stroke-width="1"/>')
+            el.append(f'<text x="{gx:.1f}" y="{top_y+ph+13}" text-anchor="middle" font-size="8.5" fill="#495057">{tv:.2f}</text>')
+        sc_x = lx + (models[ds]["e017_scalar_humans"]["cost"] - xmin) / (xmax - xmin) * pw
+        el.append(f'<line x1="{sc_x:.1f}" y1="{top_y}" x2="{sc_x:.1f}" y2="{top_y+ph}" stroke="#f08c00" stroke-width="1.0" stroke-dasharray="2,3" opacity="0.75"/>')
+        orc_x = lx + (models[ds]["oracle_specialist_router"]["cost"] - xmin) / (xmax - xmin) * pw
+        el.append(f'<line x1="{orc_x:.1f}" y1="{top_y}" x2="{orc_x:.1f}" y2="{top_y+ph}" stroke="#212529" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.65"/>')
+
+        for i, (m, label, col) in enumerate(dot_models):
+            val = models[ds][m]["cost"]
+            cy = top_y + 14 + i * row_h
+            if pi == 0:
+                fw = "700" if m == "gated_multi_l2d_pi" else "500"
+                tcol = col if m == "gated_multi_l2d_pi" else "#212529"
+                el.append(f'<text x="{lx - 6}" y="{cy + 3.0:.1f}" text-anchor="end" font-size="9.0" font-weight="{fw}" fill="{tcol}">{html.escape(label)}</text>')
+            clamped = max(xmin, min(xmax, val))
+            px = lx + (clamped - xmin) / (xmax - xmin) * pw
+            el.append(f'<line x1="{lx:.1f}" y1="{cy:.1f}" x2="{px:.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="1.8" opacity="0.55"/>')
+            rad = 4.5 if m == "gated_multi_l2d_pi" else 3.2
+            stroke = "#212529" if m == "gated_multi_l2d_pi" else "#ffffff"
+            el.append(f'<circle cx="{px:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="{col}" stroke="{stroke}" stroke-width="1.1"/>')
+            val_txt = f"{val:.4f}"
+            if px > rx - 46:
+                el.append(f'<text x="{px - 6:.1f}" y="{cy + 2.9:.1f}" text-anchor="end" font-size="8.0" font-weight="600" fill="#212529">{val_txt}</text>')
+            else:
+                el.append(f'<text x="{px + 6:.1f}" y="{cy + 2.9:.1f}" text-anchor="start" font-size="8.0" font-weight="600" fill="#212529">{val_txt}</text>')
+
+    el.append(
+        f'<text x="{W/2:.1f}" y="{top_y + ph + 28}" text-anchor="middle" font-size="8.9" fill="#6c757d">'
+        f'Zoomed Multi-Specialist Total Cost (Lower/Left = Better) · Dashed gold = E017 scalar champion · Dashed black = *oracle_spec (true η_mk) · '
+        f'never_abstain: 0.320 / 0.565 / 0.751 / 0.444'
+        f'</text>'
+    )
+
+    # Bottom Left (Panel E): Paired 95% CI Forest Plot
+    fx0, fy0, fw, fh = 228, 404, 252, 334
+    fmin, fmax = -0.240, 0.025
+
+    def fx(v):
+        return fx0 + (v - fmin) / (fmax - fmin) * fw
+
+    el.append(f'<text x="316" y="{fy0 - 9}" text-anchor="middle" font-size="11.3" font-weight="700" fill="#212529">E. Block-Paired 95% CI ΔCost (gated_multi_l2d − ref, &lt;0 Wins)</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fx(0.0) - fx0:.1f}" height="{fh}" fill="#ebfbee" opacity="0.65"/>')
+    el.append(f'<rect x="{fx(0.0):.1f}" y="{fy0}" width="{fx0 + fw - fx(0.0):.1f}" height="{fh}" fill="#fff5f5" opacity="0.55"/>')
+    for xv in (-0.21, -0.14, -0.07, 0.00):
+        gx = fx(xv)
+        is0 = abs(xv) < 1e-9
+        el.append(f'<line x1="{gx:.1f}" y1="{fy0}" x2="{gx:.1f}" y2="{fy0+fh}" stroke="{"#212529" if is0 else "#e9ecef"}" stroke-width="{"1.4" if is0 else "1"}"{" stroke-dasharray=\"4,3\"" if is0 else ""}/>')
+        el.append(f'<text x="{gx:.1f}" y="{fy0+fh+14}" text-anchor="middle" font-size="8.8" fill="#495057">{xv:+.2f}</text>')
+    el.append(f'<rect x="{fx0}" y="{fy0}" width="{fw}" height="{fh}" fill="none" stroke="#adb5bd" stroke-width="1"/>')
+
+    forest_rows = [
+        ("C0: MACRO4 vs periodic_30_rr", "periodic_30_rr", "macro-4"),
+        ("C0: MACRO4 vs lin_multi_l2d", "lin_multi_l2d_pi", "macro-4"),
+        ("C1: MACRO4 vs gated_lin", "gated_lin_multi_l2d", "macro-4"),
+        ("C1: MACRO4 vs nl_multi_sh", "nl_multi_l2d_shared", "macro-4"),
+        ("C2a: MACRO4 vs E016 naive", "e016_naive_humans", "macro-4"),
+        ("C2b: MACRO4 vs E017 scalar", "e017_scalar_humans", "macro-4"),
+        ("  ↳ INSECTS vs E017 scalar", "e017_scalar_humans", "insects"),
+        ("C2c: MACRO4 vs defer_only", "gated_defer_only", "macro-4"),
+        ("C2d: MACRO4 vs denoise_only", "gated_denoise_only", "macro-4"),
+        ("C3a: MACRO4 vs static_comp", "gated_static_comp", "macro-4"),
+        ("C3b: MACRO4 vs fixed_chow ✗", "gated_fixed_chow", "macro-4"),
+        ("  ↳ INSECTS PI vs fixed_chow", "gated_fixed_chow", "insects"),
+        ("C4a: MACRO4 vs nocont", "gated_nocont", "macro-4"),
+        ("C4b: MACRO4 vs noent", "gated_noent", "macro-4"),
+        ("Abl: MACRO4 vs no_lcb", "gated_no_lcb", "macro-4"),
+    ]
+    step_y = fh / len(forest_rows)
+    for i, (lbl, target, scope) in enumerate(forest_rows):
+        cy = fy0 + (i + 0.5) * step_y
+        diff, lo, hi, wtl = paired[target, scope]
+        col = "#2b8a3e" if hi < 0.0 else ("#e67700" if lo <= 0.0 else "#c92a2a")
+        el.append(f'<text x="{fx0 - 7}" y="{cy + 3.1:.1f}" text-anchor="end" font-size="8.5" font-weight="600" fill="#212529">{html.escape(lbl)}</text>')
+        el.append(f'<line x1="{fx(max(fmin, lo)):.1f}" y1="{cy:.1f}" x2="{fx(min(fmax, hi)):.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.0"/>')
+        el.append(f'<line x1="{fx(max(fmin, lo)):.1f}" y1="{cy - 3.0:.1f}" x2="{fx(max(fmin, lo)):.1f}" y2="{cy + 3.0:.1f}" stroke="{col}" stroke-width="1.4"/>')
+        el.append(f'<line x1="{fx(min(fmax, hi)):.1f}" y1="{cy - 3.0:.1f}" x2="{fx(min(fmax, hi)):.1f}" y2="{cy + 3.0:.1f}" stroke="{col}" stroke-width="1.4"/>')
+        el.append(f'<circle cx="{fx(max(fmin, min(fmax, diff))):.1f}" cy="{cy:.1f}" r="3.1" fill="{col}"/>')
+        wtl_str = f" ({wtl})" if wtl else ""
+        el.append(f'<text x="{fx0 + fw + 6}" y="{cy + 3.1:.1f}" font-size="8.2" font-weight="600" fill="{col}">{diff:+.4f}{wtl_str}</text>')
+
+    # Bottom Right (Panel F): Quadruple Specialist Victory + Honest C3 Root-Cause Postmortem
+    dx0, dy0, dw, dh = 626, 404, 428, 334
+    el.append(f'<text x="{dx0 + dw/2:.1f}" y="{dy0 - 9}" text-anchor="middle" font-size="11.3" font-weight="700" fill="#212529">F. Specialist Discovery Wins (C2) &amp; Honest C3 Postmortem</text>')
+    el.append(f'<rect x="{dx0}" y="{dy0}" width="{dw}" height="{dh}" rx="6" fill="#fff9db" stroke="#e67700" stroke-width="1.1"/>')
+    notes = [
+        ("1. Quadruple Specialist Breakthrough (C2 PASS, #1 Causal!)", "#2b8a3e", True),
+        ("• vs E016 naive: −0.0707 (10.7× SE, 4/4 sig, −17.24%)", "#212529", False),
+        ("• vs E017 scalar: −0.0352 (6.9× SE; rght 49.4%→60.4% +11pp)", "#212529", False),
+        ("• vs defer_only (EM): −0.0120 | vs denoise (route): −0.0495", "#212529", False),
+        ("• vs static_comp (swap): −0.0190 (early-shift −0.0307!)", "#212529", False),
+        ("2. Zero-ULP Lazy Entity Gating Restored (C4 PASS)", "#087f5b", True),
+        ("insects (0/70/0) & gasdrift (0/24/0) hit EXACT +0.00000 tax", "#212529", False),
+        ("while rialto wins −0.0195 & nocont wins −0.0172 (cov −.0353).", "#212529", False),
+        ("3. Root Cause 1 (C3 FAIL: fixed_chow CI +0.0044)", "#c92a2a", True),
+        ("PI cuts starvation 213× (14.89%→0.07%) & wins insects −0.0267,", "#212529", False),
+        ("but on gasdrift (+0.0118) per-desk λ_m causes CROSS-ROUTING", "#212529", False),
+        ("SPILLOVER: busy right specialist's λ_m spikes, diverting bursts", "#212529", False),
+        ("to the idle 50%-error WRONG specialist (rght 61.9%→56.7%)!", "#212529", False),
+        ("4. Root Cause 2 (LCB Explore/Exploit Trade-off)", "#e67700", True),
+        ("LCB speeds early post-swap recovery (−0.0113 vs no_lcb),", "#212529", False),
+        ("but step-clock idle decay over-probes rare classes on covtype", "#212529", False),
+        ("(+0.0179; no_lcb beats oracle_spec on covtype: 0.252 < 0.258).", "#212529", False),
+        ("→ E019 fix: decouple specialist choice from queue admission!", "#1c7ed6", True),
+    ]
+    for idx, (txt, col, bold) in enumerate(notes):
+        ny = dy0 + 18 + idx * 17.8
+        fw_n = "700" if bold else "400"
+        el.append(f'<text x="{dx0 + 12}" y="{ny:.1f}" font-size="8.95" font-weight="{fw_n}" fill="{col}">{html.escape(txt)}</text>')
+
+    # Bottom HONEST FAIL Banner (4/5 PASS · #1 Causal)
+    m_gm = models["macro"]["gated_multi_l2d_pi"]
+    m_fc = models["macro"]["gated_fixed_chow"]
+    m_df = models["macro"]["gated_defer_only"]
+    m_st = models["macro"]["gated_static_comp"]
+    m_e7 = models["macro"]["e017_scalar_humans"]
+    m_or = models["macro"]["oracle_specialist_router"]
+    el.append(f'<rect x="36" y="776" width="{W - 72}" height="72" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.3"/>')
+    el.append(
+        f'<text x="{W/2:.1f}" y="796" text-anchor="middle" font-size="11.3" font-weight="700" fill="#c92a2a">'
+        f'Pre-Registered Verdict: FAIL (4/5 PASS: C0, C1, C2, C4 Met; C3 fixed_chow CI +0.0044 — Archived Honestly, #1 Causal)'
+        f'</text>'
+    )
+    el.append(
+        f'<text x="{W/2:.1f}" y="814" text-anchor="middle" font-size="9.4" fill="#212529">'
+        f'Macro-4 Cost: gated_multi_l2d {m_gm["cost"]:.5f} (#1, rght 60.4%, stv 0.07%) &lt; fixed_chow {m_fc["cost"]:.5f} '
+        f'&lt; defer_only {m_df["cost"]:.5f} &lt; static {m_st["cost"]:.5f} &lt; E017 scalar {m_e7["cost"]:.5f} · oracle* {m_or["cost"]:.5f}'
+        f'</text>'
+    )
+    el.append(
+        f'<text x="{W/2:.1f}" y="832" text-anchor="middle" font-size="9.0" fill="#495057">'
+        f'Audit: 3,672 rows 0-diff CSV→summary · 81,600/81,600 bit-exact gated_off · peak 7,966 B ≤ 8 KB · 968 µs/step.'
+        f'</text>'
+    )
+
+    el.append("</svg>")
+    return "\n".join(el) + "\n"
+
+
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     e003 = _parse_e003_summary()
@@ -3547,12 +3802,14 @@ def main():
     (ASSETS / "e016_risk_pi.svg").write_text(render_e016_risk_pi_svg(models16, paired16), encoding="utf-8")
     models17, paired17 = _parse_e017_summary()
     (ASSETS / "e017_l2d.svg").write_text(render_e017_l2d_svg(models17, paired17), encoding="utf-8")
+    models18, paired18 = _parse_e018_summary()
+    (ASSETS / "e018_multi_l2d.svg").write_text(render_e018_multi_l2d_svg(models18, paired18), encoding="utf-8")
     print(
         "Generated docs/assets/e003_pareto.svg, e004_transfer.svg, e005a_bandit.svg, "
         "e005b_world.svg, e006_real.svg, e007_active.svg, e008_decoupled.svg, "
         "e009_modrep.svg, e010_multiclass.svg, e011_bandit.svg, e012_bandit3.svg, "
         "e013_bandit4.svg, e014_abstain.svg, e015_dual.svg, e016_risk_pi.svg, "
-        "and e017_l2d.svg"
+        "e017_l2d.svg, and e018_multi_l2d.svg"
     )
 
 
