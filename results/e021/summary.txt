@@ -1,0 +1,249 @@
+E021 Summary — 8 KB 4-Domain Surplus-Only Conviction-Triggered Conditional Honeypot & De-Biased Tier-3 L2D
+Team: M=3 (H0/H1 c=0.15 B=10% swap/1600st; H2 Chief c=0.55 B=5% eta=2%) | CondHP=120st (tok>=tgt+1, susp>0.14 or h_bar<1.5) | D=10 | Cap=8192 B
+DEV selection (symmetric 12-config grids, Macro-4 mean total cost):
+  lin_tier3_chp_pi        : dev_macro4_cost=0.461931, eta_i=0.01, gamma=0.995, lr=0.6
+  gated_lin_tier3_chp     : dev_macro4_cost=0.447135, eta_i=0.014, gamma_lf=0.96, lr_lin=0.8
+  nl_tier3_chp_shared     : dev_macro4_cost=0.519404, eta_i=0.014, lam0=2.5, lr=1.0
+  gated_tier3_chp_pi      : dev_macro4_cost=0.405378, eta_i=0.008, lam0_nl=1.5, lr_nl=1.3
+
+--- HELD-OUT TEST: COVTYPE (60x400=24000 steps, C=7, d=12, crit={0,6}, M=3 Tier-3 swap/1600st) ---
+model                        cost  h01%  h2% hp2% spRt%  lSp  lWk  h2η  g01   g2  stv% cMiss%  peakB
+never_abstain_argmax      0.32088   0.0  0.0 0.00   0.0 0.12 0.12 0.12 0.50 0.50   0.0  23.89   3450
+periodic_25_rr            0.41954  20.0  5.0 0.00  49.7 0.05 0.37 0.04 0.24 0.28   0.0  25.16   3450
+lin_tier3_chp_pi          0.37476  14.2  3.0 0.02  54.4 0.13 0.37 0.05 0.17 0.16   2.1  19.40    773
+gated_lin_tier3_chp       0.31895  15.1  3.3 0.01  53.2 0.09 0.42 0.05 0.18 0.18   0.8  15.39   1054
+nl_tier3_chp_shared       0.29420  14.1  2.2 0.00  53.9 0.11 0.41 0.08 0.14 0.07   0.4  16.62   1842
+nl_tier3_chp_per_stream   0.28982  13.8  2.6 0.02  54.3 0.10 0.41 0.07 0.14 0.13   0.2  16.09   1842
+gated_off                 0.43191  16.6  2.8 0.01  55.5 0.09 0.39 0.07 0.10 0.08   1.2  22.28    773
+e016_naive_tier3          0.32835  17.1  3.7 0.00  49.8 0.00 0.00 0.00 0.00 0.00   5.5  15.01   3458
+e017_scalar_tier3         0.25343   5.2  1.0 0.00  47.6 0.48 0.55 0.39 1.00 1.00   1.7  12.97   3458
+e018_flat_tier3           0.27155  13.0  2.0 0.00  55.1 0.19 0.43 0.14 0.00 0.00   1.4  14.54   3458
+e019_bma_tier3            0.26935  13.0  2.6 0.00  52.5 0.21 0.39 0.09 0.10 0.13   1.1  14.14   3458
+e020_uncond_hp_tier3      0.25746  12.5  3.2 0.36  55.8 0.14 0.45 0.06 0.17 0.24   1.3  12.79   3458
+gated_no_honeypot         0.26051  12.5  2.9 0.00  56.6 0.16 0.44 0.08 0.19 0.16   1.3  13.31   3458
+gated_static_comp         0.27454  14.5  0.1 0.00  51.7 0.12 0.18 0.50 0.00 0.00   1.2  13.98   3458
+gated_no_chief            0.27099  14.2  0.0 0.00  51.7 0.12 0.39 0.12 0.18 0.50   1.7  13.64   3458
+gated_defer_only          0.29531  15.5  3.4 0.02  55.0 0.09 0.35 0.05 0.20 0.25   2.9  12.43   3458
+gated_denoise_only        0.30107  16.5  3.1 0.00  50.9 0.07 0.35 0.05 0.21 0.35   2.6  15.89   3458
+gated_fixed_chow          0.26937  15.0  3.1 0.00  56.7 0.11 0.42 0.05 0.23 0.16  12.9  12.73   3458
+gated_nocont              0.30816  14.5  3.2 0.02  53.3 0.13 0.42 0.05 0.20 0.15   1.8  15.41   1896
+gated_noent               0.26491  13.6  3.1 0.02  53.5 0.13 0.39 0.05 0.22 0.31   1.3  13.35   2616
+gated_tier3_chp_pi        0.27666  13.5  3.2 0.02  52.6 0.13 0.44 0.06 0.22 0.26   1.5  14.28   3458
+oracle_tier3_router       0.25364  15.2  3.4 0.00  59.5 0.02 0.50 0.02 0.50 0.50   1.6  11.16   3458
+
+--- HELD-OUT TEST: RIALTO (50x400=20000 steps, C=10, d=27, crit={0,9}, M=3 Tier-3 swap/1600st) ---
+model                        cost  h01%  h2% hp2% spRt%  lSp  lWk  h2η  g01   g2  stv% cMiss%  peakB
+never_abstain_argmax      0.52495   0.0  0.0 0.00   0.0 0.12 0.12 0.12 0.50 0.50   0.0  12.15   8082
+periodic_25_rr            0.53715  20.0  5.0 0.00  50.3 0.14 0.30 0.04 0.26 0.92   0.0  18.22   8082
+lin_tier3_chp_pi          0.43051  16.3  3.1 0.06  52.1 0.36 0.43 0.14 0.08 0.61   0.2   6.90   1592
+gated_lin_tier3_chp       0.38717  15.9  3.0 0.06  53.2 0.28 0.36 0.11 0.21 0.69   0.1   5.27   2440
+nl_tier3_chp_shared       0.46171  17.8  3.4 0.06  53.2 0.31 0.40 0.18 0.32 0.37   0.1   7.75   3540
+nl_tier3_chp_per_stream   0.48332  17.9  3.3 0.07  54.3 0.35 0.45 0.21 0.16 0.85   0.1   8.62   3540
+gated_off                 0.45310  16.9  3.2 0.04  54.2 0.30 0.40 0.20 0.23 0.15   0.2   8.60   1592
+e016_naive_tier3          0.43322  19.3  3.7 0.00  49.3 0.00 0.00 0.00 0.00 0.00   0.5   6.53   8090
+e017_scalar_tier3         0.41875  14.1  0.6 0.00  50.0 0.34 0.34 0.36 1.00 1.00   0.9   7.52   8090
+e018_flat_tier3           0.38880  14.8  1.4 0.00  51.8 0.42 0.50 0.51 0.00 0.00   0.1   5.73   8090
+e019_bma_tier3            0.38621  14.5  2.4 0.00  54.4 0.41 0.52 0.27 0.08 0.55   0.2   6.12   8090
+e020_uncond_hp_tier3      0.38081  15.7  3.2 0.29  51.3 0.29 0.36 0.11 0.41 0.81   0.2   5.38   8090
+gated_no_honeypot         0.37635  15.2  2.3 0.00  51.6 0.31 0.40 0.26 0.13 0.62   0.2   5.40   8090
+gated_static_comp         0.38171  14.2  2.5 0.00  47.6 0.42 0.44 0.30 0.00 0.00   0.4   5.30   8090
+gated_no_chief            0.39412  15.6  0.0 0.00  52.1 0.29 0.38 0.12 0.20 0.50   0.2   6.17   8090
+gated_defer_only          0.38964  17.6  3.4 0.02  55.6 0.24 0.34 0.09 0.33 0.78   0.3   5.22   8090
+gated_denoise_only        0.39770  17.6  3.0 0.04  51.9 0.26 0.37 0.13 0.22 0.74   0.2   6.45   8090
+gated_fixed_chow          0.39640  16.2  3.3 0.05  51.0 0.29 0.41 0.16 0.19 0.76  30.6   6.20   8090
+gated_nocont              0.37614  15.4  3.0 0.08  49.2 0.32 0.39 0.17 0.19 0.57   0.3   5.00   4062
+gated_noent               0.40088  16.3  3.2 0.03  51.8 0.30 0.37 0.11 0.36 0.45   0.3   5.55   6468
+gated_tier3_chp_pi        0.37898  15.6  2.9 0.04  53.9 0.28 0.39 0.09 0.24 0.59   0.3   5.50   8090
+oracle_tier3_router       0.35631  15.6  3.0 0.00  64.2 0.02 0.50 0.02 0.50 0.50   0.4   4.55   8090
+
+--- HELD-OUT TEST: INSECTS (70x400=28000 steps, C=6, d=33, crit={0,5}, M=3 Tier-3 swap/1600st) ---
+model                        cost  h01%  h2% hp2% spRt%  lSp  lWk  h2η  g01   g2  stv% cMiss%  peakB
+never_abstain_argmax      0.74561   0.0  0.0 0.00   0.0 0.12 0.12 0.12 0.50 0.50   0.0  35.83   5810
+periodic_25_rr            0.72671  20.0  5.0 0.00  50.7 0.11 0.37 0.10 0.20 0.66   0.0  31.88   5810
+lin_tier3_chp_pi          0.47661  18.7  3.8 0.07  66.8 0.17 0.49 0.24 0.12 0.24   0.3  13.38   1236
+gated_lin_tier3_chp       0.43754  18.6  3.9 0.04  70.6 0.15 0.50 0.22 0.11 0.19   0.2  11.56   1856
+nl_tier3_chp_shared       0.67667  18.8  4.1 0.05  57.8 0.16 0.46 0.23 0.09 0.10   0.1  22.12   2540
+nl_tier3_chp_per_stream   0.65519  18.9  4.2 0.03  59.5 0.18 0.45 0.21 0.09 0.14   0.5  20.90   2540
+gated_off                 0.87544  19.4  3.9 0.04  58.0 0.24 0.47 0.30 0.07 0.04   0.4  31.02   1236
+e016_naive_tier3          0.49238  19.4  4.6 0.00  49.5 0.00 0.00 0.00 0.00 0.00   1.2  12.59   5818
+e017_scalar_tier3         0.49946  10.5  0.1 0.00  50.5 0.34 0.42 0.40 1.00 1.00   2.6  13.89   5818
+e018_flat_tier3           0.44580  18.0  1.0 0.00  72.8 0.19 0.54 0.48 0.00 0.00   0.7  12.91   5818
+e019_bma_tier3            0.44325  17.9  2.6 0.00  71.4 0.19 0.52 0.36 0.19 0.19   0.9  12.27   5818
+e020_uncond_hp_tier3      0.43872  17.8  4.0 0.35  70.4 0.14 0.50 0.15 0.11 0.57   0.7  11.87   5818
+gated_no_honeypot         0.44536  17.8  2.1 0.00  66.9 0.14 0.49 0.29 0.11 0.81   0.7  12.11   5818
+gated_static_comp         0.47547  17.7  2.5 0.00  51.1 0.23 0.26 0.40 0.00 0.00   0.3  13.31   5818
+gated_no_chief            0.46311  18.0  0.0 0.00  66.3 0.15 0.48 0.12 0.15 0.50   0.7  13.48   5818
+gated_defer_only          0.43818  18.4  4.3 0.03  69.4 0.14 0.47 0.18 0.17 0.39   0.8  10.56   5818
+gated_denoise_only        0.47174  18.8  4.2 0.01  51.1 0.12 0.38 0.14 0.23 0.32   0.8  13.25   5818
+gated_fixed_chow          0.46304  18.2  4.4 0.01  66.1 0.15 0.50 0.13 0.08 0.49  30.5  12.62   5818
+gated_nocont              0.43380  18.4  4.2 0.06  71.0 0.13 0.48 0.16 0.13 0.39   0.7  11.41   2966
+gated_noent               0.43874  18.1  4.0 0.01  69.6 0.14 0.47 0.17 0.19 0.43   0.6  11.68   4708
+gated_tier3_chp_pi        0.43874  18.1  4.0 0.01  69.6 0.14 0.47 0.17 0.19 0.43   0.6  11.68   5818
+oracle_tier3_router       0.40017  18.0  4.2 0.00  85.0 0.02 0.50 0.02 0.50 0.50   0.7  10.52   5818
+
+--- HELD-OUT TEST: GASDRIFT (24x400=9600 steps, C=6, d=32, crit={0,5}, M=3 Tier-3 swap/1600st) ---
+model                        cost  h01%  h2% hp2% spRt%  lSp  lWk  h2η  g01   g2  stv% cMiss%  peakB
+never_abstain_argmax      0.41292   0.0  0.0 0.00   0.0 0.12 0.12 0.12 0.50 0.50   0.0  16.86   5676
+periodic_25_rr            0.52021  20.0  5.0 0.00  49.0 0.07 0.36 0.04 0.09 0.90   0.0  19.87   5676
+lin_tier3_chp_pi          0.32420  15.4  3.7 0.02  56.1 0.28 0.47 0.27 0.11 0.25   0.4   9.18   1210
+gated_lin_tier3_chp       0.29214  16.6  3.0 0.02  57.4 0.27 0.41 0.27 0.13 0.16   0.2   7.65   1812
+nl_tier3_chp_shared       0.36534  16.6  4.2 0.17  60.8 0.26 0.51 0.19 0.08 0.74   0.2  10.69   2496
+nl_tier3_chp_per_stream   0.36534  16.6  4.2 0.17  60.8 0.26 0.51 0.19 0.08 0.74   0.2  10.69   2496
+gated_off                 0.85296  19.8  4.4 0.19  55.7 0.24 0.48 0.23 0.05 0.64   0.7  28.00   1210
+e016_naive_tier3          0.32732  19.8  4.3 0.00  47.0 0.00 0.00 0.00 0.00 0.00   0.8   9.51   5684
+e017_scalar_tier3         0.30507   9.5  3.7 0.00  50.9 0.37 0.39 0.10 1.00 1.00   1.8   8.22   5684
+e018_flat_tier3           0.26895  15.5  0.7 0.00  59.2 0.35 0.50 0.48 0.00 0.00   0.6   7.22   5684
+e019_bma_tier3            0.28429  15.6  1.0 0.00  58.5 0.31 0.45 0.40 0.25 0.06   0.6   8.46   5684
+e020_uncond_hp_tier3      0.26446  15.4  3.7 0.36  56.1 0.27 0.43 0.14 0.26 0.56   0.4   6.50   5684
+gated_no_honeypot         0.28323  16.1  3.5 0.00  59.9 0.23 0.45 0.23 0.16 0.35   0.5   7.92   5684
+gated_static_comp         0.28740  16.9  3.4 0.00  52.2 0.28 0.34 0.30 0.00 0.00   0.4   7.16   5684
+gated_no_chief            0.30746  17.2  0.0 0.00  55.7 0.24 0.41 0.12 0.33 0.50   0.7   9.00   5684
+gated_defer_only          0.29341  17.8  3.9 0.01  60.1 0.22 0.47 0.25 0.11 0.31   0.7   7.38   5684
+gated_denoise_only        0.31494  19.7  3.6 0.02  48.8 0.16 0.42 0.14 0.16 0.80   0.8   9.93   5684
+gated_fixed_chow          0.28289  17.0  3.5 0.01  57.1 0.22 0.41 0.24 0.19 0.22  10.7   7.74   5684
+gated_nocont              0.30472  16.5  3.2 0.01  55.0 0.23 0.43 0.20 0.18 0.31   0.4   8.37   2904
+gated_noent               0.27452  15.2  3.3 0.05  59.3 0.26 0.44 0.21 0.19 0.37   0.8   7.34   4592
+gated_tier3_chp_pi        0.27452  15.2  3.3 0.05  59.3 0.26 0.44 0.21 0.19 0.37   0.8   7.34   5684
+oracle_tier3_router       0.25161  18.3  4.5 0.00  69.1 0.02 0.50 0.02 0.50 0.50   0.6   6.65   5684
+
+--- MACRO-4 AVERAGE ACROSS ALL 4 REAL PHYSICAL DOMAINS (covtype + rialto + insects + gasdrift) ---
+model                    macro4_cost  h01%  h2%   hp% spRt%   rt%    sep   gGap  h2η  stv% cMiss%  max_B
+never_abstain_argmax         0.50109   0.0  0.0  0.00   0.0   0.0  +0.00  +0.00 0.12   0.0  22.18   8082
+periodic_25_rr               0.55090  20.0  5.0  0.00  49.9  59.9  +0.26  +0.49 0.06   0.0  23.78   8082
+lin_tier3_chp_pi             0.40152  16.1  3.4  0.25  57.3  64.8  +0.21  +0.19 0.17   0.7  12.21   1592
+gated_lin_tier3_chp          0.35895  16.6  3.3  0.21  58.6  65.5  +0.22  +0.14 0.16   0.3   9.97   2440
+nl_tier3_chp_shared          0.44948  16.8  3.5  0.28  56.4  63.7  +0.23  +0.16 0.17   0.2  14.29   3540
+nl_tier3_chp_per_stream      0.44842  16.8  3.6  0.25  57.2  64.6  +0.24  +0.35 0.17   0.2  14.08   3540
+gated_off                    0.65335  18.2  3.6  0.22  55.8  63.0  +0.22  +0.12 0.20   0.6  22.47   1592
+e016_naive_tier3             0.39532  18.9  4.1  0.00  48.9  57.9  +0.00  +0.00 0.00   2.0  10.91   8090
+e017_scalar_tier3            0.36918   9.8  1.4  0.00  49.7  55.9  +0.04  +0.00 0.31   1.7  10.65   8090
+e018_flat_tier3              0.34377  15.3  1.3  0.00  59.7  63.0  +0.21  +0.00 0.40   0.7  10.10   8090
+e019_bma_tier3               0.34578  15.2  2.1  0.00  59.2  64.3  +0.19  +0.08 0.28   0.7  10.25   8090
+e020_uncond_hp_tier3         0.33536  15.3  3.5  0.61  58.4  66.2  +0.22  +0.31 0.12   0.7   9.13   8090
+gated_no_honeypot            0.34136  15.4  2.7  0.00  58.8  65.0  +0.23  +0.34 0.21   0.7   9.69   8090
+gated_static_comp            0.35478  15.8  2.1  0.00  50.6  56.1  +0.04  +0.00 0.37   0.6   9.94   8090
+gated_no_chief               0.35892  16.3  0.0  0.21  56.4  56.4  +0.21  +0.29 0.12   0.8  10.57   8090
+gated_defer_only             0.35413  17.3  3.7  0.18  60.0  67.1  +0.24  +0.23 0.14   1.2   8.90   8090
+gated_denoise_only           0.37136  18.1  3.5  0.09  50.7  58.6  +0.23  +0.35 0.12   1.1  11.38   8090
+gated_fixed_chow             0.35292  16.6  3.6  0.15  57.7  65.1  +0.24  +0.23 0.14  21.2   9.82   8090
+gated_nocont                 0.35571  16.2  3.4  0.28  57.1  64.5  +0.23  +0.18 0.15   0.8  10.05   4062
+gated_noent                  0.34476  15.8  3.4  0.27  58.6  65.9  +0.21  +0.15 0.13   0.7   9.48   6468
+gated_tier3_chp_pi           0.34222  15.6  3.4  0.27  58.9  66.1  +0.23  +0.20 0.13   0.8   9.70   8090
+oracle_tier3_router          0.31543  16.8  3.8  0.00  69.4  75.0  +0.48  +0.00 0.02   0.8   8.22   8090
+
+E021 Surplus-Only CondHP Savings: vs never=31.70% | vs periodic_25_rr=37.88% | vs E016=13.43% | vs E017=7.30% | vs E018=0.45% | vs E019=1.03% | vs E020=-2.05% | HP tax: H01=0.24%, H2=0.03%
+
+--- PAIRED BLOCK COMPARISONS (gated_tier3_chp_pi - baseline; NEGATIVE dCost favors gated_tier3_chp_pi) ---
+  vs never_abstain_argmax     [covtype ] dCost=-0.04422 [-0.07645,-0.01199] W/T/L=35/ 0/25
+  vs never_abstain_argmax     [rialto  ] dCost=-0.14597 [-0.17289,-0.11905] W/T/L=47/ 0/ 3
+  vs never_abstain_argmax     [insects ] dCost=-0.30687 [-0.36117,-0.25257] W/T/L=64/ 0/ 6
+  vs never_abstain_argmax     [gasdrift] dCost=-0.13840 [-0.18183,-0.09497] W/T/L=24/ 0/ 0
+  vs never_abstain_argmax     [MACRO-4 ] dCost=-0.15886 [-0.17917,-0.13856]
+  vs periodic_25_rr           [covtype ] dCost=-0.14288 [-0.16560,-0.12017] W/T/L=58/ 0/ 2
+  vs periodic_25_rr           [rialto  ] dCost=-0.15817 [-0.17805,-0.13829] W/T/L=48/ 0/ 2
+  vs periodic_25_rr           [insects ] dCost=-0.28798 [-0.33025,-0.24570] W/T/L=70/ 0/ 0
+  vs periodic_25_rr           [gasdrift] dCost=-0.24569 [-0.27678,-0.21461] W/T/L=24/ 0/ 0
+  vs periodic_25_rr           [MACRO-4 ] dCost=-0.20868 [-0.22382,-0.19355]
+  vs lin_tier3_chp_pi         [covtype ] dCost=-0.09810 [-0.12304,-0.07315] W/T/L=51/ 0/ 9
+  vs lin_tier3_chp_pi         [rialto  ] dCost=-0.05154 [-0.07113,-0.03194] W/T/L=43/ 0/ 7
+  vs lin_tier3_chp_pi         [insects ] dCost=-0.03788 [-0.05389,-0.02186] W/T/L=51/ 0/19
+  vs lin_tier3_chp_pi         [gasdrift] dCost=-0.04969 [-0.07920,-0.02018] W/T/L=19/ 0/ 5
+  vs lin_tier3_chp_pi         [MACRO-4 ] dCost=-0.05930 [-0.07085,-0.04775]
+  vs gated_lin_tier3_chp      [covtype ] dCost=-0.04229 [-0.05853,-0.02605] W/T/L=46/ 0/14
+  vs gated_lin_tier3_chp      [rialto  ] dCost=-0.00819 [-0.02156,+0.00517] W/T/L=32/ 0/18
+  vs gated_lin_tier3_chp      [insects ] dCost=+0.00120 [-0.01106,+0.01345] W/T/L=37/ 0/33
+  vs gated_lin_tier3_chp      [gasdrift] dCost=-0.01762 [-0.03975,+0.00450] W/T/L=15/ 0/ 9
+  vs gated_lin_tier3_chp      [MACRO-4 ] dCost=-0.01673 [-0.02495,-0.00850]
+  vs nl_tier3_chp_shared      [covtype ] dCost=-0.01754 [-0.03824,+0.00316] W/T/L=40/ 0/20
+  vs nl_tier3_chp_shared      [rialto  ] dCost=-0.08273 [-0.10117,-0.06429] W/T/L=46/ 0/ 4
+  vs nl_tier3_chp_shared      [insects ] dCost=-0.23794 [-0.26721,-0.20866] W/T/L=69/ 0/ 1
+  vs nl_tier3_chp_shared      [gasdrift] dCost=-0.09082 [-0.12619,-0.05545] W/T/L=20/ 0/ 4
+  vs nl_tier3_chp_shared      [MACRO-4 ] dCost=-0.10726 [-0.12067,-0.09385]
+  vs nl_tier3_chp_per_stream  [covtype ] dCost=-0.01316 [-0.03166,+0.00534] W/T/L=30/ 0/30
+  vs nl_tier3_chp_per_stream  [rialto  ] dCost=-0.10434 [-0.12240,-0.08629] W/T/L=50/ 0/ 0
+  vs nl_tier3_chp_per_stream  [insects ] dCost=-0.21645 [-0.24466,-0.18824] W/T/L=70/ 0/ 0
+  vs nl_tier3_chp_per_stream  [gasdrift] dCost=-0.09082 [-0.12619,-0.05545] W/T/L=20/ 0/ 4
+  vs nl_tier3_chp_per_stream  [MACRO-4 ] dCost=-0.10619 [-0.11922,-0.09317]
+  vs e016_naive_tier3         [covtype ] dCost=-0.05169 [-0.06861,-0.03477] W/T/L=47/ 0/13
+  vs e016_naive_tier3         [rialto  ] dCost=-0.05424 [-0.07415,-0.03432] W/T/L=37/ 0/13
+  vs e016_naive_tier3         [insects ] dCost=-0.05365 [-0.06849,-0.03880] W/T/L=63/ 0/ 7
+  vs e016_naive_tier3         [gasdrift] dCost=-0.05280 [-0.07952,-0.02608] W/T/L=18/ 0/ 6
+  vs e016_naive_tier3         [MACRO-4 ] dCost=-0.05309 [-0.06315,-0.04304]
+  vs e017_scalar_tier3        [covtype ] dCost=+0.02323 [+0.00341,+0.04305] W/T/L=23/ 0/37
+  vs e017_scalar_tier3        [rialto  ] dCost=-0.03977 [-0.06134,-0.01821] W/T/L=33/ 0/17
+  vs e017_scalar_tier3        [insects ] dCost=-0.06073 [-0.07715,-0.04430] W/T/L=57/ 0/13
+  vs e017_scalar_tier3        [gasdrift] dCost=-0.03055 [-0.04981,-0.01129] W/T/L=18/ 0/ 6
+  vs e017_scalar_tier3        [MACRO-4 ] dCost=-0.02696 [-0.03663,-0.01728]
+  vs e018_flat_tier3          [covtype ] dCost=+0.00511 [-0.01032,+0.02055] W/T/L=26/ 0/34
+  vs e018_flat_tier3          [rialto  ] dCost=-0.00982 [-0.02367,+0.00403] W/T/L=30/ 0/20
+  vs e018_flat_tier3          [insects ] dCost=-0.00707 [-0.01961,+0.00548] W/T/L=40/ 0/30
+  vs e018_flat_tier3          [gasdrift] dCost=+0.00557 [-0.01335,+0.02448] W/T/L=12/ 0/12
+  vs e018_flat_tier3          [MACRO-4 ] dCost=-0.00155 [-0.00924,+0.00613]
+  vs e019_bma_tier3           [covtype ] dCost=+0.00730 [-0.00835,+0.02296] W/T/L=26/ 0/34
+  vs e019_bma_tier3           [rialto  ] dCost=-0.00724 [-0.01838,+0.00391] W/T/L=30/ 0/20
+  vs e019_bma_tier3           [insects ] dCost=-0.00451 [-0.01954,+0.01052] W/T/L=38/ 0/32
+  vs e019_bma_tier3           [gasdrift] dCost=-0.00977 [-0.03065,+0.01111] W/T/L=14/ 0/10
+  vs e019_bma_tier3           [MACRO-4 ] dCost=-0.00355 [-0.01158,+0.00448]
+  vs e020_uncond_hp_tier3     [covtype ] dCost=+0.01920 [+0.00404,+0.03436] W/T/L=23/ 0/37
+  vs e020_uncond_hp_tier3     [rialto  ] dCost=-0.00183 [-0.01634,+0.01269] W/T/L=34/ 0/16
+  vs e020_uncond_hp_tier3     [insects ] dCost=+0.00002 [-0.01174,+0.01178] W/T/L=36/ 0/34
+  vs e020_uncond_hp_tier3     [gasdrift] dCost=+0.01006 [-0.00615,+0.02626] W/T/L=11/ 0/13
+  vs e020_uncond_hp_tier3     [MACRO-4 ] dCost=+0.00686 [-0.00039,+0.01411]
+  vs gated_no_honeypot        [covtype ] dCost=+0.01615 [+0.00168,+0.03063] W/T/L=25/ 0/35
+  vs gated_no_honeypot        [rialto  ] dCost=+0.00262 [-0.00606,+0.01131] W/T/L=28/ 0/22
+  vs gated_no_honeypot        [insects ] dCost=-0.00663 [-0.01929,+0.00604] W/T/L=39/ 1/30
+  vs gated_no_honeypot        [gasdrift] dCost=-0.00871 [-0.02913,+0.01171] W/T/L=16/ 0/ 8
+  vs gated_no_honeypot        [MACRO-4 ] dCost=+0.00086 [-0.00648,+0.00820]
+  vs gated_static_comp        [covtype ] dCost=+0.00211 [-0.01223,+0.01646] W/T/L=33/ 0/27
+  vs gated_static_comp        [rialto  ] dCost=-0.00273 [-0.01622,+0.01077] W/T/L=24/ 0/26
+  vs gated_static_comp        [insects ] dCost=-0.03673 [-0.05196,-0.02151] W/T/L=47/ 0/23
+  vs gated_static_comp        [gasdrift] dCost=-0.01289 [-0.03303,+0.00726] W/T/L=14/ 0/10
+  vs gated_static_comp        [MACRO-4 ] dCost=-0.01256 [-0.02056,-0.00455]
+  vs gated_no_chief           [covtype ] dCost=+0.00567 [-0.00829,+0.01963] W/T/L=26/ 0/34
+  vs gated_no_chief           [rialto  ] dCost=-0.01514 [-0.02935,-0.00094] W/T/L=33/ 0/17
+  vs gated_no_chief           [insects ] dCost=-0.02438 [-0.03730,-0.01146] W/T/L=51/ 0/19
+  vs gated_no_chief           [gasdrift] dCost=-0.03295 [-0.06249,-0.00341] W/T/L=15/ 0/ 9
+  vs gated_no_chief           [MACRO-4 ] dCost=-0.01670 [-0.02617,-0.00723]
+  vs gated_defer_only         [covtype ] dCost=-0.01865 [-0.03620,-0.00110] W/T/L=40/ 0/20
+  vs gated_defer_only         [rialto  ] dCost=-0.01066 [-0.02591,+0.00459] W/T/L=35/ 0/15
+  vs gated_defer_only         [insects ] dCost=+0.00056 [-0.01247,+0.01358] W/T/L=32/ 0/38
+  vs gated_defer_only         [gasdrift] dCost=-0.01890 [-0.04028,+0.00249] W/T/L=15/ 0/ 9
+  vs gated_defer_only         [MACRO-4 ] dCost=-0.01191 [-0.02045,-0.00337]
+  vs gated_denoise_only       [covtype ] dCost=-0.02441 [-0.03744,-0.01137] W/T/L=39/ 0/21
+  vs gated_denoise_only       [rialto  ] dCost=-0.01871 [-0.03229,-0.00514] W/T/L=36/ 0/14
+  vs gated_denoise_only       [insects ] dCost=-0.03301 [-0.04844,-0.01757] W/T/L=51/ 1/18
+  vs gated_denoise_only       [gasdrift] dCost=-0.04043 [-0.06393,-0.01692] W/T/L=20/ 0/ 4
+  vs gated_denoise_only       [MACRO-4 ] dCost=-0.02914 [-0.03760,-0.02068]
+  vs gated_fixed_chow         [covtype ] dCost=+0.00729 [-0.00683,+0.02140] W/T/L=29/ 0/31
+  vs gated_fixed_chow         [rialto  ] dCost=-0.01742 [-0.03003,-0.00481] W/T/L=32/ 0/18
+  vs gated_fixed_chow         [insects ] dCost=-0.02431 [-0.03847,-0.01014] W/T/L=46/ 0/24
+  vs gated_fixed_chow         [gasdrift] dCost=-0.00837 [-0.03043,+0.01370] W/T/L=10/ 0/14
+  vs gated_fixed_chow         [MACRO-4 ] dCost=-0.01070 [-0.01879,-0.00262]
+  vs gated_nocont             [covtype ] dCost=-0.03150 [-0.05002,-0.01299] W/T/L=39/ 0/21
+  vs gated_nocont             [rialto  ] dCost=+0.00284 [-0.01012,+0.01580] W/T/L=24/ 0/26
+  vs gated_nocont             [insects ] dCost=+0.00494 [-0.00673,+0.01660] W/T/L=32/ 0/38
+  vs gated_nocont             [gasdrift] dCost=-0.03021 [-0.05752,-0.00289] W/T/L=16/ 0/ 8
+  vs gated_nocont             [MACRO-4 ] dCost=-0.01348 [-0.02281,-0.00415]
+  vs gated_noent              [covtype ] dCost=+0.01174 [-0.00364,+0.02712] W/T/L=23/ 0/37
+  vs gated_noent              [rialto  ] dCost=-0.02190 [-0.03704,-0.00677] W/T/L=34/ 0/16
+  vs gated_noent              [insects ] dCost=+0.00000 [+0.00000,+0.00000] W/T/L= 0/70/ 0
+  vs gated_noent              [gasdrift] dCost=+0.00000 [+0.00000,+0.00000] W/T/L= 0/24/ 0
+  vs gated_noent              [MACRO-4 ] dCost=-0.00254 [-0.00793,+0.00285]
+  vs gated_off                [covtype ] dCost=-0.15526 [-0.18129,-0.12922] W/T/L=58/ 0/ 2
+  vs gated_off                [rialto  ] dCost=-0.07412 [-0.09976,-0.04847] W/T/L=42/ 0/ 8
+  vs gated_off                [insects ] dCost=-0.43671 [-0.47795,-0.39546] W/T/L=70/ 0/ 0
+  vs gated_off                [gasdrift] dCost=-0.57844 [-0.63617,-0.52072] W/T/L=24/ 0/ 0
+  vs gated_off                [MACRO-4 ] dCost=-0.31113 [-0.33108,-0.29118]
+  vs oracle_tier3_router      [covtype ] dCost=+0.02302 [+0.00917,+0.03687] W/T/L=17/ 0/43
+  vs oracle_tier3_router      [rialto  ] dCost=+0.02267 [+0.01029,+0.03505] W/T/L=15/ 2/33
+  vs oracle_tier3_router      [insects ] dCost=+0.03857 [+0.02600,+0.05114] W/T/L=17/ 0/53
+  vs oracle_tier3_router      [gasdrift] dCost=+0.02291 [+0.00345,+0.04236] W/T/L= 6/ 0/18
+  vs oracle_tier3_router      [MACRO-4 ] dCost=+0.02679 [+0.01937,+0.03422]
+
+--- PRE-REGISTERED CRITERIA EVALUATION ---
+C0 8KB cap (8090B), hard B=(10/10/5)% incl. HP (OK) & 3 anchors M4 CI<0: PASS
+C1 vs gated_lin_tier3_chp & nl_tier3_chp_shared: lin M4=-0.01673[hi=-0.00850] (-0.0423/-0.0082/+0.0012/-0.0176); nl M4=-0.10726[hi=-0.09385] (-0.0175/-0.0827/-0.2379/-0.0908) -> PASS
+C2 5-Gen Dominance (7 CIs<0): vs E016=-0.05309[hi=-0.04304]; vs E017=-0.02696[hi=-0.01728]; vs E018=-0.00155[hi=+0.00613]; vs E019=-0.00355[hi=+0.00448]; vs no_chief=-0.01670[hi=-0.00723]; vs defer_only=-0.01191[hi=-0.00337]; vs denoise_only=-0.02914[hi=-0.02068] (diag vs E020=+0.00686[-0.00039,+0.01411]; vs no_hp=+0.00086[-0.00648,+0.00820]) -> FAIL
+C3 De-Biased Chief, Dynamic Swap, BMA & PI Control: vs static=-0.01256[hi=-0.00455]; vs fixed_chow=-0.01070[hi=-0.00262] (stv 0.76% vs 21.19%); h2_eta=0.132<=0.15; h2_util=3.37%>=2.5%; late_sep=+0.233; g_gap=+0.205; spec_rt_gain=+9.1pp -> PASS
+C4 Modular NL Ablations & Zero-ULP Continuous: nocont M4=-0.01348[hi=-0.00415] cov=-0.03150; noent M4=-0.00254[hi=+0.00285] ria=-0.02190 ins=+0.00000 gas=+0.00000 -> FAIL
+OVERALL VERDICT: FAIL
